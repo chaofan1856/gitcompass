@@ -30,6 +30,7 @@
 </div>
 <div class="actions">
   <a class="btn pri" href="<%= @repo.github_url %>" rel="noopener"><%= t("repo.open_github") %> ↗</a>
+  <a class="btn" href="<%= compare_href(([@repo] + @similar.first(2)).map(&:full_name)) %>" rel="nofollow">⇄ <%= t("compare.cta") %></a>
   <% if (home = @repo.safe_homepage) %><a class="btn" href="<%= home %>" rel="noopener nofollow"><%= t("repo.homepage") %> ↗</a><% end %>
 </div>
 
@@ -113,6 +114,9 @@
       <h2 id="h-badge"><%= t("repo.badge") %></h2>
       <img src="<%= badge_path(owner: @repo.owner, name: @repo.name) %>" alt="GitCompass score" width="120" height="20" loading="lazy">
       <pre><%= "[![GitCompass score](#{badge_url(owner: @repo.owner, name: @repo.name)})](#{repo_url(owner: @repo.owner, name: @repo.name, locale: nil)})" %></pre>
+      <h3 class="sm" style="margin:14px 0 6px"><%= t("repo.embed_chart") %></h3>
+      <img src="<%= chart_path(owner: @repo.owner, name: @repo.name, theme: "dark") %>" alt="<%= @repo.full_name %> star history" width="300" height="130" loading="lazy" style="max-width:100%;height:auto">
+      <pre><%= "[![#{@repo.full_name} star history](#{chart_url(owner: @repo.owner, name: @repo.name)})](#{repo_url(owner: @repo.owner, name: @repo.name, locale: nil)})" %></pre>
     </section>
   </aside>
 </div>

@@ -1,0 +1,92 @@
+<% names = @repos.map(&:full_name) %>
+<% title = @repos.size >= 2 ? t("compare.title_vs", names: names.join(" vs ")) : t("compare.title") %>
+<% content_for :title, title %>
+<% content_for :description, @repos.size >= 2 ? t("compare.meta_description_vs", names: names.to_sentence(locale: :en)) : t("compare.meta_description") %>
+<% content_for(:noindex, true) unless @repos.size == 2 %>
+<h1><%= title %></h1>
+<p class="mut"><%= t("compare.intro") %></p>
+
+<form class="search" action="<%= compare_path %>" method="get" role="search" style="max-width:560px">
+  <% if names.any? %><input type="hidden" name="r" value="<%= names.join(",") %>"><% end %>
+  <label class="sr" for="cmp-add"><%= t("compare.add") %></label>
+  <input id="cmp-add" type="search" name="add" placeholder="<%= t("compare.add_placeholder") %>" autocomplete="off" <%= "disabled" if @repos.size >= CompareController::MAX %>>
+  <button type="submit" <%= "disabled" if @repos.size >= CompareController::MAX %>><%= t("compare.add") %></button>
+</form>
+
+<% if @repos.any? %>
+  <% palette = %w[#58a6ff #3fb950 #d29922 #db61a2] %>
+  <% best = ->(vals) { m = vals.compact.max; m && m.positive? ? m : nil } %>
+  <div class="tscroll" style="margin-top:16px">
+    <table class="dtable cmp">
+      <thead>
+        <tr><th scope="col"></th>
+          <% @repos.each_with_index do |r, i| %>
+            <th scope="col">
+              <span class="dot" style="background:<%= palette[i] %>"></span>
+              <a href="<%= repo_link_path(r) %>"><%= r.full_name %></a>
+              <a class="rm" href="<%= compare_href(names - [r.full_name]) %>" aria-label="<%= t("compare.remove", name: r.full_name) %>">×</a>
+              <div class="xs mut desc"><%= r.tagline %></div>
+            </th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows = [
+             [t("repo.score"), :score], [t("score_part.momentum"), :score_momentum], [t("score_part.maintenance"), :score_maintenance],
+             [t("score_part.community"), :score_community], [t("score_part.docs"), :score_docs], [t("score_part.reliability"), :score_reliability],
+             [t("repo.stars"), :stars], [t("trending.gained_week"), :stars_7d], [t("trending.gained_month"), :stars_30d],
+             [t("repo.forks"), :forks]
+           ] %>
+        <% rows.each do |label, attr| %>
+          <% vals = @repos.map { _1.public_send(attr) }; top = best.(vals) if @repos.size > 1 && vals.uniq.size > 1 %>
+          <tr>
+            <th scope="row"><%= label %></th>
+            <% @repos.each do |r| %>
+              <% v = r.public_send(attr) %>
+              <td class="n<%= " win" if top && v == top %>">
+                <% if attr == :score %><span class="score <%= score_class(v) %>"><%= v %></span>
+                <% elsif attr.to_s.start_with?("score_") %><span class="bar" style="display:inline-block;width:70px;vertical-align:middle"><i style="width:<%= v %>%"></i></span> <%= v %>
+                <% elsif attr.to_s.start_with?("stars_") %><span class="up"><%= delta(v) %></span>
+                <% else %><%= number_with_delimiter(v) %><% end %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+        <tr><th scope="row"><%= t("repo.open_issues") %></th><% @repos.each do |r| %><td class="n"><%= number_with_delimiter(r.open_issues) %></td><% end %></tr>
+        <tr><th scope="row"><%= t("repo.language") %></th><% @repos.each do |r| %><td><% if r.language %><span class="dot" style="background:<%= lang_color(r.language) %>"></span><%= r.language %><% else %>—<% end %></td><% end %></tr>
+        <tr><th scope="row"><%= t("repo.license") %></th><% @repos.each do |r| %><td><%= r.license || t("repo.no_license") %></td><% end %></tr>
+        <tr><th scope="row"><%= t("repo.created") %></th><% @repos.each do |r| %><td><%= r.gh_created_at ? l(r.gh_created_at.to_date, format: :long) : "—" %></td><% end %></tr>
+        <tr><th scope="row"><%= t("repo.last_push") %></th><% @repos.each do |r| %><td><%= r.gh_pushed_at ? t("repo.pushed", time: time_ago_in_words(r.gh_pushed_at)) : "—" %></td><% end %></tr>
+        <tr><th scope="row"><%= t("repo.categories") %></th><% @repos.each do |r| %><td><%= r.primary_category ? link_to(r.primary_category.name, category_path(r.primary_category)) : "—" %></td><% end %></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="box" aria-labelledby="h-cmp-hist" style="margin-top:14px">
+    <h2 id="h-cmp-hist"><%= t("compare.history_h") %></h2>
+    <% if (chart = gains_svg(@repos.map.with_index { |r, i| [r.full_name, palette[i], @history[r.id] || []] })) %>
+      <%= chart %>
+      <p class="xs mut"><%= t("compare.history_hint") %></p>
+    <% else %>
+      <p class="mut sm"><%= t("repo.history_collecting") %></p>
+    <% end %>
+  </section>
+<% end %>
+
+<% if @suggestions.any? && @repos.size < CompareController::MAX %>
+  <section aria-labelledby="h-cmp-sug" style="margin-top:18px">
+    <h2 id="h-cmp-sug" class="sm"><%= @repos.any? ? t("compare.suggest_similar") : t("compare.suggest_popular") %></h2>
+    <div class="chips">
+      <% @suggestions.each do |s| %>
+        <a class="chip" href="<%= compare_href(names + [s.full_name]) %>" rel="nofollow">+ <%= s.full_name %> <span class="score <%= score_class(s.score) %>"><%= s.score %></span></a>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<% if @repos.size >= 2 %>
+  <%= json_ld({ "@context" => "https://schema.org", "@type" => "ItemList", "name" => title, "numberOfItems" => @repos.size,
+                "itemListElement" => @repos.each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1,
+                  "item" => { "@type" => "SoftwareSourceCode", "name" => r.full_name, "url" => repo_url(owner: r.owner, name: r.name),
+                              "codeRepository" => r.github_url, "programmingLanguage" => r.language }.compact } } }) %>
+<% end %>

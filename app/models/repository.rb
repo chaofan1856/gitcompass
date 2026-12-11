@@ -54,4 +54,17 @@ class Repository < ApplicationRecord
   end
 
   def safe_homepage = Github::Discovery.safe_url(homepage)
+
+  # Case-insensitive lookup that also follows GitHub renames/transfers
+  # (e.g. facebook/react -> react/react). The GitHub lookup is cached for a day.
+  def self.find_by_name_or_moved(full_name)
+    full = full_name.to_s.downcase
+    return nil unless full.match?(%r{\A[\w.-]{1,100}/[\w.-]{1,100}\z})
+    find_by("lower(full_name) = ?", full) || begin
+      gh_id = Rails.cache.fetch(["gh-moved", full], expires_in: 1.day) do
+        Github::Client.new(token: ENV["GITHUB_TOKEN"].presence).repository(full)&.dig("id") || 0
+      end
+      find_by(github_id: gh_id) if gh_id.to_i.positive?
+    end
+  end
 end

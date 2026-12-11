@@ -98,4 +98,65 @@ module ApplicationHelper
   end
 
   def difficulty_label(d) = d.present? ? t("difficulty.#{d}") : nil
+
+  # Vertical column chart for a small categorical series, e.g. projects per year.
+  def columns_svg(pairs, label:, width: 560, height: 180)
+    return nil if pairs.empty?
+    max = [pairs.map(&:last).max, 1].max
+    pad_b, pad_t = 20, 16
+    h = height - pad_b - pad_t
+    step = width.to_f / pairs.size
+    bw = [step * 0.72, 2].max
+    every = (pairs.size / 8.0).ceil
+    tag.svg(viewBox: "0 0 #{width} #{height}", class: "cols-chart", role: "img", "aria-label": label) do
+      safe_join(pairs.each_with_index.flat_map do |(k, v), i|
+        bh = (v * h.to_f / max).round(1)
+        x = (i * step + (step - bw) / 2).round(1)
+        parts = [tag.rect(x: x, y: pad_t + h - bh, width: bw.round(1), height: bh, rx: 2) { tag.title("#{k}: #{number_with_delimiter(v)}") }]
+        parts << tag.text(k, x: (x + bw / 2).round(1), y: height - 5, class: "ax", "text-anchor": "middle") if i % every == 0 || i == pairs.size - 1
+        parts << tag.text(compact_number(v), x: (x + bw / 2).round(1), y: pad_t + h - bh - 4, class: "ax", "text-anchor": "middle") if v == max
+        parts
+      end)
+    end
+  end
+
+  # Stars gained since the start of the common window, one line per project, so
+  # projects of very different sizes stay comparable.
+  def gains_svg(series, width: 720, height: 240)
+    series = series.select { |_, _, pts| pts.size >= 2 }
+    return nil if series.empty?
+    start = series.map { |_, _, pts| pts.first.first }.max
+    lines = series.map do |name, color, pts|
+      pts = pts.select { |d, _| d >= start }
+      base = pts.first&.last.to_i
+      [name, color, pts.map { |d, v| [d, v - base] }]
+    end
+    lines.select! { |_, _, pts| pts.size >= 2 }
+    return nil if lines.empty?
+    days = lines.flat_map { |_, _, pts| pts.map(&:first) }.uniq.sort
+    return nil if days.size < 2
+    max = [lines.flat_map { |_, _, pts| pts.map(&:last) }.max, 1].max
+    pad_l, pad_b, pad_t, pad_r = 52, 22, 10, 8
+    w = width - pad_l - pad_r
+    h = height - pad_b - pad_t
+    span = (days.last - days.first).to_f
+    x = ->(d) { (pad_l + (d - days.first) * w / span).round(1) }
+    y = ->(v) { (pad_t + h - v * h.to_f / max).round(1) }
+    tag.svg(viewBox: "0 0 #{width} #{height}", class: "history multi", role: "img",
+            "aria-label": lines.map { |n, _, pts| "#{n} +#{number_with_delimiter(pts.last.last)}" }.join(", ")) do
+      safe_join([
+        [max, max / 2, 0].map { |v| tag.text("+#{compact_number(v)}", x: pad_l - 6, y: y.(v) + 4, class: "ax", "text-anchor": "end") },
+        tag.line(x1: pad_l, x2: width - pad_r, y1: pad_t + h, y2: pad_t + h, class: "axl"),
+        lines.map { |name, color, pts| tag.polyline(points: pts.map { |d, v| "#{x.(d)},#{y.(v)}" }.join(" "), stroke: color, class: "ln") { tag.title(name) } },
+        tag.text(l(days.first, format: :short), x: pad_l, y: height - 4, class: "ax"),
+        tag.text(l(days.last, format: :short), x: width - pad_r, y: height - 4, class: "ax", "text-anchor": "end")
+      ].flatten)
+    end
+  end
+
+  # /compare?r=a/b,c/d with readable separators (url_for would escape "/" and ",").
+  def compare_href(names)
+    names = Array(names).sort_by(&:downcase)
+    names.empty? ? compare_path : "#{compare_path}?r=#{names.map { ERB::Util.url_encode(_1).gsub('%2F', '/') }.join(',')}"
+  end
 end

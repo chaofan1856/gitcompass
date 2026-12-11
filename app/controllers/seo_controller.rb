@@ -42,7 +42,10 @@ class SeoController < ApplicationController
     body << "Each project page has a Markdown version: append `.md` to /r/{owner}/{repo} (for example #{repo_url(owner: 'torvalds', name: 'linux', locale: nil)}.md).\n\n"
     body << "## Rankings\n\n"
     %w[day week month].each { |p| body << "- [Trending (#{p})](#{trending_url(period: p, locale: nil)}): repositories ranked by stars gained in the last #{p}\n" }
-    body << "- [How the score and rankings work](#{ranking_method_url(locale: nil)})\n\n## Categories\n\n"
+    body << "- [How the score and rankings work](#{ranking_method_url(locale: nil)})\n"
+    body << "- [Ecosystem statistics](#{stats_url(locale: nil)}) ([Markdown](#{stats_url(locale: nil, format: :md)})): projects, stars and weekly growth per category, language, license and creation year\n"
+    body << "- Compare projects side by side: #{compare_url(locale: nil)}?r=owner/repo,owner/repo\n"
+    body << "- Embeddable star-history chart: #{root_url(locale: nil).chomp('/')}/chart/{owner}/{repo}.svg\n\n## Categories\n\n"
     roots.each do |c|
       body << "- [#{c.name(:en)}](#{category_url(c, locale: nil)}): #{c.repos_count} projects"
       body << " — #{c.children.map { _1.name(:en) }.join(', ')}" if c.children.any?
@@ -95,7 +98,8 @@ class SeoController < ApplicationController
 
   def build_sitemap(prefix)
     urls = [[root_url(locale: prefix), "hourly", "1.0"], [categories_url(locale: prefix), "daily", "0.8"],
-            [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"]]
+            [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"],
+            [stats_url(locale: prefix), "daily", "0.7"]]
     %w[day week month].each { |p| urls << [trending_url(period: p, locale: prefix), "hourly", "0.9"] }
     Category.where("repos_count > 0").find_each { |c| urls << [category_url(c, locale: prefix), "daily", "0.8"] }
     Repository.listed.order(score: :desc).limit(SITEMAP_REPOS).pluck(:owner, :name, :updated_at).each do |o, n, at|

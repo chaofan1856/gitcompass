@@ -36,6 +36,15 @@ module Github
     end
 
     # README text via raw.githubusercontent.com, which is not counted against API limits.
+    # Repository metadata; GitHub follows renames and transfers, so an old name
+    # returns the repository under its current name. nil when it does not exist.
+    def repository(full_name)
+      # attempt: 4 = no sleeping or retries: this runs inside web requests.
+      request(Net::HTTP::Get, "/repos/#{full_name}", attempt: 4)
+    rescue Error
+      nil
+    end
+
     def readme(full_name)
       %w[README.md readme.md README.MD Readme.md README.rst README].each do |file|
         uri = URI("https://raw.githubusercontent.com/#{full_name}/HEAD/#{file}")
@@ -75,6 +84,10 @@ module Github
       res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) { |h| h.request(req) }
       case res.code.to_i
       when 200..299 then JSON.parse(res.body)
+      when 301, 302, 307, 308 # renamed or transferred repository
+        loc = URI(res["location"].to_s)
+        raise Error, "GitHub redirect to #{loc}" unless loc.host == URI(API).host && attempt < 10
+        request(klass, loc.request_uri, body: body, attempt: attempt + 1)
       when 403, 429
         rate_limited = res.code == "429" || res["retry-after"].present? || res["x-ratelimit-remaining"] == "0" ||
                        res.body.to_s.include?("rate limit")

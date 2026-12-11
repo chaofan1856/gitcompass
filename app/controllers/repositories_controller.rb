@@ -2,6 +2,7 @@ class RepositoriesController < ApplicationController
   def show
     @repo = Repository.includes(:translations, :primary_category, :categories)
                       .find_by("lower(full_name) = ?", "#{params[:owner]}/#{params[:name]}".downcase)
+    @repo ||= Repository.find_by_name_or_moved("#{params[:owner]}/#{params[:name]}")
     return not_found unless @repo
     if @repo.full_name != "#{params[:owner]}/#{params[:name]}"
       return redirect_to repo_path(owner: @repo.owner, name: @repo.name, format: params[:format]), status: :moved_permanently

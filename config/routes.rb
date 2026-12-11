@@ -10,6 +10,8 @@ Rails.application.routes.draw do
       constraints: { locale: /#{SiteLocales::ALL.map { Regexp.escape(_1) }.join('|')}/ }
   get "badge/:owner/:name.svg" => "badges#show", as: :badge, format: false,
       constraints: { owner: /[^\/]+/, name: /[^\/]+?/ }
+  get "chart/:owner/:name.svg" => "charts#show", as: :chart, format: false,
+      constraints: { owner: /[^\/]+/, name: /[^\/]+?/ }
 
   scope "(:locale)", locale: /#{SiteLocales::PREFIXED.map { Regexp.escape(_1) }.join('|')}/ do
     root "home#index"
@@ -21,6 +23,8 @@ Rails.application.routes.draw do
     get "r/:owner/:name" => "repositories#show", as: :repo,
         constraints: { owner: /[^\/]+/, name: /[^\/]+?/, format: /md/ }
     get "search" => "search#index", as: :search
+    get "stats" => "stats#index", as: :stats, constraints: { format: /md/ }
+    get "compare" => "compare#index", as: :compare
     get "about/ranking" => "pages#ranking", as: :ranking_method
     get "about" => "pages#about", as: :about
   end

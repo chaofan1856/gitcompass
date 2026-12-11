@@ -1,0 +1,11 @@
+<%# locals: (rows:, total: nil) %>
+<% max = rows.map { _1[:value] }.max.to_f %>
+<ul class="hbars">
+  <% rows.each do |r| %>
+    <li>
+      <span class="lb"><% if r[:href] %><a href="<%= r[:href] %>"><%= r[:label] %></a><% else %><%= r[:label] %><% end %></span>
+      <span class="bar"><i style="width:<%= max.positive? ? (r[:value] * 100 / max).round(1) : 0 %>%;<%= "background:#{r[:color]}" if r[:color] %>"></i></span>
+      <b><%= r[:text] || compact_number(r[:value]) %><% if total&.positive? %> <span class="mut">· <%= number_to_percentage(r[:value] * 100.0 / total, precision: 1, strip_insignificant_zeros: true) %></span><% end %></b>
+    </li>
+  <% end %>
+</ul>

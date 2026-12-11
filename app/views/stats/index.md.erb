@@ -1,0 +1,47 @@
+<% s = @stats; o = s[:overview] -%>
+# Open-source ecosystem on GitHub: statistics
+
+Source: GitCompass (<%= stats_url(locale: nil) %>), data as of <%= s[:as_of].iso8601 %>. Covers <%= o[:repos] %> tracked, non-archived repositories.
+
+## Overview
+
+| Metric | Value |
+|---|---|
+| Repositories tracked | <%= o[:repos] %> |
+| Total stars | <%= o[:stars] %> |
+| Stars gained, last 7 days | <%= o[:stars_7d] %> |
+| Stars gained, last 30 days | <%= o[:stars_30d] %> |
+| Created in the last <%= Repository::NEW_DAYS %> days | <%= o[:new_repos] %> |
+| Pushed to in the last 90 days | <%= o[:active] %> |
+
+## Categories
+
+| Category | Projects | Total stars | Stars (7 days) | Weekly growth % | Active % |
+|---|---|---|---|---|---|
+<% s[:categories].each do |c| -%>
+| [<%= c[:names]["en"] %>](<%= category_url(c[:slug], locale: nil) %>) | <%= c[:repos] %> | <%= c[:stars] %> | <%= c[:stars_7d] %> | <%= c[:growth] %> | <%= c[:repos].positive? ? c[:active] * 100 / c[:repos] : 0 %> |
+<% end -%>
+
+## Languages (by number of projects)
+
+| Language | Projects | Stars (7 days) |
+|---|---|---|
+<% s[:languages_by_repos].each do |l| -%>
+| <%= l[:name] %> | <%= l[:repos] %> | <%= l[:stars_7d] %> |
+<% end -%>
+
+## Licenses
+
+| License | Projects |
+|---|---|
+<% s[:licenses].each do |l| -%>
+| <%= l[:name] || "None declared" %> | <%= l[:repos] %> |
+<% end -%>
+
+## Projects by creation year
+
+| Year | Projects |
+|---|---|
+<% s[:years].each do |y| -%>
+| <%= y[:year] %> | <%= y[:repos] %> |
+<% end -%>

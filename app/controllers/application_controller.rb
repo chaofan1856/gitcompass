@@ -35,14 +35,16 @@ class ApplicationController < ActionController::Base
     browser = 0 if Rails.env.development?
     expires_in browser, public: true, "s-maxage": edge.to_i,
                stale_while_revalidate: 1.hour, stale_if_error: 1.day
+    return if Rails.env.development? # templates/assets change without a new revision
     fresh_when(etag: [APP_REVISION, data_version, I18n.locale, etag].compact, public: true)
   end
 
   # The same page in every language, for hreflang and the language switcher.
   def alternate_urls
     @alternate_urls ||= SiteLocales::ALL.index_with do |loc|
-      url_for(request.path_parameters.merge(request.query_parameters.slice("q", "lang", "cat", "new"))
+      url_for(request.path_parameters.merge(request.query_parameters.slice("q", "lang", "cat", "new", "r"))
                                       .merge(locale: loc == "en" ? nil : loc, only_path: false))
+        .gsub("%2F", "/").gsub("%2C", ",") # keep compare URLs identical to the links we publish
     end
   end
 

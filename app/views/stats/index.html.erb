@@ -1,0 +1,77 @@
+<% s = @stats; o = s[:overview]; growing = o[:stars_7d].positive? %>
+<% title = t("stats.title") %>
+<% content_for :title, title %>
+<% content_for :description, t("stats.meta_description", count: number_with_delimiter(o[:repos])) %>
+<% content_for :head do %><link rel="alternate" type="text/markdown" href="<%= stats_url(format: :md) %>"><% end %>
+<h1><%= title %></h1>
+<p class="mut"><%= t("stats.intro") %> <span class="xs"><%= t("common.data_as_of", date: l(s[:as_of].to_date, format: :long)) %></span></p>
+
+<div class="stats">
+  <div class="stat"><div class="v"><%= number_with_delimiter(o[:repos]) %></div><div class="l"><%= t("stats.tracked") %></div></div>
+  <div class="stat"><div class="v">★ <%= compact_number(o[:stars]) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
+  <div class="stat"><div class="v up"><%= growing ? "+#{compact_number(o[:stars_7d])}" : "—" %></div><div class="l"><%= t("category.stat_week") %></div></div>
+  <div class="stat"><div class="v"><%= number_with_delimiter(o[:new_repos]) %></div><div class="l"><%= t("stats.new_repos", days: Repository::NEW_DAYS) %></div></div>
+  <div class="stat"><div class="v"><%= o[:repos].positive? ? o[:active] * 100 / o[:repos] : 0 %>%</div><div class="l"><%= t("category.stat_active") %></div></div>
+</div>
+<% unless growing %><p class="note"><%= t("stats.collecting") %></p><% end %>
+
+<section class="box" aria-labelledby="h-cats">
+  <h2 id="h-cats"><%= t("stats.categories_h") %></h2>
+  <p class="mut sm"><%= t("stats.categories_hint") %></p>
+  <div class="tscroll">
+    <table class="dtable">
+      <thead><tr>
+        <th scope="col"><%= t("trending.category") %></th><th scope="col" class="n"><%= t("category.stat_projects") %></th>
+        <th scope="col" class="n"><%= t("category.stat_stars") %></th><th scope="col" class="n"><%= t("category.stat_week") %></th>
+        <th scope="col" class="n"><%= t("stats.growth") %></th><th scope="col" class="n"><%= t("stats.active_share") %></th>
+        <th scope="col"><%= t("stats.trend_30") %></th>
+      </tr></thead>
+      <tbody>
+        <% cats = growing ? s[:categories] : s[:categories].sort_by { -_1[:stars] } %>
+        <% cats.each do |c| %>
+          <tr>
+            <th scope="row"><a href="<%= category_path(c[:slug]) %>"><%= c[:icon] %> <%= c[:names][I18n.locale.to_s] || c[:names]["en"] %></a></th>
+            <td class="n"><%= number_with_delimiter(c[:repos]) %></td>
+            <td class="n"><%= compact_number(c[:stars]) %></td>
+            <td class="n up"><%= delta(c[:stars_7d]) %></td>
+            <td class="n"><%= growing ? number_to_percentage(c[:growth], precision: 2) : "—" %></td>
+            <td class="n"><%= c[:repos].positive? ? c[:active] * 100 / c[:repos] : 0 %>%</td>
+            <td><%= sparkline_svg(c[:trend], width: 90, height: 22) if c[:trend].size > 1 %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="grid g2" style="margin-top:14px">
+  <section class="box" aria-labelledby="h-lang">
+    <h2 id="h-lang"><%= t("stats.languages_h") %></h2>
+    <%= render "stats/bars", total: o[:repos], rows: s[:languages_by_repos].map { |l| { label: l[:name], value: l[:repos], color: lang_color(l[:name]), href: trending_path(period: "week", lang: l[:name].downcase) } } %>
+  </section>
+  <% if growing %>
+    <section class="box" aria-labelledby="h-lang-g">
+      <h2 id="h-lang-g"><%= t("stats.languages_growth_h") %></h2>
+      <%= render "stats/bars", rows: s[:languages_by_growth].map { |l| { label: l[:name], value: l[:stars_7d], text: "+#{compact_number(l[:stars_7d])}", color: lang_color(l[:name]) } } %>
+    </section>
+  <% end %>
+  <section class="box" aria-labelledby="h-lic">
+    <h2 id="h-lic"><%= t("stats.licenses_h") %></h2>
+    <%= render "stats/bars", total: o[:repos], rows: s[:licenses].map { |l| { label: l[:name] || t("repo.no_license"), value: l[:repos] } } %>
+  </section>
+  <section class="box" aria-labelledby="h-years">
+    <h2 id="h-years"><%= t("stats.years_h") %></h2>
+    <p class="mut sm"><%= t("stats.years_hint") %></p>
+    <%= columns_svg(s[:years].map { [_1[:year].to_s, _1[:repos]] }, label: t("stats.years_h")) %>
+  </section>
+</div>
+
+<p class="xs mut" style="margin-top:14px"><%= t("stats.method") %> <a href="<%= ranking_method_path %>"><%= t("trending.how") %></a> · <a href="<%= stats_path(format: :md) %>" rel="alternate" type="text/markdown">Markdown</a></p>
+
+<%= json_ld({ "@context" => "https://schema.org", "@type" => "Dataset", "name" => title,
+              "description" => t("stats.meta_description", count: o[:repos]), "url" => stats_url,
+              "dateModified" => s[:as_of].iso8601, "inLanguage" => SiteLocales::HREFLANG[I18n.locale.to_s],
+              "creator" => { "@type" => "Organization", "name" => "GitCompass", "url" => root_url },
+              "isAccessibleForFree" => true, "temporalCoverage" => "#{s[:years].first&.dig(:year)}/#{s[:as_of].year}",
+              "variableMeasured" => [t("category.stat_projects"), t("category.stat_stars"), t("category.stat_week"), t("stats.growth"), t("stats.active_share")],
+              "distribution" => [{ "@type" => "DataDownload", "encodingFormat" => "text/markdown", "contentUrl" => stats_url(format: :md) }] }) %>
