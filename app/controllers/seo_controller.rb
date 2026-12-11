@@ -1,0 +1,112 @@
+class SeoController < ApplicationController
+  SITEMAP_REPOS = 45_000
+
+  def robots
+    cache_page(edge: 1.day, browser: 1.day)
+    return if performed?
+    render plain: <<~TXT
+      # Search engines and AI assistants are welcome to index and cite this site.
+      User-agent: *
+      Allow: /
+      Disallow: /search
+      Disallow: /*/search
+
+      # AI crawlers (answer engines): explicitly allowed.
+      User-agent: GPTBot
+      User-agent: OAI-SearchBot
+      User-agent: ChatGPT-User
+      User-agent: ClaudeBot
+      User-agent: Claude-SearchBot
+      User-agent: Claude-User
+      User-agent: PerplexityBot
+      User-agent: Google-Extended
+      User-agent: Applebot-Extended
+      Allow: /
+      Disallow: /search
+
+      Sitemap: #{sitemap_index_url}
+    TXT
+  end
+
+  # https://llmstxt.org — a map of the site for language models.
+  def llms
+    cache_page(edge: 1.day, browser: 1.hour)
+    return if performed?
+    roots = Category.cached_roots
+    stats = { repos: Repository.listed.count, updated: Repository.maximum(:synced_at) }
+    body = +"# GitCompass\n\n"
+    body << "> GitCompass is a directory of open-source projects on GitHub. It tracks #{stats[:repos]} repositories, " \
+            "ranks them by star growth (day, week, month) and gives every project a published 0–100 quality score " \
+            "(momentum, maintenance, community, documentation, reliability). Data comes from the public GitHub API and " \
+            "is refreshed hourly (last update: #{stats[:updated]&.utc&.iso8601}). Available in 10 languages.\n\n"
+    body << "Each project page has a Markdown version: append `.md` to /r/{owner}/{repo} (for example #{repo_url(owner: 'torvalds', name: 'linux', locale: nil)}.md).\n\n"
+    body << "## Rankings\n\n"
+    %w[day week month].each { |p| body << "- [Trending (#{p})](#{trending_url(period: p, locale: nil)}): repositories ranked by stars gained in the last #{p}\n" }
+    body << "- [How the score and rankings work](#{ranking_method_url(locale: nil)})\n\n## Categories\n\n"
+    roots.each do |c|
+      body << "- [#{c.name(:en)}](#{category_url(c, locale: nil)}): #{c.repos_count} projects"
+      body << " — #{c.children.map { _1.name(:en) }.join(', ')}" if c.children.any?
+      body << "\n"
+    end
+    body << "\n## Optional\n\n- [Full list of top projects with summaries](#{llms_full_url})\n"
+    body << "- Languages: " + SiteLocales::ALL.map { |l| "[#{SiteLocales::NATIVE[l]}](#{root_url(locale: l == 'en' ? nil : l)})" }.join(", ") + "\n"
+    render plain: body, content_type: "text/markdown"
+  end
+
+  def llms_full
+    cache_page(edge: 1.day, browser: 1.hour)
+    return if performed?
+    body = Rails.cache.fetch(["llms_full", data_version], expires_in: 1.day) do
+      out = +"# GitCompass — top open-source projects by category\n\n"
+      out << "Data as of #{Date.current.iso8601}. Score = GitCompass quality score (0–100). Stars = GitHub stars.\n\n"
+      Category.cached_roots.each do |c|
+        repos = Repository.listed.in_categories(c.subtree_ids).order(score: :desc).includes(:translations).limit(15)
+        next if repos.empty?
+        out << "## #{c.name(:en)}\n\n"
+        repos.each do |r|
+          out << "- [#{r.full_name}](#{repo_url(owner: r.owner, name: r.name, locale: nil)}) — #{r.tagline(:en)} " \
+                 "(score #{r.score}, #{r.stars} stars, #{r.language || 'n/a'}, #{r.license || 'no license'})\n"
+        end
+        out << "\n"
+      end
+      out
+    end
+    render plain: body, content_type: "text/markdown"
+  end
+
+  def sitemap_index
+    cache_page(edge: 1.day, browser: 1.hour)
+    return if performed?
+    @locales = SiteLocales::ALL
+    render formats: :xml
+  end
+
+  def sitemap
+    loc = params[:locale]
+    cache_page(edge: 1.day, browser: 1.hour, etag: ["sitemap", loc])
+    return if performed?
+    xml = Rails.cache.fetch(["sitemap", loc, data_version], expires_in: 1.day) do
+      I18n.with_locale(loc) { build_sitemap(loc == "en" ? nil : loc) }
+    end
+    render xml: xml
+  end
+
+  private
+
+  def build_sitemap(prefix)
+    urls = [[root_url(locale: prefix), "hourly", "1.0"], [categories_url(locale: prefix), "daily", "0.8"],
+            [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"]]
+    %w[day week month].each { |p| urls << [trending_url(period: p, locale: prefix), "hourly", "0.9"] }
+    Category.where("repos_count > 0").find_each { |c| urls << [category_url(c, locale: prefix), "daily", "0.8"] }
+    Repository.listed.order(score: :desc).limit(SITEMAP_REPOS).pluck(:owner, :name, :updated_at).each do |o, n, at|
+      urls << [repo_url(owner: o, name: n, locale: prefix), "weekly", "0.6", at]
+    end
+    out = +%(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n)
+    urls.each do |u, freq, pri, at|
+      out << "<url><loc>#{ERB::Util.h(u)}</loc>"
+      out << "<lastmod>#{at.to_date.iso8601}</lastmod>" if at
+      out << "<changefreq>#{freq}</changefreq><priority>#{pri}</priority></url>\n"
+    end
+    out << "</urlset>\n"
+  end
+end

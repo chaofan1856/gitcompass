@@ -1,0 +1,42 @@
+# Primary data, Solid Cache and Solid Queue each live in their own database so
+# background jobs and cache churn never compete with page queries.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("DB_PORT", 5441) %>
+  username: <%= ENV.fetch("DB_USER", "gitcompass") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "gitcompass_dev") %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 }.to_i + 2 %>
+
+development:
+  primary:
+    <<: *default
+    database: gitcompass_development
+  cache:
+    <<: *default
+    database: gitcompass_development_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: gitcompass_development_queue
+    migrations_paths: db/queue_migrate
+
+test:
+  <<: *default
+  database: gitcompass_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+    # Behind PgBouncer (transaction pooling) prepared statements must be off.
+    prepared_statements: <%= ENV["PGBOUNCER"] ? false : true %>
+  cache:
+    <<: *primary_production
+    url: <%= ENV["CACHE_DATABASE_URL"] || ENV["DATABASE_URL"] %>
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    url: <%= ENV["QUEUE_DATABASE_URL"] || ENV["DATABASE_URL"] %>
+    migrations_paths: db/queue_migrate

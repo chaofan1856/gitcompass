@@ -1,0 +1,27 @@
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # Machine-readable entry points (not localised).
+  get "robots.txt" => "seo#robots", format: false, as: :robots
+  get "llms.txt" => "seo#llms", format: false, as: :llms
+  get "llms-full.txt" => "seo#llms_full", format: false, as: :llms_full
+  get "sitemap.xml" => "seo#sitemap_index", format: false, as: :sitemap_index
+  get "sitemaps/:locale.xml" => "seo#sitemap", as: :sitemap, format: false,
+      constraints: { locale: /#{SiteLocales::ALL.map { Regexp.escape(_1) }.join('|')}/ }
+  get "badge/:owner/:name.svg" => "badges#show", as: :badge, format: false,
+      constraints: { owner: /[^\/]+/, name: /[^\/]+?/ }
+
+  scope "(:locale)", locale: /#{SiteLocales::PREFIXED.map { Regexp.escape(_1) }.join('|')}/ do
+    root "home#index"
+    get "trending(/:period)" => "trending#index", as: :trending, constraints: { period: /day|week|month/ }
+    get "trending/:period/feed.xml" => "trending#feed", as: :trending_feed, format: false,
+        constraints: { period: /day|week|month/ }
+    get "categories" => "categories#index", as: :categories
+    get "c/:slug" => "categories#show", as: :category
+    get "r/:owner/:name" => "repositories#show", as: :repo,
+        constraints: { owner: /[^\/]+/, name: /[^\/]+?/, format: /md/ }
+    get "search" => "search#index", as: :search
+    get "about/ranking" => "pages#ranking", as: :ranking_method
+    get "about" => "pages#about", as: :about
+  end
+end

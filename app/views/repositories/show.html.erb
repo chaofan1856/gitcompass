@@ -1,0 +1,132 @@
+<% tr = @repo.translation %>
+<% tagline = @repo.tagline %>
+<% content_for :title, t("repo.title", name: @repo.full_name, tagline: tagline.to_s.truncate(60)) %>
+<% content_for :description, [tagline, t("repo.meta_tail", stars: number_with_delimiter(@repo.stars), score: @repo.score, language: @repo.language || "—")].compact.join(" ") .truncate(300) %>
+<% content_for :og_type, "article" %>
+<% content_for :og_image, "https://opengraph.githubassets.com/1/#{@repo.full_name}" %>
+<% content_for :head do %><link rel="alternate" type="text/markdown" href="<%= repo_url(owner: @repo.owner, name: @repo.name, format: :md) %>"><% end %>
+<% cat = @repo.primary_category %>
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="<%= categories_path %>"><%= t("nav.categories") %></a>
+  <% if cat&.parent %> › <a href="<%= category_path(cat.parent) %>"><%= cat.parent.name %></a><% end %>
+  <% if cat %> › <a href="<%= category_path(cat) %>"><%= cat.name %></a><% end %>
+</nav>
+<div class="rhead">
+  <img class="av" src="<%= @repo.owner_avatar_url %>&s=112" alt="<%= @repo.owner %>" width="56" height="56">
+  <div style="min-width:0">
+    <h1><span class="mut" style="font-weight:400"><%= @repo.owner %>/</span><%= @repo.name %>
+      <% if @repo.new? %><span class="badge b-new"><%= t("badge.new") %></span><% end %>
+      <% if @repo.anomaly %><span class="badge b-warn">⚠ <%= t("badge.anomaly") %></span><% end %>
+      <% if @repo.archived %><span class="badge b-warn"><%= t("badge.archived") %></span><% end %>
+    </h1>
+    <div class="meta" style="margin-top:6px">
+      <% if @repo.language %><span><span class="dot" style="background:<%= lang_color(@repo.language) %>"></span><%= @repo.language %></span><% end %>
+      <span>★ <%= number_with_delimiter(@repo.stars) %></span>
+      <span>⑂ <%= number_with_delimiter(@repo.forks) %></span>
+      <% if @repo.license %><span><%= @repo.license %></span><% end %>
+      <% if @repo.gh_pushed_at %><span><%= t("repo.pushed", time: time_ago_in_words(@repo.gh_pushed_at)) %></span><% end %>
+    </div>
+  </div>
+</div>
+<div class="actions">
+  <a class="btn pri" href="<%= @repo.github_url %>" rel="noopener"><%= t("repo.open_github") %> ↗</a>
+  <% if (home = @repo.safe_homepage) %><a class="btn" href="<%= home %>" rel="noopener nofollow"><%= t("repo.homepage") %> ↗</a><% end %>
+</div>
+
+<div class="cols">
+  <div style="display:grid;gap:14px;min-width:0">
+    <section class="box ai" aria-labelledby="h-what">
+      <h2 id="h-what"><%= t("repo.what") %></h2>
+      <% if tr&.what.present? %>
+        <dl style="margin:0">
+          <dd style="margin:0"><%= tr.what %></dd>
+          <% if tr.audience.present? %><dt><%= t("repo.audience") %></dt><dd><%= tr.audience %></dd><% end %>
+          <% if tr.difficulty.present? %><dt><%= t("repo.difficulty") %></dt><dd><%= difficulty_label(tr.difficulty) %></dd><% end %>
+        </dl>
+        <p class="xs mut" style="margin:10px 0 0"><%= t("repo.ai_note") %></p>
+      <% else %>
+        <p style="margin:0"><%= @repo.description.presence || t("repo.no_description") %></p>
+        <p class="xs mut" style="margin:10px 0 0"><%= t("repo.github_description_note") %></p>
+      <% end %>
+    </section>
+
+    <section class="box" aria-labelledby="h-hist">
+      <h2 id="h-hist"><%= t("repo.history") %></h2>
+      <% if (chart = history_svg(@history)) %>
+        <%= chart %>
+      <% else %>
+        <p class="mut sm"><%= t("repo.history_collecting") %></p>
+      <% end %>
+      <div class="meta" style="margin-top:8px">
+        <span><%= t("period.day") %>: <b class="up"><%= delta(@repo.stars_1d) %></b></span>
+        <span><%= t("period.week") %>: <b class="up"><%= delta(@repo.stars_7d) %></b></span>
+        <span><%= t("period.month") %>: <b class="up"><%= delta(@repo.stars_30d) %></b></span>
+        <% if @best_rank %><span><%= t("repo.best_rank", rank: @best_rank.rank, board: t("period.#{@best_rank.board}"), date: l(@best_rank.snapshot_on, format: :short)) %></span><% end %>
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="h-facts">
+      <h2 id="h-facts"><%= t("repo.facts") %></h2>
+      <table class="facts">
+        <tr><th><%= t("repo.stars") %></th><td><%= number_with_delimiter(@repo.stars) %></td></tr>
+        <tr><th><%= t("repo.forks") %></th><td><%= number_with_delimiter(@repo.forks) %></td></tr>
+        <tr><th><%= t("repo.open_issues") %></th><td><%= number_with_delimiter(@repo.open_issues) %></td></tr>
+        <tr><th><%= t("repo.language") %></th><td><%= @repo.language || "—" %></td></tr>
+        <tr><th><%= t("repo.license") %></th><td><%= @repo.license || t("repo.no_license") %></td></tr>
+        <% if @repo.gh_created_at %><tr><th><%= t("repo.created") %></th><td><%= l(@repo.gh_created_at.to_date, format: :long) %></td></tr><% end %>
+        <% if @repo.gh_pushed_at %><tr><th><%= t("repo.last_push") %></th><td><%= l(@repo.gh_pushed_at.to_date, format: :long) %></td></tr><% end %>
+        <tr><th><%= t("repo.categories") %></th><td><%= safe_join(@repo.categories.map { |c| link_to(c.name, category_path(c)) }, ", ") %></td></tr>
+      </table>
+      <% if @repo.topics.any? %>
+        <div class="topics" style="margin-top:10px"><% @repo.topics.each do |tp| %><a href="<%= search_path(q: tp) %>" rel="nofollow">#<%= tp %></a><% end %></div>
+      <% end %>
+      <p class="xs mut" style="margin:10px 0 0"><%= t("common.data_as_of", date: l((@repo.synced_at || Time.current).to_date, format: :long)) %></p>
+    </section>
+  </div>
+
+  <aside style="display:grid;gap:14px;align-content:start;min-width:0">
+    <section class="box" aria-labelledby="h-score" style="text-align:center">
+      <h2 id="h-score" style="text-align:left"><%= t("repo.score") %></h2>
+      <div class="ring <%= score_class(@repo.score) %>" style="--p:<%= @repo.score %>"><b><%= @repo.score %></b></div>
+      <div class="<%= score_class(@repo.score) %> sm"><%= t("score_label.#{@repo.score_label}") %></div>
+      <ul class="parts" style="text-align:left;margin-top:10px">
+        <% { momentum: @repo.score_momentum, maintenance: @repo.score_maintenance, community: @repo.score_community, docs: @repo.score_docs, reliability: @repo.score_reliability }.each do |k, v| %>
+          <li><span><%= t("score_part.#{k}") %></span><span class="bar"><i style="width:<%= v %>%"></i></span><b><%= v %></b></li>
+        <% end %>
+      </ul>
+      <p class="xs" style="text-align:left;margin:10px 0 0"><a href="<%= ranking_method_path %>"><%= t("trending.how") %></a></p>
+    </section>
+    <% if @similar.any? %>
+      <section class="box" aria-labelledby="h-sim">
+        <h2 id="h-sim"><%= t("repo.similar") %></h2>
+        <ul class="rows">
+          <% @similar.each do |s| %>
+            <li style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center">
+              <a class="nm" style="flex:1" href="<%= repo_link_path(s) %>"><%= s.full_name %></a>
+              <span class="score <%= score_class(s.score) %>"><%= s.score %></span>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+    <section class="box" aria-labelledby="h-badge">
+      <h2 id="h-badge"><%= t("repo.badge") %></h2>
+      <img src="<%= badge_path(owner: @repo.owner, name: @repo.name) %>" alt="GitCompass score" width="120" height="20" loading="lazy">
+      <pre><%= "[![GitCompass score](#{badge_url(owner: @repo.owner, name: @repo.name)})](#{repo_url(owner: @repo.owner, name: @repo.name, locale: nil)})" %></pre>
+    </section>
+  </aside>
+</div>
+<%= json_ld({
+  "@context" => "https://schema.org", "@type" => "SoftwareSourceCode",
+  "name" => @repo.name, "description" => tagline, "codeRepository" => @repo.github_url,
+  "url" => repo_url(owner: @repo.owner, name: @repo.name), "programmingLanguage" => @repo.language,
+  "license" => (@repo.license && "https://spdx.org/licenses/#{@repo.license}.html"),
+  "author" => { "@type" => "Organization", "name" => @repo.owner, "url" => "https://github.com/#{@repo.owner}" },
+  "dateCreated" => @repo.gh_created_at&.to_date&.iso8601, "dateModified" => @repo.gh_pushed_at&.to_date&.iso8601,
+  "keywords" => @repo.topics.join(", ").presence, "inLanguage" => SiteLocales::HREFLANG[I18n.locale.to_s],
+  "interactionStatistic" => [
+    { "@type" => "InteractionCounter", "interactionType" => "https://schema.org/LikeAction", "userInteractionCount" => @repo.stars, "name" => "GitHub stars" },
+    { "@type" => "InteractionCounter", "interactionType" => "https://schema.org/ShareAction", "userInteractionCount" => @repo.forks, "name" => "GitHub forks" }
+  ]
+}.compact) %>
+<%= json_ld(breadcrumbs_ld([[t("nav.categories"), categories_url], (cat&.parent && [cat.parent.name, category_url(cat.parent)]), (cat && [cat.name, category_url(cat)]), [@repo.full_name, repo_url(owner: @repo.owner, name: @repo.name)]].compact)) %>

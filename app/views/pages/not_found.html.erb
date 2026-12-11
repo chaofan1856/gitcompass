@@ -1,0 +1,8 @@
+<% content_for :title, t("errors.not_found") %>
+<% content_for(:noindex, true) %>
+<h1><%= t("errors.not_found") %></h1>
+<p class="mut"><%= t("errors.not_found_hint") %></p>
+<form class="search" style="margin:0" action="<%= search_path %>" method="get" role="search">
+  <input type="search" name="q" aria-label="<%= t("search.label") %>" placeholder="<%= t("search.placeholder") %>">
+  <button type="submit"><%= t("search.button") %></button>
+</form>

@@ -1,0 +1,19 @@
+<% content_for :title, @q.present? ? t("search.title_q", q: @q) : t("search.title") %>
+<% content_for(:noindex, true) %>
+<h1><%= t("search.title") %></h1>
+<form class="search" style="margin:0 0 14px" action="<%= search_path %>" method="get" role="search">
+  <label class="sr" for="sq"><%= t("search.label") %></label>
+  <input id="sq" type="search" name="q" value="<%= @q %>" placeholder="<%= t("search.placeholder") %>" enterkeyhint="search" <%= "autofocus" if @q.blank? %>>
+  <button type="submit"><%= t("search.button") %></button>
+</form>
+<% if @q.present? %>
+  <p class="mut sm"><%= t("search.results", count: @results.size, q: @q) %></p>
+  <% if @results.any? %>
+    <div class="grid g3"><% @results.each do |r| %><%= render "shared/repo_card", repo: r %><% end %></div>
+  <% else %>
+    <div class="note"><%= t("search.none") %> <a href="<%= categories_path %>"><%= t("common.all_categories") %></a></div>
+  <% end %>
+<% else %>
+  <p class="mut"><%= t("search.tips") %></p>
+  <nav class="chips"><% Category.cached_roots.each do |c| %><a class="chip" href="<%= category_path(c) %>"><%= c.icon %> <%= c.name %></a><% end %></nav>
+<% end %>

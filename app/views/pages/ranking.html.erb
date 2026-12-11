@@ -1,0 +1,22 @@
+<% content_for :title, t("method.title") %>
+<% content_for :description, t("method.meta_description") %>
+<article class="prose">
+  <h1><%= t("method.title") %></h1>
+  <p><%= t("method.intro") %></p>
+  <h2><%= t("method.trending_h") %></h2>
+  <p><%= t("method.trending_p") %></p>
+  <h2><%= t("method.score_h") %></h2>
+  <p><%= t("method.score_p") %></p>
+  <table>
+    <tr><th><%= t("method.dimension") %></th><th><%= t("method.weight") %></th><th><%= t("method.signals") %></th></tr>
+    <% { momentum: 25, maintenance: 25, community: 20, docs: 15, reliability: 15 }.each do |k, w| %>
+      <tr><td><%= t("score_part.#{k}") %></td><td><%= w %>%</td><td><%= t("method.signal_#{k}") %></td></tr>
+    <% end %>
+  </table>
+  <h2><%= t("method.anomaly_h") %></h2>
+  <p><%= t("method.anomaly_p") %></p>
+  <h2><%= t("method.categories_h") %></h2>
+  <p><%= t("method.categories_p") %></p>
+  <h2><%= t("method.data_h") %></h2>
+  <p><%= t("method.data_p") %></p>
+</article>

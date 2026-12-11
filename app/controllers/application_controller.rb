@@ -1,0 +1,52 @@
+class ApplicationController < ActionController::Base
+  # Pages carry no per-visitor state (no sessions, no cookies), which is what lets the
+  # CDN cache them whole. CSRF protection has nothing to protect here.
+  skip_forgery_protection
+  allow_browser versions: :modern, block: -> { } # never block, just a hint for Rails
+
+  around_action :switch_locale
+  after_action :drop_session_cookie
+
+  helper_method :data_version, :alternate_urls
+
+  private
+
+  def switch_locale(&action)
+    locale = request.path_parameters[:locale].to_s
+    locale = "en" unless SiteLocales::ALL.include?(locale)
+    I18n.with_locale(locale, &action)
+  end
+
+  def default_url_options
+    pinned = Rails.application.routes.default_url_options.slice(:host, :protocol)
+    pinned.merge(locale: I18n.locale == :en ? nil : I18n.locale)
+  end
+
+  def drop_session_cookie
+    request.session_options[:skip] = true
+  end
+
+  def data_version = Pipeline::CacheVersion.current
+
+  # Edge-cacheable for every visitor. While the CDN copy is being refreshed in the
+  # background, visitors keep getting the previous copy (stale-while-revalidate).
+  def cache_page(edge: 10.minutes, browser: 2.minutes, tags: [], etag: nil)
+    response.headers["Cache-Tag"] = (["all"] + tags).uniq.join(",")
+    browser = 0 if Rails.env.development?
+    expires_in browser, public: true, "s-maxage": edge.to_i,
+               stale_while_revalidate: 1.hour, stale_if_error: 1.day
+    fresh_when(etag: [APP_REVISION, data_version, I18n.locale, etag].compact, public: true)
+  end
+
+  # The same page in every language, for hreflang and the language switcher.
+  def alternate_urls
+    @alternate_urls ||= SiteLocales::ALL.index_with do |loc|
+      url_for(request.path_parameters.merge(request.query_parameters.slice("q", "lang", "cat", "new"))
+                                      .merge(locale: loc == "en" ? nil : loc, only_path: false))
+    end
+  end
+
+  def not_found
+    render "pages/not_found", status: :not_found
+  end
+end

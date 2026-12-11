@@ -1,0 +1,211 @@
+# Two-level taxonomy. names: [en, zh, zh-TW, ja, ko, es, pt, de, fr, ru]
+# topics: GitHub topics that map here; keywords: words matched in name/description.
+- slug: ai
+  icon: "🤖"
+  names: [AI & LLM, 人工智能与大模型, 人工智慧與大模型, AI・大規模言語モデル, AI·대규모 언어 모델, IA y LLM, IA e LLM, KI & LLM, IA & LLM, ИИ и LLM]
+  topics: [ai, artificial-intelligence, machine-learning, deep-learning, llm, large-language-models, generative-ai, gpt, openai, chatgpt, claude, anthropic, gemini, transformers, pytorch, tensorflow, neural-network, nlp, computer-vision, diffusion, stable-diffusion]
+  keywords: [llm, " ai ", " ai-", machine learning, deep learning, neural, gpt, language model, diffusion, inference, claude, openai, chatgpt, deepseek, gemini, qwen, " model"]
+  children:
+    - slug: ai-agents
+      names: [AI Agents, AI 智能体, AI 智慧代理, AIエージェント, AI 에이전트, Agentes de IA, Agentes de IA, KI-Agenten, Agents IA, ИИ-агенты]
+      topics: [ai-agents, agents, agent, autonomous-agents, multi-agent, agentic-ai, agentic, langchain, langgraph, crewai, autogen, ai-agent, browser-use, computer-use]
+      keywords: [agent, agentic, autonomous, skills, " skill", claude.md, agents.md]
+    - slug: mcp
+      names: [MCP & Tool Use, MCP 与工具调用, MCP 與工具呼叫, MCP・ツール連携, MCP·도구 호출, MCP y herramientas, MCP e ferramentas, MCP & Tools, MCP & outils, MCP и инструменты]
+      topics: [mcp, model-context-protocol, mcp-server, mcp-client, mcp-servers, function-calling, tool-use]
+      keywords: [mcp, model context protocol]
+    - slug: rag
+      names: [RAG & Knowledge Base, RAG 与知识库, RAG 與知識庫, RAG・ナレッジベース, RAG·지식 베이스, RAG y bases de conocimiento, RAG e bases de conhecimento, RAG & Wissensdatenbank, RAG & base de connaissances, RAG и базы знаний]
+      topics: [rag, retrieval-augmented-generation, knowledge-base, embeddings, semantic-search, llamaindex, graphrag]
+      keywords: [rag, retrieval, knowledge base, embedding]
+    - slug: local-llm
+      names: [Local LLM & Inference, 本地大模型与推理, 本地大模型與推論, ローカルLLM・推論, 로컬 LLM·추론, LLM locales e inferencia, LLM local e inferência, Lokale LLMs & Inferenz, LLM locaux & inférence, Локальные LLM и инференс]
+      topics: [llama, llamacpp, llama-cpp, ollama, gguf, vllm, inference, local-llm, quantization, mlx, onnx, inference-engine, llm-inference, llm-serving]
+      keywords: [local, inference, run locally, quantiz, serving]
+    - slug: ai-coding
+      names: [AI Coding, AI 编程, AI 程式設計, AIコーディング, AI 코딩, Programación con IA, Programação com IA, KI-Programmierung, Programmation IA, ИИ для программирования]
+      topics: [ai-coding, code-generation, copilot, coding-assistant, ai-code, code-assistant, claude-code, codex, vibe-coding, cursor]
+      keywords: [coding agent, code generation, coding assistant, copilot, claude code, codex, vibe cod, vibecod, opencode]
+    - slug: ml-frameworks
+      names: [ML Frameworks & Training, 机器学习框架与训练, 機器學習框架與訓練, 機械学習フレームワーク・学習, ML 프레임워크·학습, Frameworks de ML y entrenamiento, Frameworks de ML e treino, ML-Frameworks & Training, Frameworks ML & entraînement, ML-фреймворки и обучение]
+      topics: [pytorch, tensorflow, jax, keras, fine-tuning, training, reinforcement-learning, lora, finetuning, scikit-learn, mlops]
+      keywords: [training, fine-tun, framework for machine learning]
+    - slug: ai-media
+      names: ["Image, Video & Speech AI", 图像·视频·语音 AI, 影像·影片·語音 AI, 画像・動画・音声AI, 이미지·영상·음성 AI, "IA de imagen, vídeo y voz", "IA de imagem, vídeo e voz", "Bild-, Video- & Sprach-KI", "IA image, vidéo & voix", "ИИ для изображений, видео и речи"]
+      topics: [text-to-image, text-to-speech, speech-recognition, tts, asr, image-generation, video-generation, stable-diffusion, comfyui, whisper, voice-cloning, ocr]
+      keywords: [text-to-speech, speech, image generation, video generation, ocr, voice]
+- slug: frontend
+  icon: "🌐"
+  names: [Web Frontend, Web 前端, Web 前端, Webフロントエンド, 웹 프론트엔드, Frontend web, Frontend web, Web-Frontend, Front-end web, Веб-фронтенд]
+  topics: [frontend, react, vue, svelte, angular, nextjs, nuxt, css, tailwindcss, ui, ui-components, web-components, javascript, typescript, html, solidjs, astro, remix]
+  keywords: [react, vue, svelte, frontend, css, component]
+  children:
+    - slug: web-frameworks-frontend
+      names: [Frontend Frameworks, 前端框架, 前端框架, フロントエンドフレームワーク, 프론트엔드 프레임워크, Frameworks frontend, Frameworks frontend, Frontend-Frameworks, Frameworks front-end, Фронтенд-фреймворки]
+      topics: [react, vue, svelte, angular, nextjs, nuxt, solidjs, astro, remix, qwik, preact]
+      keywords: [framework for building user interfaces, meta-framework]
+    - slug: ui-components
+      names: [UI Components & Design, UI 组件与设计, UI 元件與設計, UIコンポーネント・デザイン, UI 컴포넌트·디자인, Componentes UI y diseño, Componentes UI e design, UI-Komponenten & Design, Composants UI & design, UI-компоненты и дизайн]
+      topics: [ui-components, component-library, design-system, tailwindcss, shadcn, shadcn-ui, icons, animation, ui, css-framework]
+      keywords: [component, design system, icons, animation, tailwind]
+    - slug: build-tools
+      names: [Build Tools & Bundlers, 构建工具, 建置工具, ビルドツール, 빌드 도구, Herramientas de build, Ferramentas de build, Build-Tools, Outils de build, Инструменты сборки]
+      topics: [bundler, vite, webpack, esbuild, rollup, build-tool, monorepo, turborepo, compiler, transpiler]
+      keywords: [bundler, build tool, monorepo]
+- slug: backend
+  icon: "⚙️"
+  names: [Backend & APIs, 后端与 API, 後端與 API, バックエンド・API, 백엔드·API, Backend y APIs, Backend e APIs, Backend & APIs, Backend & API, Бэкенд и API]
+  topics: [backend, api, rest-api, graphql, grpc, web-framework, http, microservices, server, authentication, auth, oauth, orm, rpc, websocket]
+  keywords: [backend, rest api, graphql, http server, web framework, microservice, orm, authentication]
+  children:
+    - slug: web-frameworks-backend
+      names: [Backend Frameworks, 后端框架, 後端框架, バックエンドフレームワーク, 백엔드 프레임워크, Frameworks backend, Frameworks backend, Backend-Frameworks, Frameworks back-end, Бэкенд-фреймворки]
+      topics: [web-framework, django, flask, fastapi, express, nestjs, spring-boot, rails, laravel, gin, fiber, actix-web, axum, hono]
+      keywords: [web framework]
+    - slug: auth
+      names: [Auth & Identity, 认证与身份, 驗證與身分, 認証・ID管理, 인증·신원, Autenticación e identidad, Autenticação e identidade, Auth & Identität, Authentification & identité, Аутентификация]
+      topics: [authentication, auth, oauth, oauth2, oidc, sso, identity, jwt, keycloak, passkeys]
+      keywords: [authentication, identity, sso, oauth]
+    - slug: messaging
+      names: [Messaging & Workflows, 消息队列与工作流, 訊息佇列與工作流, メッセージング・ワークフロー, 메시징·워크플로, Mensajería y flujos, Mensageria e fluxos, Messaging & Workflows, Messagerie & workflows, Очереди и воркфлоу]
+      topics: [message-queue, kafka, rabbitmq, workflow, workflow-engine, job-queue, event-driven, temporal, n8n, automation]
+      keywords: [message queue, workflow, job queue, event-driven]
+- slug: database
+  icon: "🗄️"
+  names: [Databases & Data, 数据库与数据, 資料庫與資料, データベース・データ, 데이터베이스·데이터, Bases de datos y datos, Bancos de dados e dados, Datenbanken & Daten, Bases de données & data, Базы данных и данные]
+  topics: [database, sql, nosql, postgresql, mysql, sqlite, redis, mongodb, vector-database, data-engineering, etl, analytics, olap, time-series, data-visualization, bi, big-data, dataframe, duckdb, clickhouse]
+  keywords: [database, sql, data pipeline, etl, analytics, vector]
+  children:
+    - slug: databases
+      names: [Database Engines, 数据库引擎, 資料庫引擎, データベースエンジン, 데이터베이스 엔진, Motores de bases de datos, Motores de bancos de dados, Datenbank-Engines, Moteurs de bases de données, СУБД]
+      topics: [database, postgresql, mysql, sqlite, redis, mongodb, nosql, key-value, time-series, olap, distributed-database, duckdb, clickhouse]
+      keywords: [database engine, key-value store, distributed database]
+    - slug: vector-db
+      names: [Vector Databases, 向量数据库, 向量資料庫, ベクトルデータベース, 벡터 데이터베이스, Bases de datos vectoriales, Bancos de dados vetoriais, Vektordatenbanken, Bases vectorielles, Векторные БД]
+      topics: [vector-database, vector-search, ann, similarity-search, faiss, milvus, qdrant]
+      keywords: [vector database, vector search, similarity search]
+    - slug: data-engineering
+      names: [Data Engineering & BI, 数据工程与 BI, 資料工程與 BI, データエンジニアリング・BI, 데이터 엔지니어링·BI, Ingeniería de datos y BI, Engenharia de dados e BI, Data Engineering & BI, Ingénierie des données & BI, Инженерия данных и BI]
+      topics: [data-engineering, etl, elt, data-pipeline, bi, business-intelligence, data-visualization, dashboard, dataframe, analytics, spark, airflow, dbt]
+      keywords: [data pipeline, etl, business intelligence, dashboard, dataframe]
+- slug: devops
+  icon: "☁️"
+  names: [DevOps & Cloud Native, DevOps 与云原生, DevOps 與雲原生, DevOps・クラウドネイティブ, DevOps·클라우드 네이티브, DevOps y cloud native, DevOps e cloud native, DevOps & Cloud Native, DevOps & cloud native, DevOps и cloud native]
+  topics: [devops, kubernetes, docker, containers, ci-cd, cicd, terraform, infrastructure-as-code, monitoring, observability, prometheus, grafana, cloud, serverless, helm, gitops, logging, aws, deployment, paas]
+  keywords: [kubernetes, docker, container, ci/cd, deploy, monitoring, observability, infrastructure]
+  children:
+    - slug: containers
+      names: [Containers & Kubernetes, 容器与 Kubernetes, 容器與 Kubernetes, コンテナ・Kubernetes, 컨테이너·Kubernetes, Contenedores y Kubernetes, Contêineres e Kubernetes, Container & Kubernetes, Conteneurs & Kubernetes, Контейнеры и Kubernetes]
+      topics: [kubernetes, docker, containers, k8s, helm, container, podman]
+      keywords: [kubernetes, container, docker]
+    - slug: observability
+      names: [Monitoring & Observability, 监控与可观测性, 監控與可觀測性, 監視・オブザーバビリティ, 모니터링·관측성, Monitorización y observabilidad, Monitoramento e observabilidade, Monitoring & Observability, Supervision & observabilité, Мониторинг и наблюдаемость]
+      topics: [monitoring, observability, prometheus, grafana, logging, tracing, opentelemetry, metrics, apm, uptime]
+      keywords: [monitoring, observability, metrics, tracing, logs]
+    - slug: ci-iac
+      names: [CI/CD & Infra as Code, CI/CD 与基础设施即代码, CI/CD 與基礎設施即程式碼, CI/CD・IaC, CI/CD·IaC, CI/CD e infraestructura como código, CI/CD e infraestrutura como código, CI/CD & Infrastructure as Code, CI/CD & infrastructure as code, CI/CD и IaC]
+      topics: [ci-cd, cicd, continuous-integration, github-actions, terraform, infrastructure-as-code, iac, ansible, gitops, pulumi, deployment, paas, self-hosted-paas]
+      keywords: [continuous integration, infrastructure as code, deploy]
+- slug: mobile-desktop
+  icon: "📱"
+  names: [Mobile & Desktop, 移动与桌面, 行動與桌面, モバイル・デスクトップ, 모바일·데스크톱, Móvil y escritorio, Mobile e desktop, Mobile & Desktop, Mobile & bureau, Мобильные и десктоп]
+  topics: [android, ios, flutter, react-native, swift, swiftui, kotlin, mobile, electron, tauri, desktop, desktop-app, macos, windows, linux-desktop, cross-platform, jetpack-compose]
+  keywords: [android, " ios", mobile app, desktop app, cross-platform, macos app, windows app]
+- slug: devtools
+  icon: "🛠️"
+  names: [Developer Tools, 开发者工具, 開發者工具, 開発者ツール, 개발자 도구, Herramientas de desarrollo, Ferramentas de desenvolvimento, Entwicklerwerkzeuge, Outils de développement, Инструменты разработчика]
+  topics: [developer-tools, devtools, cli, terminal, command-line, editor, vim, neovim, vscode, vscode-extension, git, linter, formatter, debugging, shell, tui, productivity-tools, code-quality, package-manager]
+  keywords: [cli, command-line, terminal, editor, git, linter, developer tool]
+  children:
+    - slug: terminal-cli
+      names: [Terminal & CLI, 终端与命令行, 終端機與命令列, ターミナル・CLI, 터미널·CLI, Terminal y CLI, Terminal e CLI, Terminal & CLI, Terminal & CLI, Терминал и CLI]
+      topics: [cli, terminal, command-line, tui, shell, zsh, bash, terminal-emulator, command-line-tool, prompt]
+      keywords: [command-line, terminal, cli tool, tui]
+    - slug: editors
+      names: [Editors & IDEs, 编辑器与 IDE, 編輯器與 IDE, エディタ・IDE, 에디터·IDE, Editores e IDE, Editores e IDEs, Editoren & IDEs, Éditeurs & IDE, Редакторы и IDE]
+      topics: [editor, vim, neovim, vscode, vscode-extension, ide, emacs, text-editor, code-editor, zed]
+      keywords: [editor, ide, neovim plugin]
+    - slug: code-quality
+      names: [Code Quality & Git, 代码质量与 Git, 程式碼品質與 Git, コード品質・Git, 코드 품질·Git, Calidad de código y Git, Qualidade de código e Git, Codequalität & Git, Qualité du code & Git, Качество кода и Git]
+      topics: [git, linter, formatter, static-analysis, code-quality, code-review, eslint, lint, refactoring, github]
+      keywords: [linter, formatter, static analysis, git]
+- slug: testing
+  icon: "🧪"
+  names: [Testing & QA, 测试与质量, 測試與品質, テスト・QA, 테스트·QA, Pruebas y QA, Testes e QA, Testing & QA, Tests & QA, Тестирование и QA]
+  topics: [testing, test, unit-testing, e2e, e2e-testing, playwright, selenium, test-automation, load-testing, benchmark, mocking, fuzzing, browser-automation, web-scraping, scraper, crawler]
+  keywords: [testing, test framework, e2e, browser automation, scraping, crawler]
+- slug: security
+  icon: "🔐"
+  names: [Security & Privacy, 安全与隐私, 安全與隱私, セキュリティ・プライバシー, 보안·개인정보, Seguridad y privacidad, Segurança e privacidade, Sicherheit & Datenschutz, Sécurité & vie privée, Безопасность и приватность]
+  topics: [security, cybersecurity, pentest, penetration-testing, privacy, encryption, cryptography, password-manager, vulnerability, vulnerability-scanner, osint, ctf, hacking, firewall, vpn, wireguard, proxy, malware-analysis, red-team, infosec]
+  keywords: [security, vulnerability, encryption, privacy, penetration, password, vpn, proxy]
+- slug: self-hosted
+  icon: "🏠"
+  names: [Self-hosted Apps, 自托管应用, 自架應用, セルフホストアプリ, 셀프 호스팅 앱, Apps autoalojadas, Apps auto-hospedados, Selbst gehostete Apps, Applications auto-hébergées, Self-hosted приложения]
+  topics: [self-hosted, selfhosted, home-automation, home-assistant, homelab, media-server, nas, cloud-storage, file-sharing, nextcloud, photos, rss, bookmarks, notes, note-taking, wiki, knowledge-management, pkm, obsidian, notion-alternative, crm, erp, cms, blog, forum, chat]
+  keywords: [self-hosted, selfhosted, home server, alternative to, open-source alternative]
+  children:
+    - slug: notes-knowledge
+      names: [Notes & Knowledge, 笔记与知识管理, 筆記與知識管理, ノート・ナレッジ管理, 노트·지식 관리, Notas y conocimiento, Notas e conhecimento, Notizen & Wissen, Notes & connaissances, Заметки и знания]
+      topics: [notes, note-taking, wiki, knowledge-management, pkm, obsidian, markdown-editor, notion-alternative, second-brain, bookmarks, read-it-later]
+      keywords: [note-taking, notes, wiki, knowledge base, notion]
+    - slug: media-files
+      names: ["Media, Photos & Files", 媒体、相册与文件, 媒體、相簿與檔案, メディア・写真・ファイル, 미디어·사진·파일, "Multimedia, fotos y archivos", "Mídia, fotos e arquivos", "Medien, Fotos & Dateien", "Médias, photos & fichiers", "Медиа, фото и файлы"]
+      topics: [media-server, photos, photo-management, file-sharing, cloud-storage, nas, music, streaming, jellyfin, plex, video-player, download-manager, torrent]
+      keywords: [media server, photo, file sharing, cloud storage, streaming]
+    - slug: smart-home
+      names: [Smart Home & Homelab, 智能家居与 Homelab, 智慧家庭與 Homelab, スマートホーム・ホームラボ, 스마트 홈·홈랩, Hogar inteligente y homelab, Casa inteligente e homelab, Smart Home & Homelab, Maison connectée & homelab, Умный дом и хоумлаб]
+      topics: [home-automation, home-assistant, homelab, smart-home, iot, esphome, zigbee, mqtt]
+      keywords: [home automation, smart home, homelab]
+    - slug: business-apps
+      names: [Business & Collaboration, 企业与协作, 企業與協作, ビジネス・コラボレーション, 비즈니스·협업, Negocio y colaboración, Negócios e colaboração, Business & Zusammenarbeit, Entreprise & collaboration, Бизнес и совместная работа]
+      topics: [crm, erp, cms, project-management, chat, team-chat, email, calendar, invoicing, helpdesk, forum, blog, low-code, no-code, headless-cms, analytics-platform, survey, forms]
+      keywords: [crm, erp, cms, project management, collaboration, low-code]
+- slug: games-graphics
+  icon: "🎮"
+  names: [Games & Graphics, 游戏与图形, 遊戲與圖形, ゲーム・グラフィックス, 게임·그래픽, Juegos y gráficos, Jogos e gráficos, Spiele & Grafik, Jeux & graphismes, Игры и графика]
+  topics: [game, game-engine, gamedev, game-development, godot, unity, unreal-engine, 3d, opengl, vulkan, webgl, threejs, graphics, shader, rendering, emulator, retro-gaming, pixel-art, minecraft]
+  keywords: [game engine, game, 3d, rendering, graphics, emulator]
+- slug: multimedia
+  icon: "🎬"
+  names: [Audio & Video, 音视频, 影音, 音声・動画, 오디오·비디오, Audio y vídeo, Áudio e vídeo, Audio & Video, Audio & vidéo, Аудио и видео]
+  topics: [video, audio, ffmpeg, video-editing, streaming, live-streaming, webrtc, music-player, podcast, youtube, youtube-dl, video-processing, audio-processing, obs, image-processing, image-editor]
+  keywords: [video, audio, ffmpeg, streaming, media player, image editor, photo editor, music]
+- slug: system
+  icon: "🧩"
+  names: [Systems & Low-level, 系统与底层, 系統與底層, システム・低レイヤー, 시스템·저수준, Sistemas y bajo nivel, Sistemas e baixo nível, Systeme & Low-Level, Systèmes & bas niveau, Системное программирование]
+  topics: [operating-system, os, kernel, linux, linux-kernel, compiler, programming-language, runtime, virtual-machine, webassembly, wasm, embedded, rtos, firmware, filesystem, networking, network, dns, http-proxy, reverse-proxy, load-balancer, interpreter, jit, garbage-collector]
+  keywords: [operating system, kernel, compiler, programming language, runtime, webassembly, network, reverse proxy, " os "]
+  children:
+    - slug: languages-runtimes
+      names: [Languages & Runtimes, 编程语言与运行时, 程式語言與執行環境, 言語・ランタイム, 언어·런타임, Lenguajes y runtimes, Linguagens e runtimes, Sprachen & Laufzeiten, Langages & runtimes, Языки и рантаймы]
+      topics: [programming-language, compiler, interpreter, runtime, virtual-machine, webassembly, wasm, jit, javascript-runtime, language]
+      keywords: [programming language, compiler, interpreter, runtime]
+    - slug: networking
+      names: [Networking & Proxies, 网络与代理, 網路與代理, ネットワーク・プロキシ, 네트워크·프록시, Redes y proxies, Redes e proxies, Netzwerk & Proxys, Réseau & proxys, Сети и прокси]
+      topics: [networking, network, dns, proxy, http-proxy, reverse-proxy, load-balancer, vpn, tunnel, p2p, socks5, cdn]
+      keywords: [network, proxy, tunnel, dns, p2p]
+    - slug: embedded-iot
+      names: [Embedded & IoT, 嵌入式与物联网, 嵌入式與物聯網, 組み込み・IoT, 임베디드·IoT, Embebidos e IoT, Embarcados e IoT, Embedded & IoT, Embarqué & IoT, Встраиваемые системы и IoT]
+      topics: [embedded, iot, arduino, esp32, raspberry-pi, microcontroller, firmware, rtos, robotics, ros, drone, hardware]
+      keywords: [embedded, microcontroller, firmware, robot, iot]
+- slug: blockchain
+  icon: "⛓️"
+  names: [Blockchain & Web3, 区块链与 Web3, 區塊鏈與 Web3, ブロックチェーン・Web3, 블록체인·Web3, Blockchain y Web3, Blockchain e Web3, Blockchain & Web3, Blockchain & Web3, Блокчейн и Web3]
+  topics: [blockchain, web3, ethereum, solidity, smart-contracts, bitcoin, defi, crypto, cryptocurrency, solana, nft, wallet, evm, zero-knowledge, zk]
+  keywords: [blockchain, ethereum, smart contract, web3, crypto]
+- slug: science
+  icon: "🔬"
+  names: [Science & Math, 科学计算与数学, 科學計算與數學, 科学計算・数学, 과학 계산·수학, Ciencia y matemáticas, Ciência e matemática, Wissenschaft & Mathematik, Science & mathématiques, Наука и математика]
+  topics: [scientific-computing, bioinformatics, physics, chemistry, mathematics, math, statistics, numpy, simulation, quantum, quantum-computing, astronomy, geospatial, gis, finance, quantitative-finance, trading, backtesting, economics, healthcare, medical-imaging]
+  keywords: [scientific, bioinformatics, simulation, quantum, statistics, geospatial, quantitative]
+- slug: productivity
+  icon: "⚡"
+  names: [Productivity & Utilities, 效率工具, 效率工具, 効率化ツール, 생산성 도구, Productividad y utilidades, Produtividade e utilitários, Produktivität & Tools, Productivité & utilitaires, Продуктивность и утилиты]
+  topics: [productivity, utility, utilities, macos-app, windows-app, launcher, clipboard, screenshot, screen-recorder, browser-extension, chrome-extension, firefox-addon, translation, ebook, pdf, markdown, keyboard, window-manager, automation]
+  keywords: [productivity, browser extension, screenshot, clipboard, launcher, pdf, translator]
+- slug: learning
+  icon: "📚"
+  names: [Learning Resources, 学习资源, 學習資源, 学習リソース, 학습 자료, Recursos de aprendizaje, Recursos de aprendizado, Lernressourcen, Ressources d'apprentissage, Учебные материалы]
+  topics: [awesome, awesome-list, lists, tutorial, tutorials, education, learning, course, interview, interview-questions, books, free-programming-books, cheatsheet, roadmap, algorithms, data-structures, leetcode, system-design, documentation, beginner-friendly, hacktoberfest]
+  keywords: [awesome, curated list, tutorial, course, interview, roadmap, learn, book, guide, cheatsheet, 教程, 学习, 新手, 面试]

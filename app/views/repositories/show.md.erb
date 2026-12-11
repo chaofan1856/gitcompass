@@ -1,0 +1,25 @@
+<% tr = @repo.translation %># <%= @repo.full_name %>
+
+> <%= @repo.tagline %>
+
+- GitHub: <%= @repo.github_url %>
+<% if (home = @repo.safe_homepage) %>- Homepage: <%= home %>
+<% end %>- <%= t("repo.stars") %>: <%= @repo.stars %> (+<%= @repo.stars_7d %> / 7d, +<%= @repo.stars_30d %> / 30d)
+- <%= t("repo.forks") %>: <%= @repo.forks %>
+- <%= t("repo.language") %>: <%= @repo.language || "—" %>
+- <%= t("repo.license") %>: <%= @repo.license || t("repo.no_license") %>
+- <%= t("repo.last_push") %>: <%= @repo.gh_pushed_at&.to_date&.iso8601 %>
+- <%= t("repo.categories") %>: <%= @repo.categories.map(&:name).join(", ") %>
+- <%= t("repo.score") %>: <%= @repo.score %>/100 (<%= t("score_part.momentum") %> <%= @repo.score_momentum %>, <%= t("score_part.maintenance") %> <%= @repo.score_maintenance %>, <%= t("score_part.community") %> <%= @repo.score_community %>, <%= t("score_part.docs") %> <%= @repo.score_docs %>, <%= t("score_part.reliability") %> <%= @repo.score_reliability %>)
+<% if tr&.what.present? %>
+## <%= t("repo.what") %>
+
+<%= tr.what %>
+<% if tr.audience.present? %>
+**<%= t("repo.audience") %>:** <%= tr.audience %>
+<% end %><% end %><% if @similar.any? %>
+## <%= t("repo.similar") %>
+
+<% @similar.each do |s| %>- [<%= s.full_name %>](<%= repo_url(owner: s.owner, name: s.name) %>) — <%= s.tagline %> (<%= t("repo.score") %> <%= s.score %>)
+<% end %><% end %>
+<%= t("common.data_as_of", date: (@repo.synced_at || Time.current).to_date.iso8601) %> · <%= repo_url(owner: @repo.owner, name: @repo.name) %>

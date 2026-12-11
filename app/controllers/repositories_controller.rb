@@ -1,0 +1,20 @@
+class RepositoriesController < ApplicationController
+  def show
+    @repo = Repository.includes(:translations, :primary_category, :categories)
+                      .find_by("lower(full_name) = ?", "#{params[:owner]}/#{params[:name]}".downcase)
+    return not_found unless @repo
+    if @repo.full_name != "#{params[:owner]}/#{params[:name]}"
+      return redirect_to repo_path(owner: @repo.owner, name: @repo.name, format: params[:format]), status: :moved_permanently
+    end
+    cache_page(edge: 1.hour, tags: ["repos", "repo-#{@repo.id}"], etag: [@repo.id, @repo.updated_at, params[:format]])
+    return if performed?
+
+    @history = @repo.daily_stats.where(day: 365.days.ago.to_date..).pluck(:day, :stars)
+    @similar = @repo.similar.includes(:translations).to_a
+    @best_rank = RankingEntry.where(repository_id: @repo.id, board: %w[day week month]).order(:rank, :snapshot_on).first
+    respond_to do |f|
+      f.html
+      f.md { render formats: :md, content_type: "text/markdown" }
+    end
+  end
+end

@@ -1,0 +1,6 @@
+<% here = request.path %>
+<a href="<%= trending_path(period: "day") %>" <%= 'aria-current=page' if here.include?("/trending") %>>🔥 <%= t("nav.trending") %></a>
+<a href="<%= trending_path(period: "week", new: 1) %>"><%= "🌱 " + t("nav.new") %></a>
+<a href="<%= categories_path %>" <%= 'aria-current=page' if here.include?("/categories") || here.include?("/c/") %>>🗂️ <%= t("nav.categories") %></a>
+<a href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>>🔍 <%= t("nav.search") %></a>
+<a href="<%= ranking_method_path %>" <%= 'aria-current=page' if here.include?("/about/ranking") %>>📏 <%= t("nav.method") %></a>

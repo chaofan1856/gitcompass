@@ -1,0 +1,61 @@
+<% year = Date.current.year %>
+<% title = t("category.title", name: @category.name, year: year) %>
+<% content_for :title, title %>
+<% content_for :description, t("category.meta_description", name: @category.name, count: @category.repos_count) %>
+<% content_for(:noindex, true) if params[:after].present? %>
+<nav class="crumbs" aria-label="breadcrumb"><a href="<%= categories_path %>"><%= t("nav.categories") %></a><% if @parent %> › <a href="<%= category_path(@parent) %>"><%= @parent.name %></a><% end %> › <%= @category.name %></nav>
+<h1><%= @category.icon %> <%= title %></h1>
+<div class="stats">
+  <div class="stat"><div class="v"><%= number_with_delimiter(@category.repos_count) %></div><div class="l"><%= t("category.stat_projects") %></div></div>
+  <div class="stat"><div class="v">★ <%= compact_number(@category.stars_total) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
+  <div class="stat"><div class="v up">+<%= compact_number(@category.stars_7d) %></div><div class="l"><%= t("category.stat_week") %></div></div>
+  <div class="stat"><div class="v"><%= @category.repos_count.positive? ? (@category.active_count * 100 / @category.repos_count) : 0 %>%</div><div class="l"><%= t("category.stat_active") %></div></div>
+</div>
+<% if @children.any? %>
+  <nav class="chips" aria-label="<%= t("category.subcategories") %>">
+    <% @children.each do |ch| %><a class="chip" href="<%= category_path(ch) %>"><%= ch.name %> <span class="mut"><%= ch.repos_count %></span></a><% end %>
+  </nav>
+<% end %>
+<% if @languages.any? %>
+  <p class="xs mut"><%= t("category.languages") %>: <%= @languages.map { |l, n| "#{l} (#{n})" }.join(" · ") %></p>
+<% end %>
+
+<nav class="tabs" aria-label="<%= t("category.sort") %>">
+  <% { "score" => t("category.sort_score"), "week" => t("category.sort_week"), "stars" => t("category.sort_stars") }.each do |k, label| %>
+    <a href="<%= category_path(@category, sort: (k unless k == "score")) %>" <%= "aria-current=page" if @sort == k %>><%= label %></a>
+  <% end %>
+</nav>
+<div class="grid g3" style="margin-top:12px">
+  <% @list.items.each do |r| %><%= render "shared/repo_card", repo: r, gain: (r.stars_7d if @sort == "week"), gain_label: t("period.week_short") %><% end %>
+</div>
+<% if @list.next_cursor %>
+  <a class="more" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), after: @list.next_cursor) %>" rel="next"><%= t("common.next_page") %> →</a>
+<% end %>
+
+<% if @top.present? %>
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq"><%= t("category.faq_title", name: @category.name) %></h2>
+    <h3><%= t("category.faq_best", name: @category.name, year: year) %></h3>
+    <ol>
+      <% @top.each do |r| %>
+        <li><a href="<%= repo_link_path(r) %>"><%= r.full_name %></a> — <%= r.tagline %> (<%= t("repo.score") %> <%= r.score %>, ★ <%= number_with_delimiter(r.stars) %>)</li>
+      <% end %>
+    </ol>
+    <% if @rising.any? %>
+      <h3><%= t("category.faq_rising", name: @category.name) %></h3>
+      <ol>
+        <% @rising.each do |e| %><li><a href="<%= repo_link_path(e.repository) %>"><%= e.repository.full_name %></a> — +<%= number_with_delimiter(e.value) %> ★ <%= t("period.week_short") %></li><% end %>
+      </ol>
+    <% end %>
+    <h3><%= t("category.faq_how") %></h3>
+    <p class="sm"><%= t("category.faq_how_answer") %> <a href="<%= ranking_method_path %>"><%= t("trending.how") %></a></p>
+    <p class="xs mut"><%= t("common.data_as_of", date: l(Date.current, format: :long)) %></p>
+  </section>
+  <%= json_ld({ "@context" => "https://schema.org", "@type" => "FAQPage", "mainEntity" => [
+        { "@type" => "Question", "name" => t("category.faq_best", name: @category.name, year: year),
+          "acceptedAnswer" => { "@type" => "Answer", "text" => @top.map { |r| "#{r.full_name}: #{r.tagline}" }.join("; ") } },
+        { "@type" => "Question", "name" => t("category.faq_how"),
+          "acceptedAnswer" => { "@type" => "Answer", "text" => t("category.faq_how_answer") } } ] }) %>
+<% end %>
+<%= json_ld(item_list_ld(@list.items, title)) %>
+<%= json_ld(breadcrumbs_ld([[t("nav.categories"), categories_url], (@parent && [@parent.name, category_url(@parent)]), [@category.name, category_url(@category)]].compact)) %>

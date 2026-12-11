@@ -1,0 +1,13 @@
+<% content_for :title, t("categories.title") %>
+<% content_for :description, t("categories.meta_description") %>
+<h1><%= t("categories.title") %></h1>
+<p class="mut"><%= t("categories.intro") %></p>
+<div class="grid g3">
+  <% @roots.each do |c| %>
+    <a class="cat" href="<%= category_path(c) %>">
+      <div class="t"><%= c.icon %> <%= c.name %></div>
+      <div class="s"><%= t("category.projects", count: c.repos_count) %> · ★ <%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
+      <% if c.children.any? %><div class="subs"><% c.children.each do |ch| %><span><%= ch.name %></span><% end %></div><% end %>
+    </a>
+  <% end %>
+</div>

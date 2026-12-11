@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<% @locales.each do |loc| %>  <sitemap><loc><%= sitemap_url(locale: loc) %></loc><lastmod><%= Date.current.iso8601 %></lastmod></sitemap>
+<% end %></sitemapindex>
