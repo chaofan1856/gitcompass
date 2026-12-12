@@ -1,0 +1,26 @@
+slug: productivity
+icon: "⚡"
+names: [Productivity & Utilities, 效率工具, 效率工具, 効率化ツール, 생산성 도구, Productividad y utilidades, Produtividade e utilitários, Produktivität & Tools, Productivité & utilitaires, Продуктивность и утилиты]
+topics: [productivity, utility, tool, tools, efficiency, workflow-tool, personal, everyday]
+keywords: [productivity, utility, efficiency, everyday, 效率, 工具]
+children:
+  - slug: browsers
+    names: [Web Browsers, 浏览器, 瀏覽器, Webブラウザ, 웹 브라우저, Navegadores web, Navegadores web, Webbrowser, Navigateurs web, Веб-браузеры]
+    topics: [browser, web-browser, browser-engine, chromium, firefox, firefox-based, chromium-based, webkit, gecko, vimium, keyboard-navigation, tabs, tab-manager]
+    keywords: [web browser, browser, browser engine, chromium, firefox, webkit, tab manag*, 浏览器]
+  - slug: office-docs
+    names: ["Office, PDF & Documents", 办公、PDF 与文档, 辦公、PDF 與文件, オフィス・PDF・文書, 오피스·PDF·문서, "Ofimática, PDF y documentos", "Escritório, PDF e documentos", "Office, PDF & Dokumente", "Bureautique, PDF & documents", "Офис, PDF и документы"]
+    topics: [office, office-suite, pdf, pdf-tools, pdf-viewer, pdf-editor, pdf-generation, docx, word, excel, xlsx, spreadsheet, presentation, ppt, pptx, slides, ebook-reader, epub, reader, writing, writing-tool, document-converter, pandoc, resume, cv, resume-template]
+    keywords: [office, pdf*, docx, word document*, excel, xlsx, spreadsheet*, presentation*, ppt*, epub, e-reader, writing, document convert*, pandoc, resume*, cv, 简历, 办公]
+  - slug: desktop-utilities
+    names: [Desktop Utilities & Launchers, 桌面工具与启动器, 桌面工具與啟動器, デスクトップユーティリティ・ランチャー, 데스크톱 유틸리티·런처, Utilidades de escritorio y lanzadores, Utilitários de desktop e lançadores, Desktop-Tools & Launcher, Utilitaires de bureau & lanceurs, Утилиты рабочего стола и лаунчеры]
+    topics: [launcher, app-launcher, raycast, alfred, spotlight, window-management, window-manager-macos, clipboard, clipboard-manager, hotkeys, keyboard-shortcuts, system-monitor, resource-monitor, traffic-monitor, cleaner, duplicate-finder, disk-usage, file-explorer, everything, search-tool, screen, wallpaper, wallpapers, dock, menubar-utility, keyboard-remapping, input-method, ime, rime]
+    keywords: [launcher, window manag*, move and resize windows, resize windows, clipboard*, hotkey*, keyboard shortcut*, system monitor, resource monitor, monitor of resources, network speed, cpu, cleaner, duplicate*, disk usage, file explorer, wallpaper*, input method, ime, rime, 输入法, 悬浮窗]
+  - slug: bots
+    names: [Bots & Personal Automation, 机器人与个人自动化, 機器人與個人自動化, ボット・個人向け自動化, 봇·개인 자동화, Bots y automatización personal, Bots e automação pessoal, Bots & persönliche Automatisierung, Bots & automatisation personnelle, Боты и личная автоматизация]
+    topics: [bot, bots, telegram-bot, discord-bot, slack-bot, wechat-bot, qq-bot, chatbot-framework, twitter-bot, auto-sign, checkin, script, scripts, scraper-bot, hacker-scripts, tasker, shortcut, shortcuts, ios-shortcuts]
+    keywords: [bot, bots, telegram bot, discord bot, slack bot, wechat bot, qq bot, auto sign*, check-in, scripts, shortcuts, 机器人, 签到, 脚本]
+  - slug: translation-reading
+    names: [Translation & Reading Tools, 翻译与阅读工具, 翻譯與閱讀工具, 翻訳・読書ツール, 번역·읽기 도구, Traducción y lectura, Tradução e leitura, Übersetzung & Lesen, Traduction & lecture, Перевод и чтение]
+    topics: [translation, translator, translate, immersive-translate, bilingual, dictionary, subtitle-translation, ocr-translate, deepl, google-translate, reading, reader-mode, speed-reading, spaced-repetition, flashcards, anki]
+    keywords: [translat*, translator, bilingual, dictionar*, spaced repetition, flashcard*, anki, reader mode, 翻译, 词典]

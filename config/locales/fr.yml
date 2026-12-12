@@ -60,6 +60,8 @@ fr:
     title: "Parcourir les projets open source par catégorie"
     meta_description: "Les projets open source de GitHub classés en 17 catégories et 29 sous-catégories, des agents IA aux applications auto-hébergées."
     intro: "Chaque projet est rangé dans une catégorie principale et jusqu'à deux autres, d'après ses topics GitHub et sa description."
+    jump: "Aller à"
+    counts: "%{roots} catégories, %{subs} sous-catégories"
   category:
     projects:
       one: "1 projet"
@@ -71,6 +73,8 @@ fr:
     stat_week: "Étoiles cette semaine"
     stat_active: "Actifs (commits sous 90 jours)"
     subcategories: "Sous-catégories"
+    all: "Tout"
+    all_languages: "Tous les langages"
     languages: "Langages principaux"
     sort: "Trier"
     sort_score: "Les mieux notés"

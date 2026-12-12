@@ -62,6 +62,8 @@ ru:
     title: "Open-source-проекты по категориям"
     meta_description: "Open-source-проекты GitHub в 17 категориях и 29 подкатегориях — от ИИ-агентов до self-hosted приложений."
     intro: "Каждый проект относится к одной основной категории и ещё максимум к двум — по темам GitHub и описанию."
+    jump: "Перейти к"
+    counts: "%{roots} категорий, %{subs} подкатегорий"
   category:
     projects:
       one: "%{count} проект"
@@ -75,6 +77,8 @@ ru:
     stat_week: "Звёзд за неделю"
     stat_active: "Активные (коммиты за 90 дней)"
     subcategories: "Подкатегории"
+    all: "Все"
+    all_languages: "Все языки"
     languages: "Основные языки"
     sort: "Сортировка"
     sort_score: "Лучшие по оценке"

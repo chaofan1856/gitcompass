@@ -24,6 +24,14 @@ module Github
       @seen
     end
 
+    # Adds or refreshes one repository by name (used by the admin). Returns it, or nil.
+    def import(full_name)
+      data = @client.repository(full_name) or return nil
+      RepoDailyStat.ensure_partitions!
+      upsert([data])
+      Repository.find_by(github_id: data["id"])
+    end
+
     private
 
     # Walks the star range [lo, hi] top-down, splitting whenever a range holds more

@@ -1,0 +1,30 @@
+slug: system
+icon: "🧩"
+names: [Systems & Low-level, 系统与底层, 系統與底層, システム・低レイヤー, 시스템·저수준, Sistemas y bajo nivel, Sistemas e baixo nível, Systeme & Low-Level, Systèmes & bas niveau, Системное программирование]
+topics: [systems-programming, low-level, operating-system, kernel, linux, unix, os, posix, assembly, memory, concurrency]
+keywords: [systems programming, low-level, operating system, kernel, linux, unix, posix, assembly, 操作系统, 内核]
+children:
+  - slug: languages-runtimes
+    names: [Programming Languages & Compilers, 编程语言与编译器, 程式語言與編譯器, プログラミング言語・コンパイラ, 프로그래밍 언어·컴파일러, Lenguajes de programación y compiladores, Linguagens de programação e compiladores, Programmiersprachen & Compiler, Langages de programmation & compilateurs, Языки программирования и компиляторы]
+    topics: [programming-language, language, compiler, compilers, interpreter, runtime, javascript-runtime, virtual-machine, jit, llvm, wasm, webassembly, parser, parser-generator, type-system, garbage-collector, bytecode, transpiler, rust-lang, golang-compiler, nodejs-runtime, bun, deno]
+    keywords: [programming language, language, compiler, interpreter, runtime, virtual machine, jit, llvm, webassembly, wasm, bytecode, garbage collect*, type system, parser generator, 编程语言, 编译器]
+  - slug: operating-systems
+    names: [Operating Systems & Distros, 操作系统与发行版, 作業系統與發行版, OS・ディストリビューション, 운영체제·배포판, Sistemas operativos y distribuciones, Sistemas operacionais e distribuições, Betriebssysteme & Distributionen, Systèmes d'exploitation & distributions, Операционные системы и дистрибутивы]
+    topics: [operating-system, os, kernel, linux-kernel, linux-distribution, distro, distribution, os-development, osdev, bootloader, uefi, firmware, hobby-os, unikernel, microkernel, rtos, freebsd, bsd, openbsd, android-rom, custom-rom, lede, openwrt-package]
+    keywords: [operating system, kernel, linux distribution, distro, bootloader, uefi, firmware, microkernel, rtos, freebsd, custom rom, opinionated linux, 操作系统]
+  - slug: virtualization
+    names: [Virtualization & Sandboxes, 虚拟化与沙箱, 虛擬化與沙箱, 仮想化・サンドボックス, 가상화·샌드박스, Virtualización y sandboxes, Virtualização e sandboxes, Virtualisierung & Sandboxes, Virtualisation & bacs à sable, Виртуализация и песочницы]
+    topics: [virtualization, virtual-machine, vm, hypervisor, qemu, kvm, virtualbox, vmware, proxmox, wsl, wsl2, sandbox, sandboxing, microvm, firecracker, gvisor, wine, compatibility-layer, isolation]
+    keywords: [pc emulator, x86 emulator, virtualiz*, virtual machine*, hypervisor, qemu, kvm, virtualbox, vmware, proxmox, wsl, windows subsystem for linux, sandbox*, microvm, wine, isolation]
+  - slug: networking
+    names: [Networking & Proxies, 网络与代理, 網路與代理, ネットワーク・プロキシ, 네트워크·프록시, Redes y proxies, Redes e proxies, Netzwerk & Proxys, Réseau & proxys, Сети и прокси]
+    topics: [network, networking, proxy, socks5, http-proxy, vpn, wireguard, openvpn, tunnel, tunneling, p2p, peer-to-peer, dns, dns-server, tcp, udp, quic, http3, ipv6, shadowsocks, v2ray, xray, clash, trojan, sing-box, hysteria, anticensorship, censorship-circumvention, dpi, gfw, tailscale, zerotier, mesh-network, frp, ngrok, reverse-tunnel, nat-traversal]
+    keywords: [network*, proxy, proxies, socks5, vpn, wireguard, tunnel*, p2p, peer-to-peer, dns, tcp, udp, quic, ipv6, shadowsocks, v2ray, xray, clash, trojan, sing-box, censorship, deep packet inspection, dpi, nat traversal, intranet penetration, 代理, 翻墙, 科学上网, 内网穿透, 网络]
+  - slug: embedded-iot
+    names: [Embedded & IoT, 嵌入式与物联网, 嵌入式與物聯網, 組み込み・IoT, 임베디드·IoT, Embebidos e IoT, Embarcados e IoT, Embedded & IoT, Embarqué & IoT, Встраиваемые системы и IoT]
+    topics: [embedded, embedded-systems, iot, internet-of-things, arduino, esp32, esp8266, raspberry-pi, raspberrypi, stm32, microcontroller, mcu, firmware, rtos, freertos, zephyr, hardware, pcb, kicad, fpga, verilog, risc-v, riscv, keyboard-firmware, qmk, zmk, mechanical-keyboard, sdr, radio, drone, px4, ardupilot]
+    keywords: [embedded, iot, internet of things, arduino, esp32, esp8266, raspberry pi, stm32, microcontroller*, firmware, hardware, pcb, fpga, verilog, risc-v, keyboard firmware, mechanical keyboard, radar, sdr, drone*, 嵌入式, 单片机, 物联网]
+  - slug: storage-compression
+    names: ["Storage, File Systems & Compression", 存储、文件系统与压缩, 儲存、檔案系統與壓縮, ストレージ・ファイルシステム・圧縮, 스토리지·파일 시스템·압축, "Almacenamiento, sistemas de archivos y compresión", "Armazenamento, sistemas de arquivos e compressão", "Speicher, Dateisysteme & Kompression", "Stockage, systèmes de fichiers & compression", "Хранилища, файловые системы и сжатие"]
+    topics: [storage, distributed-storage, file-system, filesystem, fuse, zfs, btrfs, ceph, compression, zstd, lz4, zip, archive, distributed-systems, raft, paxos, consensus, distributed-computing, high-performance, memory-allocator, allocator, io-uring]
+    keywords: [distributed storage, object storage, storage engine, file system, filesystem, fuse, zfs, compression, compress*, zstd, archiv*, distributed system*, raft, consensus, allocator, io_uring, 分布式存储]

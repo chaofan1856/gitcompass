@@ -1,0 +1,30 @@
+slug: libraries
+icon: "📦"
+names: [Libraries & SDKs, 通用库与 SDK, 通用函式庫與 SDK, ライブラリ・SDK, 라이브러리·SDK, Bibliotecas y SDK, Bibliotecas e SDKs, Bibliotheken & SDKs, Bibliothèques & SDK, Библиотеки и SDK]
+topics: [library, lib, sdk, utility, utilities, utils, util, helpers, header-only, single-file, modules, package]
+keywords: [library, libraries, lib, sdk, utility, utilities, utils, helpers, header-only, single-file, wrapper, bindings, 工具库, 类库]
+children:
+  - slug: utility-libs
+    names: [Utility Libraries, 工具函数库, 工具函式庫, ユーティリティライブラリ, 유틸리티 라이브러리, Bibliotecas de utilidades, Bibliotecas utilitárias, Utility-Bibliotheken, Bibliothèques utilitaires, Вспомогательные библиотеки]
+    topics: [utility-library, utility, utilities, utils, lodash, underscore, guava, functional-programming, collections, data-structures-library, datetime, date, time, moment, dayjs, date-fns, uuid, nanoid, id-generator, string, strings, math-library, i18n, internationalization, localization, l10n]
+    keywords: [utility belt, utility library, utilities, utils, functional programming, collections, date*, datetime, time zone*, uuid, unique id, id generator, string*, i18n, internationaliz*, localiz*, core libraries]
+  - slug: parsing-serialization
+    names: [Parsing & Serialization, 解析与序列化, 解析與序列化, パース・シリアライズ, 파싱·직렬화, Análisis y serialización, Parsing e serialização, Parsing & Serialisierung, Parsing & sérialisation, Парсинг и сериализация]
+    topics: [json, json-parser, yaml, toml, xml, csv, serialization, deserialization, msgpack, protobuf, parser, parsing, markdown-parser, html-parser, regex, regular-expression, bson, cbor, jsonschema]
+    keywords: [json, yaml, toml, xml, csv, serializ*, deserializ*, msgpack, pars*, regex, regular expression*]
+  - slug: validation-config
+    names: ["Validation, Config & Logging", 校验、配置与日志, 驗證、設定與日誌, バリデーション・設定・ロギング, 검증·설정·로깅, "Validación, configuración y logging", "Validação, configuração e logging", "Validierung, Konfiguration & Logging", "Validation, configuration & journalisation", "Валидация, конфигурация и логирование"]
+    topics: [validation, data-validation, schema, schema-validation, zod, pydantic, joi, yup, type-hints, configuration, config, dotenv, environment-variables, settings, logging-library, logger, log, structured-logging, dependency-injection, ioc]
+    keywords: [validat*, schema*, type hints, configuration, config, dotenv, environment variable*, settings, logger, logging library, structured logging, dependency injection]
+  - slug: http-networking-libs
+    names: [HTTP & Networking Libraries, HTTP 与网络库, HTTP 與網路函式庫, HTTP・ネットワークライブラリ, HTTP·네트워크 라이브러리, Bibliotecas HTTP y de red, Bibliotecas HTTP e de rede, HTTP- & Netzwerkbibliotheken, Bibliothèques HTTP & réseau, HTTP- и сетевые библиотеки]
+    topics: [http-client, http-library, requests, axios, fetch, okhttp, retrofit, networking-library, socket, sockets, async-io, asyncio, event-loop, netty, libuv, coroutines, rpc-framework, ssh-client, ftp, smtp-client]
+    keywords: [http client, http library, http request*, networking library, socket*, async i/o, asyncio, event loop, coroutine*, netty, rpc framework]
+  - slug: concurrency-perf
+    names: [Concurrency & Performance, 并发与高性能, 並行與高效能, 並行処理・高速化, 동시성·고성능, Concurrencia y rendimiento, Concorrência e desempenho, Nebenläufigkeit & Performance, Concurrence & performance, Конкурентность и производительность]
+    topics: [concurrency, parallel, parallelism, multithreading, threading, thread-pool, async, async-await, actor-model, lock-free, simd, high-performance, performance-optimization, memory-pool, zero-copy, rate-limiter, circuit-breaker, connection-pool]
+    keywords: [concurren*, parallel*, multithread*, thread pool, async, actor model, lock-free, simd, high-performance, high performance, zero-copy, rate limit*, circuit breaker, 高性能, 并发]
+  - slug: api-sdks
+    names: [API SDKs & Wrappers, API SDK 与封装库, API SDK 與封裝函式庫, API SDK・ラッパー, API SDK·래퍼, SDK y wrappers de APIs, SDKs e wrappers de APIs, API-SDKs & Wrapper, SDK & wrappers d'API, SDK и обёртки для API]
+    topics: [sdk, api-wrapper, api-client-library, client-library, wrapper, bindings, telegram-bot-api, discord-api, discord-py, openai-sdk, aws-sdk, stripe-api, twitter-api, github-api-client, google-api, unofficial-api, reverse-api]
+    keywords: [sdk, api wrapper, client library, wrapper, bindings, unofficial api, python wrapper, api for, interface to]

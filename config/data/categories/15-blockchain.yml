@@ -1,0 +1,22 @@
+slug: blockchain
+icon: "⛓️"
+names: [Blockchain & Fintech, 区块链与金融科技, 區塊鏈與金融科技, ブロックチェーン・フィンテック, 블록체인·핀테크, Blockchain y fintech, Blockchain e fintech, Blockchain & Fintech, Blockchain & fintech, Блокчейн и финтех]
+topics: [blockchain, web3, crypto, cryptocurrency, ethereum, bitcoin, solana, defi, nft, fintech, finance, trading]
+keywords: [blockchain, web3, crypto, cryptocurrenc*, ethereum, bitcoin, solana, defi, nft, fintech, finance, financial, trading, 区块链, 金融]
+children:
+  - slug: smart-contracts
+    names: [Smart Contracts & dApps, 智能合约与 DApp, 智慧合約與 DApp, スマートコントラクト・dApp, 스마트 컨트랙트·dApp, Contratos inteligentes y dApps, Contratos inteligentes e dApps, Smart Contracts & dApps, Contrats intelligents & dApps, Смарт-контракты и dApps]
+    topics: [smart-contracts, smart-contract, solidity, evm, dapp, dapps, hardhat, foundry, truffle, ethers, web3js, wagmi, viem, zero-knowledge-proofs, zkp, zk-rollup, layer2]
+    keywords: [smart contract*, solidity, evm, dapp*, hardhat, zero-knowledge proof*, zk rollup*, optimistic rollup*, layer 2]
+  - slug: chains-nodes
+    names: ["Blockchains, Nodes & Wallets", 公链、节点与钱包, 公鏈、節點與錢包, ブロックチェーン・ノード・ウォレット, 블록체인·노드·지갑, "Blockchains, nodos y wallets", "Blockchains, nós e carteiras", "Blockchains, Nodes & Wallets", "Blockchains, nœuds & portefeuilles", "Блокчейны, ноды и кошельки"]
+    topics: [bitcoin, ethereum, solana, cosmos, polkadot, substrate, full-node, consensus, wallet, crypto-wallet, hardware-wallet, lightning, lightning-network, explorer, block-explorer, mining, miner, validator, op-stack, optimism]
+    keywords: [blockchain node, full node, run a node, wallet*, lightning network, block explorer, mining, miner, validator*, layer 1, consensus client, execution client]
+  - slug: quant-trading
+    names: [Quant & Trading, 量化与交易, 量化與交易, クオンツ・トレーディング, 퀀트·트레이딩, Cuant y trading, Quant e trading, Quant & Trading, Quant & trading, Квант и трейдинг]
+    topics: [quant, quantitative-finance, quantitative-trading, algorithmic-trading, algo-trading, trading, trading-bot, trading-strategies, backtesting, backtest, stock, stocks, stock-market, stock-data, finance, financial-data, crypto-trading, market-data, portfolio, investment, options, forex, fintech, financial-forecasting]
+    keywords: [quant*, algorithmic trading, algo trading, trading*, trading bot, backtest*, stock*, market data, portfolio, invest*, forex, financial data, financial forecasting, 量化, 股票, 交易, 基金]
+  - slug: personal-finance
+    names: [Personal Finance & Accounting, 个人理财与记账, 個人理財與記帳, 個人財務・家計簿, 개인 재무·가계부, Finanzas personales y contabilidad, Finanças pessoais e contabilidade, Persönliche Finanzen & Buchhaltung, Finances personnelles & comptabilité, Личные финансы и учёт]
+    topics: [personal-finance, budget, budgeting, expense-tracker, money, money-manager, finance-tracker, accounting, ledger, plaintext-accounting, beancount, firefly-iii, invoice, tax, taxes]
+    keywords: [personal finance, budget*, expense*, money manag*, finance track*, ledger, plaintext accounting, beancount, tax*, 记账, 理财]

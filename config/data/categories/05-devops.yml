@@ -1,0 +1,36 @@
+slug: devops
+icon: "☁️"
+names: [DevOps & Cloud Native, DevOps 与云原生, DevOps 與雲原生, DevOps・クラウドネイティブ, DevOps·클라우드 네이티브, DevOps y cloud native, DevOps e cloud native, DevOps & Cloud Native, DevOps & cloud native, DevOps и cloud native]
+topics: [devops, cloud, cloud-native, sre, infrastructure, aws, azure, gcp, google-cloud, cloudflare, platform-engineering, deployment, cncf]
+keywords: [devops, cloud native, cloud-native, infrastructure, deploy*, aws, azure, gcp, cloudflare, sre, 运维, 云原生]
+children:
+  - slug: containers
+    names: [Docker & Containers, Docker 与容器, Docker 與容器, Docker・コンテナ, Docker·컨테이너, Docker y contenedores, Docker e contêineres, Docker & Container, Docker & conteneurs, Docker и контейнеры]
+    topics: [docker, containers, container, docker-compose, dockerfile, podman, containerd, oci, container-runtime, docker-image, docker-images, devcontainer, distroless, buildkit]
+    keywords: [docker*, container*, podman, containerd, docker compose, 容器]
+  - slug: kubernetes
+    names: [Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes, Kubernetes]
+    topics: [kubernetes, k8s, helm, helm-chart, helm-charts, kubectl, k3s, operator, kubernetes-operator, service-mesh, istio, envoy, gitops, argocd, flux, kustomize, cluster-management]
+    keywords: [kubernetes, k8s, helm, kubectl, k3s, operator, service mesh, istio, gitops, argo cd, cluster*]
+    strong: [kubernetes]
+  - slug: ci-iac
+    names: [CI/CD & Release, CI/CD 与发布, CI/CD 與發佈, CI/CD・リリース, CI/CD·릴리스, CI/CD y releases, CI/CD e releases, CI/CD & Releases, CI/CD & mises en production, CI/CD и релизы]
+    topics: [ci, cd, ci-cd, cicd, continuous-integration, continuous-delivery, continuous-deployment, github-actions, github-action, jenkins, gitlab-ci, drone, release-automation, semantic-release, changelog, actions]
+    keywords: [ci/cd, continuous integration, continuous delivery, continuous deployment, github action*, jenkins, pipeline*, release*, changelog]
+  - slug: iac
+    names: [Infrastructure as Code, 基础设施即代码, 基礎設施即程式碼, Infrastructure as Code, 코드형 인프라, Infraestructura como código, Infraestrutura como código, Infrastructure as Code, Infrastructure as code, Инфраструктура как код]
+    topics: [infrastructure-as-code, iac, terraform, opentofu, pulumi, ansible, chef, puppet, saltstack, cloudformation, cdk, configuration-management, nix, nixos, packer, vagrant, provisioning]
+    keywords: [infrastructure as code, infrastructure-as-code, terraform, ansible, pulumi, configuration management, provision*, nix]
+  - slug: paas-deploy
+    names: [PaaS & App Deployment, PaaS 与应用部署, PaaS 與應用部署, PaaS・アプリデプロイ, PaaS·앱 배포, PaaS y despliegue de apps, PaaS e deploy de apps, PaaS & App-Deployment, PaaS & déploiement d'applications, PaaS и деплой приложений]
+    topics: [paas, heroku, heroku-alternative, vercel, vercel-alternative, netlify, coolify, dokku, caprover, self-hosted-paas, deployment-tool, hosting, control-panel, server-panel, server-management, 1panel, baota]
+    strong: [paas]
+    keywords: [paas, heroku alternative, vercel alternative, netlify alternative, deploy your app*, deployment platform, server management panel, control panel, server panel, hosting panel, 运维面板, 服务器面板]
+  - slug: web-servers
+    names: [Web Servers & Gateways, Web 服务器与网关, Web 伺服器與閘道, Webサーバー・ゲートウェイ, 웹 서버·게이트웨이, Servidores web y gateways, Servidores web e gateways, Webserver & Gateways, Serveurs web & passerelles, Веб-серверы и шлюзы]
+    topics: [nginx, caddy, traefik, apache, haproxy, reverse-proxy, load-balancer, load-balancing, web-server, http-server, ingress, api-gateway, openresty, kong, apisix, envoy-proxy, tls, https, letsencrypt, acme, ssl-certificates]
+    keywords: [web server, http server, reverse proxy, load balanc*, ingress, nginx, caddy, traefik, haproxy, https, tls, ssl certificate*, let's encrypt, acme, 反向代理, 负载均衡]
+  - slug: observability
+    names: [Monitoring & Observability, 监控与可观测性, 監控與可觀測性, 監視・オブザーバビリティ, 모니터링·관측성, Monitorización y observabilidad, Monitoramento e observabilidade, Monitoring & Observability, Supervision & observabilité, Мониторинг и наблюдаемость]
+    topics: [monitoring, observability, metrics, logging, logs, tracing, distributed-tracing, opentelemetry, prometheus, grafana, apm, alerting, uptime, uptime-monitor, status-page, error-tracking, sentry, log-management, log-analysis, incident-management, ebpf]
+    keywords: [monitor*, observability, metrics, logging, logs, log management, tracing, telemetry, opentelemetry, prometheus, grafana, apm, alert*, uptime, status page, error tracking, incident*, 监控, 日志]

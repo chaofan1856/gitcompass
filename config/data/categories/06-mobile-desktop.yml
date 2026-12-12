@@ -1,0 +1,41 @@
+slug: mobile-desktop
+icon: "📱"
+names: [Mobile & Desktop, 移动与桌面, 行動與桌面, モバイル・デスクトップ, 모바일·데스크톱, Móvil y escritorio, Mobile e desktop, Mobile & Desktop, Mobile & bureau, Мобильные и десктоп]
+topics: [mobile, android, ios, desktop, desktop-app, gui, mobile-app, iphone, ipad, linux-desktop]
+keywords: [mobile, android, ios, iphone, ipad, desktop app*, desktop application, gui, 安卓, 桌面]
+children:
+  - slug: android
+    names: [Android, Android, Android, Android, Android, Android, Android, Android, Android, Android]
+    topics: [android, android-app, android-library, android-application, kotlin-android, jetpack-compose, android-development, android-studio, androidx, magisk, xposed, lsposed, adb, root, apk, fdroid, f-droid]
+    keywords: [android, apk, adb, magisk, xposed, lsposed, jetpack compose, 安卓]
+  - slug: ios-apple
+    names: [iOS & Apple Platforms, iOS 与苹果平台, iOS 與蘋果平台, iOS・Appleプラットフォーム, iOS·애플 플랫폼, iOS y plataformas Apple, iOS e plataformas Apple, iOS & Apple-Plattformen, iOS & plateformes Apple, iOS и платформы Apple]
+    topics: [ios, swift, swiftui, objective-c, uikit, xcode, iphone, ipad, ios-app, ios-library, watchos, visionos, cocoapods, swift-package-manager, apple]
+    keywords: [ios, swiftui, uikit, objective-c, iphone, ipad, xcode, watchos, visionos, cocoapods]
+  - slug: cross-platform-mobile
+    names: [Cross-platform Mobile (Flutter/RN), 跨平台移动开发（Flutter/RN）, 跨平台行動開發（Flutter/RN）, クロスプラットフォーム（Flutter/RN）, 크로스 플랫폼 모바일(Flutter/RN), Móvil multiplataforma (Flutter/RN), Mobile multiplataforma (Flutter/RN), Cross-Platform-Mobile (Flutter/RN), Mobile multiplateforme (Flutter/RN), Кроссплатформенная мобильная разработка (Flutter/RN)]
+    topics: [flutter, dart, react-native, expo, ionic, capacitor, kotlin-multiplatform, compose-multiplatform, uniapp, uni-app, maui, xamarin, nativescript, hybrid-app]
+    keywords: [flutter, react native, react-native, expo, ionic, capacitor, kotlin multiplatform, compose multiplatform, uni-app, uniapp]
+    strong: [flutter, react native]
+  - slug: mini-programs
+    names: [WeChat & Mini Programs, 微信与小程序, 微信與小程式, WeChat・ミニプログラム, 위챗·미니 프로그램, WeChat y miniprogramas, WeChat e miniprogramas, WeChat & Mini-Programme, WeChat & mini-programmes, WeChat и мини-программы]
+    topics: [wechat, weixin, miniprogram, mini-program, wechat-mini-program, wechat-weapp, weapp, wxapp, taro, mpvue, wepy, wechat-bot, alipay-mini-program, qq]
+    keywords: [wechat, weixin, mini program*, miniprogram, 小程序, 微信, 公众号]
+    strong: [小程序, mini program]
+  - slug: desktop-frameworks
+    names: [Desktop & GUI Frameworks, 桌面与 GUI 框架, 桌面與 GUI 框架, デスクトップ・GUIフレームワーク, 데스크톱·GUI 프레임워크, Frameworks de escritorio y GUI, Frameworks desktop e GUI, Desktop- & GUI-Frameworks, Frameworks bureau & GUI, Десктоп- и GUI-фреймворки]
+    topics: [electron, tauri, qt, gtk, wpf, winui, avalonia, imgui, dear-imgui, wails, gui-framework, gui-library, gui-toolkit, desktop-framework, egui, iced, slint, fyne, pyqt, tkinter, javafx, uwp, winforms]
+    strong: [build cross-platform desktop, desktop apps with, desktop application framework, gui framework, gui toolkit]
+    keywords: [electron, tauri, qt, gtk, wpf, winui, avalonia, imgui, wails, gui framework, gui library, gui toolkit, immediate mode gui, desktop framework, build desktop app*, native desktop]
+  - slug: macos-apps
+    names: [macOS Apps, macOS 应用, macOS 應用, macOSアプリ, macOS 앱, Apps para macOS, Apps para macOS, macOS-Apps, Applications macOS, Приложения для macOS]
+    topics: [macos-app, menubar, menu-bar, menubar-app, mac-app, macos-application, appkit, swift-macos]
+    keywords: [menu bar, menubar, for mac, for macos, mac app, macos app*]
+  - slug: windows-apps
+    names: [Windows Apps & Tweaks, Windows 应用与优化, Windows 應用與最佳化, Windowsアプリ・カスタマイズ, Windows 앱·최적화, Apps y ajustes para Windows, Apps e ajustes para Windows, Windows-Apps & Tweaks, Applications & réglages Windows, Приложения и твики для Windows]
+    topics: [windows-10, windows-11, win10, win11, windows-app, debloat, windows-tweaks, activator, kms, taskbar, winget]
+    keywords: [for windows, windows utility, windows 10, windows 11, win10, win11, debloat*, tweak*, activator, activation, kms, taskbar, 激活, 系统优化]
+  - slug: linux-desktop
+    names: [Linux Desktop & Dotfiles, Linux 桌面与 Dotfiles, Linux 桌面與 Dotfiles, Linuxデスクトップ・dotfiles, Linux 데스크톱·Dotfiles, Escritorio Linux y dotfiles, Desktop Linux e dotfiles, Linux-Desktop & Dotfiles, Bureau Linux & dotfiles, Рабочий стол Linux и dotfiles]
+    topics: [linux-desktop, wayland, wayland-compositor, x11, window-manager, tiling-window-manager, hyprland, sway, i3, i3wm, kde, gnome, gnome-extension, dotfiles, rice, ricing, arch-linux, archlinux, polybar, waybar, compositor, desktop-environment]
+    keywords: [wayland, x11, window manager, tiling, compositor, hyprland, sway, i3wm, kde, gnome, dotfiles, desktop environment, rice, arch linux]

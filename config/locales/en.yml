@@ -60,6 +60,8 @@ en:
     title: "Browse open-source projects by category"
     meta_description: "Open-source projects on GitHub organised into 17 categories and 29 sub-categories, from AI agents to self-hosted apps."
     intro: "Every project is filed under one main category and up to two more, based on its GitHub topics and description."
+    jump: "Jump to"
+    counts: "%{roots} categories, %{subs} sub-categories"
   category:
     projects:
       one: "1 project"
@@ -71,6 +73,8 @@ en:
     stat_week: "Stars this week"
     stat_active: "Active (pushed in 90 days)"
     subcategories: "Sub-categories"
+    all: "All"
+    all_languages: "All languages"
     languages: "Main languages"
     sort: "Sort"
     sort_score: "Top rated"

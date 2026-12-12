@@ -13,6 +13,23 @@ Rails.application.routes.draw do
   get "chart/:owner/:name.svg" => "charts#show", as: :chart, format: false,
       constraints: { owner: /[^\/]+/, name: /[^\/]+?/ }
 
+  # Manual maintenance of every piece of stored data (HTTP basic auth, never cached).
+  namespace :admin do
+    root "dashboard#index"
+    post "recompute" => "dashboard#recompute", as: :recompute
+    resources :categories, except: %i[show] do
+      get :export, on: :collection
+    end
+    resources :repositories, only: %i[index create edit update] do
+      member do
+        patch :categories
+        post :unlock
+        patch :translations
+        post :reset_translations
+      end
+    end
+  end
+
   scope "(:locale)", locale: /#{SiteLocales::PREFIXED.map { Regexp.escape(_1) }.join('|')}/ do
     root "home#index"
     get "trending(/:period)" => "trending#index", as: :trending, constraints: { period: /day|week|month/ }

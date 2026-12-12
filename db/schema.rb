@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -30,6 +30,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_000002) do
     t.integer "active_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "strong_keywords", default: [], null: false, array: true
+    t.boolean "manually_edited", default: false, null: false
     t.index ["parent_id"], name: "index_categories_on_parent_id"
     t.index ["slug"], name: "index_categories_on_slug", unique: true
   end
@@ -160,11 +162,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_000002) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "summary_attempted_at"
+    t.boolean "category_locked", default: false, null: false
+    t.boolean "hidden", default: false, null: false
+    t.string "ai_category"
+    t.boolean "anomaly_override"
     t.index "lower((full_name)::text)", name: "index_repositories_on_lower_full_name", unique: true
+    t.index ["category_locked"], name: "index_repositories_on_category_locked", where: "category_locked"
     t.index ["description"], name: "index_repositories_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["full_name"], name: "index_repositories_on_full_name_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["gh_created_at"], name: "index_repositories_on_gh_created_at"
     t.index ["github_id"], name: "index_repositories_on_github_id", unique: true
+    t.index ["hidden"], name: "index_repositories_on_hidden", where: "hidden"
     t.index ["language"], name: "index_repositories_on_language"
     t.index ["primary_category_id", "score"], name: "index_repositories_on_primary_category_id_and_score"
     t.index ["primary_category_id"], name: "index_repositories_on_primary_category_id"

@@ -1,0 +1,19 @@
+<% content_for :title, "概览" %>
+<h1>概览</h1>
+<div class="stats">
+  <% @stats.each do |label, v| %><div><span class="mut sm"><%= label %></span><b><%= v.is_a?(Integer) ? number_with_delimiter(v) : v %></b></div><% end %>
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>数据刷新</h2>
+  <p class="mut sm">最近同步：<%= @last_sync ? l(@last_sync.in_time_zone, format: :long) : "—" %>　·　页面缓存版本：<%= @data_version %></p>
+  <p class="sm">自动任务每小时运行一次。修改分类规则或异常判定后，可以立即重新计算：分类 → 评分 → 榜单 → 统计，约 1–2 分钟。</p>
+  <%= button_to "立即重新计算", admin_recompute_path, class: "p" %>
+</div>
+<div class="card">
+  <h2>能手工维护的内容</h2>
+  <ul class="sm">
+    <li><a href="<%= admin_categories_path %>">分类</a>：名称（10 种语言）、图标、排序、上级分类，以及自动分类用的话题、关键词和强信号词；也可以新建或删除分类，或把整套分类导出为 YAML。</li>
+    <li><a href="<%= admin_repositories_path %>">项目</a>：手工指定主分类和附加分类（指定后锁定，自动分类不再改动），隐藏项目，人工判定是否刷星异常，编辑 10 种语言的介绍（人工修改后 AI 不会覆盖），以及按名称添加新项目。</li>
+    <li>没有手工维护入口的数据（Star 数、评分、榜单、统计）都由 GitHub 数据自动计算，会随上面的修改在下次计算时更新。</li>
+  </ul>
+</div>

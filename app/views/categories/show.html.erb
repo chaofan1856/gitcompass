@@ -2,7 +2,7 @@
 <% title = t("category.title", name: @category.name, year: year) %>
 <% content_for :title, title %>
 <% content_for :description, t("category.meta_description", name: @category.name, count: @category.repos_count) %>
-<% content_for(:noindex, true) if params[:after].present? %>
+<% content_for(:noindex, true) if params[:after].present? || @lang %>
 <nav class="crumbs" aria-label="breadcrumb"><a href="<%= categories_path %>"><%= t("nav.categories") %></a><% if @parent %> › <a href="<%= category_path(@parent) %>"><%= @parent.name %></a><% end %> › <%= @category.name %></nav>
 <h1><%= @category.icon %> <%= title %></h1>
 <div class="stats">
@@ -11,25 +11,29 @@
   <div class="stat"><div class="v up">+<%= compact_number(@category.stars_7d) %></div><div class="l"><%= t("category.stat_week") %></div></div>
   <div class="stat"><div class="v"><%= @category.repos_count.positive? ? (@category.active_count * 100 / @category.repos_count) : 0 %>%</div><div class="l"><%= t("category.stat_active") %></div></div>
 </div>
-<% if @children.any? %>
+<% if @nav_children.any? %>
   <nav class="chips" aria-label="<%= t("category.subcategories") %>">
-    <% @children.each do |ch| %><a class="chip" href="<%= category_path(ch) %>"><%= ch.name %> <span class="mut"><%= ch.repos_count %></span></a><% end %>
+    <a class="chip<%= " on" if @category == @nav_parent %>" href="<%= category_path(@nav_parent) %>"><%= t("category.all") %> <span class="n"><%= @nav_parent.repos_count %></span></a>
+    <% @nav_children.each do |ch| %><a class="chip<%= " on" if ch == @category %>" href="<%= category_path(ch) %>" <%= "aria-current=page" if ch == @category %>><%= ch.name %> <span class="n"><%= ch.repos_count %></span></a><% end %>
   </nav>
 <% end %>
-<% if @languages.any? %>
-  <p class="xs mut"><%= t("category.languages") %>: <%= @languages.map { |l, n| "#{l} (#{n})" }.join(" · ") %></p>
+<% if @languages.size > 1 %>
+  <nav class="chips" aria-label="<%= t("category.languages") %>">
+    <a class="chip<%= " on" unless @lang %>" href="<%= category_path(@category, sort: (@sort unless @sort == "score")) %>"><%= t("category.all_languages") %></a>
+    <% @languages.each do |l, n| %><a class="chip<%= " on" if l == @lang %>" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), lang: l) %>" rel="nofollow"><%= l %> <span class="n"><%= n %></span></a><% end %>
+  </nav>
 <% end %>
 
 <nav class="tabs" aria-label="<%= t("category.sort") %>">
   <% { "score" => t("category.sort_score"), "week" => t("category.sort_week"), "stars" => t("category.sort_stars") }.each do |k, label| %>
-    <a href="<%= category_path(@category, sort: (k unless k == "score")) %>" <%= "aria-current=page" if @sort == k %>><%= label %></a>
+    <a href="<%= category_path(@category, sort: (k unless k == "score"), lang: @lang) %>" <%= "aria-current=page" if @sort == k %>><%= label %></a>
   <% end %>
 </nav>
 <div class="grid g3" style="margin-top:12px">
   <% @list.items.each do |r| %><%= render "shared/repo_card", repo: r, gain: (r.stars_7d if @sort == "week"), gain_label: t("period.week_short") %><% end %>
 </div>
 <% if @list.next_cursor %>
-  <a class="more" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), after: @list.next_cursor) %>" rel="next"><%= t("common.next_page") %> →</a>
+  <a class="more" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), lang: @lang, after: @list.next_cursor) %>" rel="next"><%= t("common.next_page") %> →</a>
 <% end %>
 
 <% if @top.present? %>

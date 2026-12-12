@@ -1,0 +1,19 @@
+slug: testing
+icon: "🧪"
+names: [Testing & QA, 测试与质量, 測試與品質, テスト・QA, 테스트·QA, Pruebas y QA, Testes e QA, Testing & QA, Tests & QA, Тестирование и QA]
+topics: [testing, test, tests, qa, quality-assurance, test-automation, testing-tools, automated-testing]
+keywords: [test*, testing, qa, quality assurance, 测试]
+children:
+  - slug: test-frameworks
+    names: [Test Frameworks, 测试框架, 測試框架, テストフレームワーク, 테스트 프레임워크, Frameworks de pruebas, Frameworks de testes, Test-Frameworks, Frameworks de test, Фреймворки тестирования]
+    topics: [unit-testing, test-framework, testing-framework, jest, vitest, mocha, pytest, junit, rspec, tdd, bdd, mocking, assertions, snapshot-testing, property-based-testing, fuzzing, fuzz-testing, coverage, code-coverage, mutation-testing]
+    keywords: [test framework, testing framework, unit test*, test runner, tdd, bdd, mock*, assertion*, property-based, fuzz*, coverage, test cases, naughty strings]
+  - slug: browser-automation
+    names: [Browser Automation & E2E, 浏览器自动化与端到端测试, 瀏覽器自動化與端對端測試, ブラウザ自動化・E2Eテスト, 브라우저 자동화·E2E, Automatización de navegador y E2E, Automação de navegador e E2E, Browser-Automatisierung & E2E, Automatisation de navigateur & E2E, Автоматизация браузера и E2E]
+    topics: [e2e, e2e-testing, end-to-end-testing, playwright, puppeteer, selenium, cypress, webdriver, headless-browser, headless-chrome, browser-automation, automation-testing, appium, ui-testing, visual-regression, chromedriver]
+    keywords: [end-to-end, e2e, playwright, puppeteer, selenium, cypress, webdriver, headless browser, headless chrome, browser automation, ui test*, visual regression]
+  - slug: load-testing
+    names: [Load & Performance Testing, 压测与性能测试, 壓測與效能測試, 負荷・性能テスト, 부하·성능 테스트, Pruebas de carga y rendimiento, Testes de carga e desempenho, Last- & Performancetests, Tests de charge & performance, Нагрузочное тестирование]
+    topics: [load-testing, performance-testing, stress-testing, benchmark-tool, http-benchmark, k6, jmeter, locust, gatling, wrk, chaos-engineering, chaos-testing]
+    keywords: [load test*, load generat*, stress test*, performance test*, http benchmark*, benchmarking tool, chaos engineering, 压测, 压力测试]
+    strong: [load testing, http benchmarking]

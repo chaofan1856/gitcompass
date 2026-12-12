@@ -1,0 +1,34 @@
+slug: self-hosted
+icon: "🏠"
+names: [Self-hosted Apps, 自托管应用, 自架應用, セルフホストアプリ, 셀프 호스팅 앱, Apps autoalojadas, Apps auto-hospedados, Selbst gehostete Apps, Applications auto-hébergées, Self-hosted приложения]
+topics: [self-hosted, selfhosted, self-hosting, selfhost, homelab, home-server, open-source-alternative, alternative, local-first, nas]
+keywords: [self-hosted, selfhosted, self hosted, self-hostable, self-host, homelab, home server, open source alternative, alternative to, local-first, nas, 自托管, 私有部署]
+children:
+  - slug: notes-knowledge
+    names: [Notes & Knowledge Management, 笔记与知识管理, 筆記與知識管理, ノート・ナレッジ管理, 노트·지식 관리, Notas y gestión del conocimiento, Notas e gestão do conhecimento, Notizen & Wissensmanagement, Notes & gestion des connaissances, Заметки и управление знаниями]
+    topics: [notes, note-taking, notes-app, knowledge-management, pkm, second-brain, obsidian, obsidian-plugin, logseq, notion, notion-alternative, zettelkasten, wiki, personal-wiki, outliner, journal, diary, memos, bookmarks-manager]
+    keywords: [note*, note-taking, knowledge management, knowledge base, second brain, obsidian, logseq, notion, zettelkasten, personal wiki, outliner, journal*, diary, memo*, 笔记, 知识管理]
+  - slug: media-files
+    names: [Media Servers & Photos, 媒体服务器与相册, 媒體伺服器與相簿, メディアサーバー・写真, 미디어 서버·사진, Servidores multimedia y fotos, Servidores de mídia e fotos, Medienserver & Fotos, Serveurs multimédias & photos, Медиасерверы и фото]
+    topics: [media-server, jellyfin, plex, emby, kodi, photos, photo-management, gallery, immich, google-photos-alternative, music-server, navidrome, audiobookshelf, ebooks, calibre, comics, manga, manga-reader, anime, sonarr, radarr, arr, torrent, bittorrent, qbittorrent]
+    keywords: [media server, media center, jellyfin, plex, emby, kodi, photo*, gallery, music server, audiobook*, ebook*, comic*, manga, anime, torrent*, bittorrent, 相册, 漫画, 动漫]
+  - slug: file-storage-backup
+    names: ["File Sync, Cloud Drive & Backup", 文件同步、网盘与备份, 檔案同步、雲端硬碟與備份, ファイル同期・クラウドドライブ・バックアップ, 파일 동기화·클라우드 드라이브·백업, "Sincronización de archivos, nube y copias de seguridad", "Sincronização de arquivos, nuvem e backup", "Dateisync, Cloud-Speicher & Backup", "Synchronisation, cloud & sauvegarde", "Синхронизация, облачный диск и бэкапы"]
+    topics: [file-sharing, file-sync, file-manager, cloud-storage, cloud-drive, nextcloud, owncloud, seafile, syncthing, webdav, s3, object-storage, minio, backup, backups, restic, rclone, alist, baidu-netdisk, aliyundrive, aliyunpan, netdisk, pan, file-transfer, file-upload, airdrop]
+    keywords: [file shar*, file sync*, sync files, cloud storage, cloud drive, file manager, file transfer, webdav, object storage, s3, backup*, dedup*, rclone, 网盘, 云盘, 直链, 文件传输, 备份]
+  - slug: communication
+    names: ["Chat, Email & Social", 聊天、邮件与社交, 聊天、郵件與社交, チャット・メール・SNS, 채팅·이메일·소셜, "Chat, correo y redes sociales", "Chat, e-mail e redes sociais", "Chat, E-Mail & Social", "Chat, e-mail & réseaux sociaux", "Чаты, почта и соцсети"]
+    topics: [messenger, messaging, instant-messaging, im, matrix, matrix-org, mattermost, rocketchat, slack-alternative, discord-alternative, email, email-client, mail-server, smtp, imap, newsletter, fediverse, activitypub, mastodon, bluesky, social-network, telegram, telegram-desktop, signal, xmpp, video-conferencing, meeting, discord]
+    keywords: [chat app, chat server, team chat, messenger, messaging app, instant messag*, matrix, slack alternative, discord alternative, email*, e-mail, mail server, smtp, imap, newsletter*, fediverse, activitypub, mastodon, social network*, video conferenc*, meeting*, 即时通讯, 邮件]
+  - slug: rss-reading
+    names: ["RSS, Read-later & Bookmarks", RSS、稍后读与书签, RSS、稍後讀與書籤, RSS・あとで読む・ブックマーク, RSS·나중에 읽기·북마크, "RSS, leer más tarde y marcadores", "RSS, ler depois e favoritos", "RSS, Read-later & Lesezeichen", "RSS, lecture différée & favoris", "RSS, «прочитать позже» и закладки"]
+    topics: [rss, rss-reader, rss-feed, atom, feed-reader, rsshub, read-it-later, readlater, bookmarks, bookmark-manager, pocket-alternative, web-archive, archiving, reader, newsletter-reader]
+    keywords: [rss, feed reader, read-it-later, read later, bookmark*, web archiv*, archiving, 订阅]
+  - slug: smart-home
+    names: [Smart Home & Homelab, 智能家居与 Homelab, 智慧家庭與 Homelab, スマートホーム・ホームラボ, 스마트 홈·홈랩, Hogar inteligente y homelab, Casa inteligente e homelab, Smart Home & Homelab, Maison connectée & homelab, Умный дом и хоумлаб]
+    topics: [home-automation, smart-home, home-assistant, homeassistant, hacs, homebridge, homekit, zigbee, z-wave, esphome, tasmota, iot-platform, homelab, home-lab, dashboard-homelab, startpage, homepage, dashy, router, openwrt, nas]
+    keywords: [home automation, smart home, home assistant, homekit, zigbee, homelab, home lab, start page, startpage, openwrt, nas, 智能家居]
+  - slug: business-apps
+    names: [Business & Collaboration, 企业与协作, 企業與協作, ビジネス・コラボレーション, 비즈니스·협업, Negocio y colaboración, Negócios e colaboração, Business & Zusammenarbeit, Entreprise & collaboration, Бизнес и совместная работа]
+    topics: [erp, crm, hr, hrm, project-management, kanban, task-management, issue-tracker, jira-alternative, trello-alternative, helpdesk, customer-support, ticketing, accounting, invoicing, inventory, scheduling, calendar, booking, survey, forms, office-suite, collaboration, team-collaboration, okr]
+    keywords: [erp, crm, project management, kanban, task manag*, issue track*, helpdesk, customer support, ticket*, accounting, invoic*, inventory, calendar, booking, survey*, collaborat*, 项目管理, 协作]

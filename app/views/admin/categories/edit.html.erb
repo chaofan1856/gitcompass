@@ -1,0 +1,4 @@
+<% content_for :title, "编辑分类" %>
+<h1><%= @category.icon %> 编辑分类：<%= @category.name %></h1>
+<p class="mut sm"><%= number_with_delimiter(@category.repos_count) %> 个项目 · <a href="<%= category_path(slug: @category.slug) %>" target="_blank">查看分类页 ↗</a> · <a href="<%= admin_repositories_path(cat: @category.slug) %>">管理这些项目</a></p>
+<%= render "form" %>

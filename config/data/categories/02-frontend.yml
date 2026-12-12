@@ -1,0 +1,47 @@
+slug: frontend
+icon: "🌐"
+names: [Web Frontend, Web 前端, Web 前端, Webフロントエンド, 웹 프론트엔드, Frontend web, Frontend web, Web-Frontend, Front-end web, Веб-фронтенд]
+topics: [frontend, front-end, react, reactjs, vue, vuejs, vue3, svelte, angular, nextjs, nuxt, tailwindcss, web-components, solidjs, astro, remix, jquery, dom, spa, web-development, webdev]
+keywords: [frontend, front-end, react, vue, svelte, angular, jquery, css, dom, web page*, single-page, 前端]
+children:
+  - slug: web-frameworks-frontend
+    names: [Frontend Frameworks, 前端框架, 前端框架, フロントエンドフレームワーク, 프론트엔드 프레임워크, Frameworks frontend, Frameworks frontend, Frontend-Frameworks, Frameworks front-end, Фронтенд-фреймворки]
+    topics: [react, reactjs, vue, vuejs, vue3, svelte, sveltekit, angular, nextjs, nuxt, nuxtjs, solidjs, astro, remix, qwik, preact, alpinejs, htmx, lit, jquery, ssr, meta-framework, react-native-web]
+    keywords: [framework for building user interfaces, javascript framework, ui framework, meta-framework, user interfaces, react framework, vue framework, server-side rendering, htmx, alpine, jquery, javascript library]
+  - slug: ui-components
+    names: [UI Components & Design Systems, UI 组件库与设计系统, UI 元件庫與設計系統, UIコンポーネント・デザインシステム, UI 컴포넌트·디자인 시스템, Componentes UI y sistemas de diseño, Componentes UI e design systems, UI-Komponenten & Designsysteme, Composants UI & design systems, UI-компоненты и дизайн-системы]
+    topics: [ui-components, component-library, components, design-system, shadcn, shadcn-ui, material-design, material-ui, antd, ant-design, element-ui, bootstrap, radix-ui, headless-ui, ui-kit, ui-library, react-components, vue-components, admin-template, admin-dashboard, dashboard-template]
+    keywords: [component*, design system, ui kit, ui library, admin template, admin dashboard, dashboard template, admin panel, carousel, modal*, tooltip*, datepicker, 组件库, 后台管理]
+  - slug: css-styling
+    names: [CSS & Styling, CSS 与样式, CSS 與樣式, CSS・スタイリング, CSS·스타일링, CSS y estilos, CSS e estilos, CSS & Styling, CSS & styles, CSS и стили]
+    topics: [css, css3, tailwindcss, tailwind, css-framework, sass, scss, less, postcss, css-in-js, styled-components, themes, theme, dark-mode, responsive]
+    keywords: [css, tailwind, sass, scss, stylesheet*, css framework, theme, themes, styling, responsive, dark mode]
+  - slug: state-management
+    names: [State & Data Fetching, 状态管理与数据请求, 狀態管理與資料請求, 状態管理・データ取得, 상태 관리·데이터 패칭, Estado y obtención de datos, Estado e busca de dados, State & Data Fetching, État & récupération de données, Состояние и загрузка данных]
+    topics: [state-management, redux, mobx, zustand, pinia, vuex, react-query, tanstack, swr, immutable, signals, rxjs, reactive-programming, apollo-client, forms, form-validation, react-hooks, hooks, router, react-router]
+    keywords: [state management, redux, mobx, zustand, immutable, reactive, signals, data fetching, hooks, router, routing, form*]
+  - slug: animation-canvas
+    names: ["Animation, Canvas & WebGL", 动画、Canvas 与 WebGL, 動畫、Canvas 與 WebGL, アニメーション・Canvas・WebGL, 애니메이션·Canvas·WebGL, "Animación, Canvas y WebGL", "Animação, Canvas e WebGL", "Animation, Canvas & WebGL", "Animation, Canvas & WebGL", "Анимация, Canvas и WebGL"]
+    topics: [animation, animations, css-animations, canvas, html5-canvas, webgl, webgpu, threejs, three-js, svg, particles, scroll, parallax, lottie, motion, gsap, creative-coding, generative-art]
+    keywords: [animat*, canvas, webgl, webgpu, three.js, threejs, svg, particle*, scroll, parallax, motion, creative coding, generative art]
+  - slug: charts-dataviz
+    names: [Charts & Data Visualization, 图表与数据可视化, 圖表與資料視覺化, チャート・データ可視化, 차트·데이터 시각화, Gráficos y visualización de datos, Gráficos e visualização de dados, Diagramme & Datenvisualisierung, Graphiques & dataviz, Графики и визуализация данных]
+    topics: [charts, chart, charting, charting-library, data-visualization, visualization, dataviz, d3, d3js, echarts, plotly, graph-visualization, dashboard, maps, mapbox, leaflet]
+    keywords: [chart*, data visualization, visualization, visualisation, dataviz, plot*, graph visualization, d3, echarts, 可视化, 图表]
+  - slug: rich-text
+    names: [Rich Text & Code Editors, 富文本与代码编辑器组件, 富文字與程式碼編輯器元件, リッチテキスト・コードエディタ部品, 리치 텍스트·코드 에디터 컴포넌트, Editores de texto enriquecido y código, Editores de texto rico e código, Rich-Text- & Code-Editoren, Éditeurs de texte riche & de code, Редакторы текста и кода для веба]
+    topics: [rich-text-editor, wysiwyg, wysiwyg-editor, editor-component, prosemirror, tiptap, lexical, slate, quill, codemirror, monaco-editor, markdown-editor, block-editor, notion-like, collaborative-editing, crdt, yjs]
+    keywords: [rich text, rich-text, wysiwyg, text editor component, markdown editor, block editor, block-based editor, collaborative editing, crdt, code editor component, 富文本]
+  - slug: static-sites-docs
+    names: ["Static Sites, Blogs & Docs", 静态站点、博客与文档, 靜態網站、部落格與文件, 静的サイト・ブログ・ドキュメント, 정적 사이트·블로그·문서, "Sitios estáticos, blogs y documentación", "Sites estáticos, blogs e documentação", "Statische Seiten, Blogs & Doku", "Sites statiques, blogs & docs", "Статические сайты, блоги и документация"]
+    topics: [static-site-generator, ssg, blog, blogging, hexo, hugo, jekyll, gatsby, vitepress, docusaurus, documentation-tool, docs, mkdocs, hexo-theme, hugo-theme, jekyll-theme, portfolio, presentation, slides, slideshow]
+    keywords: [static site*, blog*, documentation site*, docs site, hexo, hugo, jekyll, portfolio*, presentation*, slides, slideshow, 博客]
+  - slug: browser-extensions
+    names: [Browser Extensions & Userscripts, 浏览器扩展与油猴脚本, 瀏覽器擴充與油猴腳本, ブラウザ拡張・ユーザースクリプト, 브라우저 확장·유저스크립트, Extensiones de navegador y userscripts, Extensões de navegador e userscripts, Browser-Erweiterungen & Userscripts, Extensions de navigateur & userscripts, Расширения браузера и юзерскрипты]
+    topics: [chrome-extension, browser-extension, firefox-extension, firefox-addon, web-extension, webextension, userscript, userscripts, tampermonkey, greasemonkey, chrome-extensions, edge-extension, safari-extension]
+    keywords: [chrome extension, browser extension, firefox extension, extension for chrome, firefox add-on, userscript*, tampermonkey, greasemonkey, 油猴, 浏览器扩展, 浏览器插件, 增强脚本]
+    strong: [chrome extension, browser extension, userscript, tampermonkey]
+  - slug: build-tools
+    names: [Build Tools & Bundlers, 构建工具与打包器, 建置工具與打包器, ビルドツール・バンドラー, 빌드 도구·번들러, Herramientas de build y bundlers, Ferramentas de build e bundlers, Build-Tools & Bundler, Outils de build & bundlers, Сборщики и бандлеры]
+    topics: [bundler, vite, webpack, esbuild, rollup, rolldown, rspack, turbopack, build-tool, build-system, monorepo, turborepo, nx, babel, swc, transpiler, minifier, hmr, module-bundler]
+    keywords: [bundler, bundle*, build tool, build system, monorepo, transpil*, minif*, webpack, vite, esbuild, hot module]

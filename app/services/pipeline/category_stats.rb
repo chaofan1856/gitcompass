@@ -9,7 +9,7 @@ module Pipeline
                  COALESCE(sum(r.stars_1d), 0) AS s1, COALESCE(sum(r.stars_7d), 0) AS s7, COALESCE(sum(r.stars_30d), 0) AS s30,
                  count(*) FILTER (WHERE r.gh_pushed_at > now() - interval '90 days') AS active
           FROM repo_categories rc JOIN repositories r ON r.id = rc.repository_id
-          WHERE r.archived = false
+          WHERE r.archived = false AND r.hidden = false
           GROUP BY rc.category_id
         )
         UPDATE categories c SET repos_count = COALESCE(a.n, 0), stars_total = COALESCE(a.stars, 0),
@@ -22,7 +22,7 @@ module Pipeline
         INSERT INTO category_daily_stats (category_id, day, repos_count, stars_total, stars_gained)
         SELECT c.id, #{conn.quote(today)}, c.repos_count, c.stars_total,
                COALESCE((SELECT sum(r.stars_1d) FROM repo_categories rc JOIN repositories r ON r.id = rc.repository_id
-                         WHERE rc.category_id = c.id AND r.archived = false), 0)
+                         WHERE rc.category_id = c.id AND r.archived = false AND r.hidden = false), 0)
         FROM categories c
         ON CONFLICT (category_id, day) DO UPDATE SET repos_count = EXCLUDED.repos_count,
           stars_total = EXCLUDED.stars_total, stars_gained = EXCLUDED.stars_gained

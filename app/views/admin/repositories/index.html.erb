@@ -1,0 +1,38 @@
+<% content_for :title, "项目" %>
+<h1>项目</h1>
+<div class="card">
+  <form method="get" action="<%= admin_repositories_path %>" class="row" style="align-items:end">
+    <div><label>搜索（owner/name）</label><input type="search" name="q" value="<%= @q %>" placeholder="例如 react"></div>
+    <div><label>筛选</label><%= select_tag :filter, options_for_select(Admin::RepositoriesController::FILTERS.invert, @filter), include_blank: "全部" %></div>
+    <div><label>分类</label><%= select_tag :cat, grouped_options_for_select(Category.roots.includes(:children).map { |r| [r.name, [[r.name + "（全部）", r.slug]] + r.children.map { [_1.name, _1.slug] }] }, @category&.slug), include_blank: "全部分类" %></div>
+    <div><button class="p" type="submit">筛选</button></div>
+  </form>
+</div>
+<div class="card">
+  <%= form_with url: admin_repositories_path, method: :post, class: "bar" do %>
+    <b>添加项目</b><input type="text" name="full_name" placeholder="owner/repo 或 https://github.com/owner/repo" style="max-width:420px" required>
+    <button type="submit">从 GitHub 添加</button><span class="mut sm">已存在的项目会刷新数据。</span>
+  <% end %>
+</div>
+<p class="mut sm">共 <%= number_with_delimiter(@total) %> 个，按 Star 排序。</p>
+<div class="card tw">
+<table>
+  <tr><th>项目</th><th>Star</th><th>评分</th><th>主分类</th><th>状态</th><th></th></tr>
+  <% @repos.each do |r| %>
+    <tr>
+      <td><a href="<%= edit_admin_repository_path(r) %>"><b><%= r.full_name %></b></a><div class="mut sm"><%= r.description.to_s.truncate(90) %></div></td>
+      <td><%= compact_number(r.stars) %></td>
+      <td><%= r.score %></td>
+      <td class="sm"><%= r.primary_category&.name || content_tag(:span, "未分类", class: "warn") %></td>
+      <td><% if r.category_locked %><span class="tag g">手工分类</span><% end %><% if r.hidden %><span class="tag r">隐藏</span><% end %><% if r.anomaly %><span class="tag r">异常</span><% end %><% if r.archived %><span class="tag">已归档</span><% end %></td>
+      <td><a href="<%= edit_admin_repository_path(r) %>">编辑</a></td>
+    </tr>
+  <% end %>
+</table>
+<% if @repos.empty? %><p class="mut">没有符合条件的项目。</p><% end %>
+</div>
+<div class="pager">
+  <% if @page > 1 %><a class="btn" href="<%= admin_repositories_path(request.query_parameters.merge(page: @page - 1)) %>">← 上一页</a><% end %>
+  <span class="mut sm">第 <%= @page %> / <%= [(@total + 49) / 50, 1].max %> 页</span>
+  <% if @page * 50 < @total %><a class="btn" href="<%= admin_repositories_path(request.query_parameters.merge(page: @page + 1)) %>">下一页 →</a><% end %>
+</div>

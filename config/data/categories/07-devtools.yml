@@ -1,0 +1,48 @@
+slug: devtools
+icon: "🛠️"
+names: [Developer Tools, 开发者工具, 開發者工具, 開発者ツール, 개발자 도구, Herramientas de desarrollo, Ferramentas de desenvolvimento, Entwicklerwerkzeuge, Outils de développement, Инструменты разработчика]
+topics: [developer-tools, devtools, dev-tools, developer-experience, dx, tooling, productivity-tools, development-tools, tools]
+keywords: [developer tool*, developer experience, devtool*, dev tool*, tooling, for developers, 开发者工具, 开发工具]
+children:
+  - slug: terminal-cli
+    names: [Terminal & CLI Tools, 终端与命令行工具, 終端機與命令列工具, ターミナル・CLIツール, 터미널·CLI 도구, Terminal y herramientas CLI, Terminal e ferramentas CLI, Terminal & CLI-Tools, Terminal & outils CLI, Терминал и CLI-утилиты]
+    topics: [cli, command-line, command-line-tool, terminal, terminal-emulator, tui, shell, bash, zsh, fish, fish-shell, prompt-toolkit, tmux, ncurses, terminal-ui, cli-app, console, ansi, fzf, oh-my-zsh, powershell-module, starship]
+    strong: [terminal emulator]
+    keywords: [cli, command line, command-line, terminal*, tui, shell, bash, zsh, fish shell, tmux, console, prompt, command runner, fuzzy finder, 命令行, 终端]
+  - slug: editors
+    names: [Editors & IDEs, 编辑器与 IDE, 編輯器與 IDE, エディタ・IDE, 에디터·IDE, Editores e IDE, Editores e IDEs, Editoren & IDEs, Éditeurs & IDE, Редакторы и IDE]
+    topics: [editor, text-editor, code-editor, ide, vim, neovim, nvim, vimrc, emacs, vscode, vscode-extension, visual-studio-code, jetbrains, intellij-plugin, sublime-text, zed, helix, lsp, language-server, neovim-plugin, vim-plugin, neovim-config, lua-config, spacemacs, doom-emacs]
+    keywords: [editor, text editor, code editor, ide, vim, vimrc, neovim, nvim, emacs, vscode, vs code, visual studio code, jetbrains, intellij, sublime, language server, lsp, 编辑器]
+  - slug: code-quality
+    names: ["Linters, Formatters & Static Analysis", 代码检查、格式化与静态分析, 程式碼檢查、格式化與靜態分析, リンター・フォーマッター・静的解析, 린터·포매터·정적 분석, "Linters, formateadores y análisis estático", "Linters, formatadores e análise estática", "Linter, Formatter & statische Analyse", "Linters, formateurs & analyse statique", "Линтеры, форматтеры и статический анализ"]
+    topics: [linter, lint, eslint, formatter, code-formatter, prettier, static-analysis, static-code-analysis, code-quality, code-review, type-checker, type-checking, refactoring, ast, codemod, biome, ruff, clippy, sonarqube]
+    keywords: [linter, lint*, formatter, format code, static analysis, code quality, code review, type check*, refactor*, codemod, ast]
+  - slug: git-tools
+    names: [Git & GitHub Tools, Git 与 GitHub 工具, Git 與 GitHub 工具, Git・GitHubツール, Git·GitHub 도구, Herramientas de Git y GitHub, Ferramentas de Git e GitHub, Git- & GitHub-Tools, Outils Git & GitHub, Инструменты для Git и GitHub]
+    topics: [git, github, gitlab, gitea, forgejo, git-client, git-gui, version-control, vcs, github-api, github-app, github-bot, pull-requests, code-hosting, git-hooks, diff, merge]
+    keywords: [git, github, gitlab, gitea, forgejo, version control, pull request*, git client, git hooks, diff, merge, code hosting, repository]
+  - slug: package-managers
+    names: [Package & Version Managers, 包管理与版本管理, 套件管理與版本管理, パッケージ・バージョン管理, 패키지·버전 관리자, Gestores de paquetes y versiones, Gerenciadores de pacotes e versões, Paket- & Versionsmanager, Gestionnaires de paquets & versions, Менеджеры пакетов и версий]
+    topics: [package-manager, packaging, dependency-manager, dependency-management, version-manager, npm, pnpm, yarn, pip, uv, poetry, cargo, homebrew, nvm, asdf, mise, conda, virtualenv, nix-package-manager, dependencies]
+    keywords: [package manager, package management, version manager, dependency manag*, dependencies, project manager, packaging, npm, pnpm, yarn, pip, poetry, conda, virtualenv, dev tools, env vars, task runner]
+  - slug: debugging-profiling
+    names: [Debugging & Profiling, 调试与性能分析, 除錯與效能分析, デバッグ・プロファイリング, 디버깅·프로파일링, Depuración y perfilado, Depuração e profiling, Debugging & Profiling, Débogage & profilage, Отладка и профилирование]
+    topics: [debugger, debugging, debug, profiler, profiling, performance, performance-analysis, benchmark, benchmarking, tracing, flamegraph, memory-leak, gdb, lldb, devtools-protocol, hot-reload, live-reload]
+    keywords: [debug*, profil*, performance analysis, performance monitoring, benchmark*, flame graph, flamegraph, memory leak*, hot reload, live reload, auto restart, monitor for any changes, gdb, lldb]
+  - slug: api-clients
+    names: [API Clients & HTTP Tools, API 客户端与 HTTP 工具, API 用戶端與 HTTP 工具, APIクライアント・HTTPツール, API 클라이언트·HTTP 도구, Clientes de API y herramientas HTTP, Clientes de API e ferramentas HTTP, API-Clients & HTTP-Tools, Clients API & outils HTTP, API-клиенты и HTTP-инструменты]
+    topics: [api-client, http-client, rest-client, postman, postman-alternative, insomnia, curl, httpie, api-testing, mock-server, api-mock, mock, proxy-debugging, charles, mitmproxy, network-debugging]
+    keywords: [api client, http client, rest client, postman, insomnia, curl, httpie, api testing, mock server, mock api, intercept*, mitm]
+  - slug: docs-diagrams
+    names: ["Docs, Diagrams & Markdown", 文档、图表与 Markdown, 文件、圖表與 Markdown, ドキュメント・図・Markdown, 문서·다이어그램·Markdown, "Documentación, diagramas y Markdown", "Documentação, diagramas e Markdown", "Doku, Diagramme & Markdown", "Docs, diagrammes & Markdown", "Документация, диаграммы и Markdown"]
+    topics: [documentation, docs, markdown, diagram, diagrams, diagram-as-code, mermaid, plantuml, uml, drawio, graphviz, whiteboard, flowchart, readme, readme-template, github-profile, profile-readme, api-docs, jsdoc, sphinx, latex, typst]
+    keywords: [documentation, docs, markdown, diagram*, mermaid, plantuml, uml, graphviz, whiteboard, flowchart*, readme, github profile, latex, typst, 文档]
+  - slug: boilerplates
+    names: [Boilerplates & Starters, 脚手架与项目模板, 腳手架與專案範本, ボイラープレート・スターター, 보일러플레이트·스타터, Boilerplates y plantillas, Boilerplates e templates, Boilerplates & Starter-Kits, Boilerplates & kits de démarrage, Шаблоны и стартовые проекты]
+    topics: [boilerplate, starter, starter-kit, starter-template, template, templates, scaffold, scaffolding, generator, code-generator, cookiecutter, project-template, project-structure, create-app, saas-starter, project-layout, best-practices, standards, architecture, clean-architecture]
+    keywords: [boilerplate, starter*, template*, scaffold*, generator, code generator, project layout, project structure, best practices, clean architecture, architecture, 脚手架, 模板]
+  - slug: low-code
+    names: [Low-code & No-code, 低代码与无代码, 低程式碼與無程式碼, ローコード・ノーコード, 로우코드·노코드, Low-code y no-code, Low-code e no-code, Low-Code & No-Code, Low-code & no-code, Low-code и no-code]
+    topics: [low-code, lowcode, no-code, nocode, low-code-platform, internal-tools, app-builder, form-builder, visual-programming, drag-and-drop, airtable-alternative, retool-alternative, appsmith, budibase, nocodb]
+    keywords: [low-code, low code, lowcode, no-code, no code, nocode, internal tool*, app builder, form builder, visual programming, drag and drop, drag-and-drop, airtable alternative, 低代码]
+    strong: [low-code, no-code, 低代码]

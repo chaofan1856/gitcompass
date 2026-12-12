@@ -60,6 +60,8 @@ pt:
     title: "Explore projetos de código aberto por categoria"
     meta_description: "Projetos de código aberto do GitHub organizados em 17 categorias e 29 subcategorias, de agentes de IA a apps auto-hospedados."
     intro: "Cada projeto é classificado em uma categoria principal e em até mais duas, com base nos tópicos do GitHub e na descrição."
+    jump: "Ir para"
+    counts: "%{roots} categorias, %{subs} subcategorias"
   category:
     projects:
       one: "1 projeto"
@@ -71,6 +73,8 @@ pt:
     stat_week: "Estrelas nesta semana"
     stat_active: "Ativos (commits em 90 dias)"
     subcategories: "Subcategorias"
+    all: "Tudo"
+    all_languages: "Todas as linguagens"
     languages: "Principais linguagens"
     sort: "Ordenar"
     sort_score: "Mais bem avaliados"

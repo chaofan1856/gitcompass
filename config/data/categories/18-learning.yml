@@ -1,0 +1,39 @@
+slug: learning
+icon: "📚"
+names: [Learning Resources, 学习资源, 學習資源, 学習リソース, 학습 자료, Recursos de aprendizaje, Recursos de aprendizado, Lernressourcen, Ressources d'apprentissage, Учебные материалы]
+topics: [learning, education, educational, tutorial, tutorials, course, courses, books, book, guide, awesome, awesome-list, list, resources, roadmap, study, learn, beginner, beginners, cheatsheet]
+keywords: [learn*, tutorial*, course*, guide, book*, resources, collection of, list of, roadmap*, study, beginner*, examples, exercises, cheatsheet*, cheat sheet*, 学习, 教程, 指南, 资料, 整理, 合集]
+children:
+  - slug: awesome-lists
+    names: [Awesome Lists & Directories, Awesome 清单与资源导航, Awesome 清單與資源導覽, Awesomeリスト・ディレクトリ, Awesome 리스트·디렉터리, Listas awesome y directorios, Listas awesome e diretórios, Awesome-Listen & Verzeichnisse, Listes awesome & annuaires, Awesome-списки и каталоги]
+    topics: [awesome, awesome-list, awesome-lists, lists, list, curated-list, resources, collection, directory, free-for-dev, public-apis, alternatives, open-source-alternatives]
+    keywords: [awesome, curated list, curated collection, a list of, list of, collection of, directory of, free for dev, alternatives, 列表, 清单, 汇总, 导航, 精选]
+    strong: [^awesome, curated list, awesome list, a curated]
+  - slug: tutorials-courses
+    names: [Tutorials & Courses, 教程与课程, 教學與課程, チュートリアル・コース, 튜토리얼·강좌, Tutoriales y cursos, Tutoriais e cursos, Tutorials & Kurse, Tutoriels & cours, Учебники и курсы]
+    topics: [tutorial, tutorials, course, courses, learn, learning, learning-path, roadmap, roadmaps, examples, example, exercises, 30-days-of-code, beginner, beginners, workshop, bootcamp, from-scratch, build-your-own, step-by-step, cheatsheet, cheatsheets, notes, guide]
+    keywords: [tutorial*, course*, learn*, roadmap*, examples, exercises, challenge, from scratch, build your own, step by step, step-by-step, cheatsheet*, cheat sheet*, beginner*, zero to, 30 day*, 100 days, 教程, 入门, 从零, 手把手]
+    strong: [tutorials, a tutorial, step-by-step tutorial, free course, from scratch, build your own, 教程]
+  - slug: interview-prep
+    names: [Interview Prep & Career, 面试与职业发展, 面試與職涯發展, 面接対策・キャリア, 면접 준비·커리어, Entrevistas y carrera, Entrevistas e carreira, Interviews & Karriere, Entretiens & carrière, Собеседования и карьера]
+    topics: [interview, interviews, interview-questions, interview-preparation, coding-interview, leetcode, system-design, system-design-interview, career, jobs, job, resume, salary, remote-jobs, hiring, developer-portfolio, portfolio]
+    keywords: [interview*, leetcode, system design, career*, job*, hiring, salary, remote work, portfolio*, 面试, 求职, 跳槽, 考公, 职场, 程序员找工作]
+    strong: [interview, leetcode, 面试]
+  - slug: cs-fundamentals
+    names: [Algorithms & CS Fundamentals, 算法与计算机基础, 演算法與電腦科學基礎, アルゴリズム・計算機科学の基礎, 알고리즘·컴퓨터 과학 기초, Algoritmos y fundamentos de informática, Algoritmos e fundamentos de computação, Algorithmen & Informatik-Grundlagen, Algorithmes & fondamentaux de l'informatique, Алгоритмы и основы информатики]
+    topics: [algorithms, algorithm, data-structures, datastructures, computer-science, design-patterns, competitive-programming, acm, oop, clean-code, software-engineering, principles, system-programming-basics, operating-systems-course, computer-networks, compiler-course]
+    keywords: [algorithm*, data structure*, computer science, design pattern*, competitive programming, clean code, software engineering, principles, laws, every programmer should know, 算法, 数据结构, 设计模式, 计算机基础]
+  - slug: books-papers
+    names: ["Books, Papers & Docs", 书籍、论文与文档, 書籍、論文與文件, 書籍・論文・ドキュメント, 책·논문·문서, "Libros, artículos y documentación", "Livros, artigos e documentação", "Bücher, Paper & Dokus", "Livres, articles & documentation", "Книги, статьи и документация"]
+    topics: [book, books, ebook, free-books, programming-books, paper, papers, papers-with-code, reading-list, documentation, docs, translation-docs, chinese-translation, specification, rfc, weekly, newsletter, blog-posts]
+    strong: [free programming books, programming books, 电子书, 周刊]
+    keywords: [book*, ebook*, paper*, reading list, documentation, specification, translation of, chinese translation, weekly, newsletter, 书籍, 电子书, 周刊, 论文, 中文版, 翻译]
+  - slug: university-courses
+    names: [University Course Materials, 大学课程资料, 大學課程資料, 大学の講義資料, 대학 강의 자료, Material de cursos universitarios, Materiais de cursos universitários, Universitäre Kursmaterialien, Supports de cours universitaires, Материалы университетских курсов]
+    topics: [university, course-materials, coursework, lecture-notes, homework, exam, exams, mooc, cs50, mit, stanford, berkeley, cmu, zju, pku, thu, sjtu, ustc]
+    keywords: [university, course material*, coursework, lecture note*, homework, exam, exams, mooc, cs50, mit 6., stanford cs, 课程, 大学, 课件, 考研, 攻略共享]
+    strong: [课程攻略, course materials, 课程资料]
+  - slug: community-lists
+    names: [Developer Community & Culture, 开发者社区与文化, 開發者社群與文化, 開発者コミュニティ・カルチャー, 개발자 커뮤니티·문화, Comunidad y cultura de desarrolladores, Comunidade e cultura dev, Entwickler-Community & -Kultur, Communauté & culture dev, Сообщество и культура разработчиков]
+    topics: [community, culture, open-source, opensource, indie, indie-developer, indie-hacker, life, lifestyle, work-life-balance, 996, china, chinese, blacklist, startup, startups, side-project, remote, digital-nomad, hacktoberfest, first-contributions, good-first-issue, contributing]
+    keywords: [community, indie, independent developer*, work-life balance, 996, 955, blacklist, startup*, side project*, digital nomad, first contribution*, contribute to open source, 独立开发, 程序员, 生活, 人生, 指南, 买房]

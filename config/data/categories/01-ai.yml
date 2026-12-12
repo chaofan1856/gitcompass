@@ -1,0 +1,68 @@
+# One top-level category per file, loaded in file-name order.
+# names: [en, zh, zh-TW, ja, ko, es, pt, de, fr, ru]
+# topics: GitHub topics (strong signal). keywords: words/phrases matched on word
+# boundaries in the name and description ("word*" = prefix; CJK = substring).
+# strong: like keywords but weighted heavily, for unambiguous signals.
+slug: ai
+icon: "🤖"
+names: [AI & LLM, 人工智能与大模型, 人工智慧與大模型, AI・大規模言語モデル, AI·대규모 언어 모델, IA y LLM, IA e LLM, KI & LLM, IA & LLM, ИИ и LLM]
+topics: [ai, artificial-intelligence, machine-learning, deep-learning, llm, llms, large-language-models, generative-ai, genai, gpt, openai, chatgpt, claude, anthropic, gemini, deepseek, qwen, neural-network, neural-networks, ai-tools]
+keywords: [llm, llms, ai, machine learning, deep learning, neural network*, gpt, language model*, claude, openai, chatgpt, deepseek, gemini, qwen, 大模型, 人工智能, 机器学习, 深度学习]
+children:
+  - slug: ai-agents
+    names: [AI Agents, AI 智能体, AI 智慧代理, AIエージェント, AI 에이전트, Agentes de IA, Agentes de IA, KI-Agenten, Agents IA, ИИ-агенты]
+    topics: [ai-agents, ai-agent, agents, agent, autonomous-agents, multi-agent, multi-agent-systems, agentic-ai, agentic, agentic-workflow, langchain, langgraph, crewai, autogen, browser-use, computer-use, agent-framework, agent-memory, swarm, manus, openclaw]
+    keywords: [agent, agents, agentic, autonomous agent*, multi-agent, swarm intelligence, computer use, browser use, manus, 智能体]
+  - slug: ai-coding
+    names: [AI Coding Tools, AI 编程工具, AI 程式設計工具, AIコーディングツール, AI 코딩 도구, Herramientas de programación con IA, Ferramentas de programação com IA, KI-Coding-Tools, Outils de code IA, ИИ-инструменты для кода]
+    topics: [ai-coding, code-generation, copilot, github-copilot, coding-assistant, ai-code, code-assistant, claude-code, codex, codex-cli, vibe-coding, cursor, cursor-ai, opencode, gemini-cli, aider, ai-ide, coding-agent]
+    keywords: [coding agent*, code generation, coding assistant, copilot, claude code, codex, vibe cod*, vibecod*, opencode, gemini cli, cursor, ai ide, ai pair programm*, 编程助手]
+  - slug: mcp
+    names: [MCP & Tool Use, MCP 与工具调用, MCP 與工具呼叫, MCP・ツール連携, MCP·도구 호출, MCP y herramientas, MCP e ferramentas, MCP & Tools, MCP & outils, MCP и инструменты]
+    topics: [mcp, model-context-protocol, mcp-server, mcp-client, mcp-servers, mcp-tools, function-calling, tool-use, tool-calling]
+    keywords: [mcp, model context protocol, function calling, tool calling]
+    strong: [mcp server, mcp servers, model context protocol]
+  - slug: prompts-skills
+    names: [Prompts & Agent Skills, 提示词与 Agent 技能, 提示詞與 Agent 技能, プロンプト・エージェントスキル, 프롬프트·에이전트 스킬, Prompts y skills de agentes, Prompts e skills de agentes, Prompts & Agent-Skills, Prompts & skills d'agents, Промпты и навыки агентов]
+    topics: [prompt, prompts, prompt-engineering, prompt-template, system-prompt, agent-skills, skills, claude-skills, cursor-rules, jailbreak, chatgpt-prompts, awesome-prompts]
+    keywords: [prompt*, system prompt*, skills, skill, claude.md, agents.md, cursor rules, jailbreak*, 提示词]
+  - slug: llm-apps
+    names: [Chatbots & LLM Apps, 聊天机器人与大模型应用, 聊天機器人與大模型應用, チャットボット・LLMアプリ, 챗봇·LLM 앱, Chatbots y apps LLM, Chatbots e apps de LLM, Chatbots & LLM-Apps, Chatbots & applications LLM, Чат-боты и LLM-приложения]
+    topics: [chatbot, chatgpt-app, chat-ui, llm-ui, ai-chat, chatgpt-api, openai-api, ai-assistant, assistant, lobechat, open-webui, chat-application, llm-app, dify, ai-application]
+    keywords: [chatbot*, chat ui, chat client, ai assistant, assistant, chatgpt client, llm app*, ai app*, web ui for llm*, ai chat]
+  - slug: rag
+    names: [RAG & Knowledge Base, RAG 与知识库, RAG 與知識庫, RAG・ナレッジベース, RAG·지식 베이스, RAG y bases de conocimiento, RAG e bases de conhecimento, RAG & Wissensdatenbank, RAG & base de connaissances, RAG и базы знаний]
+    topics: [rag, retrieval-augmented-generation, knowledge-base, embeddings, semantic-search, llamaindex, graphrag, knowledge-graph, document-parsing, pdf-parsing, chunking]
+    keywords: [rag, retrieval, retrieval augmented, knowledge base, embedding*, semantic search, graphrag, knowledge graph, document pars*, 知识库]
+  - slug: local-llm
+    names: [Local LLM & Inference, 本地大模型与推理, 本地大模型與推論, ローカルLLM・推論, 로컬 LLM·추론, LLM locales e inferencia, LLM local e inferência, Lokale LLMs & Inferenz, LLM locaux & inférence, Локальные LLM и инференс]
+    topics: [llama, llamacpp, llama-cpp, ollama, gguf, vllm, inference, local-llm, quantization, mlx, onnx, inference-engine, llm-inference, llm-serving, tensorrt, sglang, edge-ai, on-device-ai]
+    keywords: [local llm*, inference, run locally, locally, quantiz*, serving, ollama, llama.cpp, gguf, vllm, on-device, 推理]
+  - slug: llmops
+    names: ["LLMOps, Gateways & Evals", LLMOps、网关与评测, LLMOps、閘道與評測, LLMOps・ゲートウェイ・評価, LLMOps·게이트웨이·평가, "LLMOps, gateways y evaluación", "LLMOps, gateways e avaliação", "LLMOps, Gateways & Evals", "LLMOps, passerelles & évaluation", "LLMOps, шлюзы и оценка"]
+    topics: [llmops, llm-gateway, ai-gateway, llm-evaluation, evaluation, evals, llm-observability, guardrails, prompt-management, langfuse, openai-proxy, llm-proxy, api-proxy, benchmark, llm-benchmark]
+    keywords: [llmops, gateway, eval, evals, evaluation, benchmark*, guardrail*, observability for llm*, llm proxy, api proxy, one api, 中转]
+  - slug: models-research
+    names: [Open Models & Research, 开源模型与论文, 開源模型與論文, オープンモデル・研究, 오픈 모델·연구, Modelos abiertos e investigación, Modelos abertos e pesquisa, Offene Modelle & Forschung, Modèles ouverts & recherche, Открытые модели и исследования]
+    topics: [transformer, transformers, foundation-models, pretrained-models, multimodal, vlm, vision-language-model, mixture-of-experts, moe, reasoning, research, paper, papers, arxiv, attention, state-space-model, world-model]
+    keywords: [model weights, open release, pretrain*, foundation model*, multimodal, reasoning model*, technical report, paper, official implementation, official code, pytorch implementation, implementation of, mixture of experts, world model]
+  - slug: ml-frameworks
+    names: [ML Frameworks & Training, 机器学习框架与训练, 機器學習框架與訓練, 機械学習フレームワーク・学習, ML 프레임워크·학습, Frameworks de ML y entrenamiento, Frameworks de ML e treino, ML-Frameworks & Training, Frameworks ML & entraînement, ML-фреймворки и обучение]
+    topics: [pytorch, tensorflow, jax, keras, fine-tuning, finetuning, training, reinforcement-learning, rlhf, lora, peft, scikit-learn, mlops, distributed-training, automl, xgboost, gradient-boosting, deep-reinforcement-learning, federated-learning]
+    keywords: [training, fine-tun*, finetun*, reinforcement learning, lora, rlhf, autograd, tensor*, gradient boosting, mlops, distributed training, micrograd, tinygrad]
+  - slug: computer-vision
+    names: [Computer Vision & OCR, 计算机视觉与 OCR, 電腦視覺與 OCR, コンピュータビジョン・OCR, 컴퓨터 비전·OCR, Visión artificial y OCR, Visão computacional e OCR, Computer Vision & OCR, Vision par ordinateur & OCR, Компьютерное зрение и OCR]
+    topics: [computer-vision, object-detection, yolo, segmentation, image-segmentation, opencv, ocr, face-recognition, pose-estimation, image-classification, super-resolution, 3d-reconstruction, gaussian-splatting, nerf, depth-estimation, tracking, slam]
+    keywords: [computer vision, object detection, yolo, segment*, ocr, face recognition, face swap, pose estimation, super-resolution, upscal*, depth estimation, gaussian splatting, nerf, 目标检测, 文字识别]
+  - slug: nlp
+    names: [NLP & Text, 自然语言处理, 自然語言處理, 自然言語処理, 자연어 처리, PLN y texto, PLN e texto, NLP & Text, TALN & texte, NLP и обработка текста]
+    topics: [nlp, natural-language-processing, text-classification, named-entity-recognition, ner, tokenizer, tokenization, word-segmentation, sentiment-analysis, machine-translation, chinese-nlp, bert, spacy, text-mining]
+    keywords: [nlp, natural language processing, tokeniz*, tokenizer, word segmentation, 分词, sentiment, named entity, text classification, machine translation, bert, 自然语言]
+  - slug: ai-media
+    names: [AI Image & Video, AI 图像与视频生成, AI 影像與影片生成, AI画像・動画生成, AI 이미지·영상 생성, IA de imagen y vídeo, IA de imagem e vídeo, KI-Bild & -Video, IA image & vidéo, ИИ для изображений и видео]
+    topics: [text-to-image, image-generation, video-generation, text-to-video, stable-diffusion, comfyui, diffusion-models, diffusion, flux, midjourney, sdxl, controlnet, ai-art, image-editing-ai, deepfake, faceswap, lip-sync, talking-head, ai-video]
+    keywords: [image generation, video generation, text-to-image, text to image, text-to-video, diffusion, stable diffusion, comfyui, ai art, deepfake, ai video, talking head, lip sync, 文生图, 文生视频]
+  - slug: ai-speech
+    names: [AI Speech & Audio, AI 语音与音频, AI 語音與音訊, AI音声・オーディオ, AI 음성·오디오, IA de voz y audio, IA de voz e áudio, KI-Sprache & Audio, IA voix & audio, ИИ для речи и аудио]
+    topics: [text-to-speech, tts, speech-recognition, asr, speech-to-text, whisper, voice-cloning, voice-conversion, speech-synthesis, speech, voice-assistant, music-generation, audio-generation, realtime-voice, voice-ai, svc, rvc]
+    keywords: [text-to-speech, text to speech, tts, speech recognition, speech-to-text, speech to text, asr, whisper, voice clon*, voice conversion, speech synthesis, voice, music generation, 语音识别, 语音合成]

@@ -60,6 +60,8 @@ zh-TW:
     title: "依分類瀏覽開源專案"
     meta_description: "GitHub 開源專案依 17 個大類、29 個子類整理，從 AI 代理到自架應用。"
     intro: "每個專案依 GitHub 主題與簡介，歸入 1 個主分類，最多再加 2 個相關分類。"
+    jump: "跳至"
+    counts: "%{roots} 個大類，%{subs} 個子分類"
   category:
     projects:
       one: "1 個專案"
@@ -71,6 +73,8 @@ zh-TW:
     stat_week: "本週新增 Star"
     stat_active: "活躍專案（90 天內有提交）"
     subcategories: "子分類"
+    all: "全部"
+    all_languages: "全部語言"
     languages: "主要語言"
     sort: "排序"
     sort_score: "評分最高"

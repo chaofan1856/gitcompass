@@ -21,6 +21,8 @@ class RankingEntry < ApplicationRecord
     # A board that stopped being rebuilt (category emptied, language fell out of the
     # top list) must not be shown as today's ranking.
     return none if day.nil? || day < Date.yesterday
-    where(board: board, snapshot_on: day).order(:rank).limit(limit).includes(repository: :translations)
+    # Hidden in the admin since the last rebuild: drop it now rather than at the next run.
+    where(board: board, snapshot_on: day).where.not(repository_id: Repository.where(hidden: true).select(:id))
+      .order(:rank).limit(limit).includes(repository: :translations)
   end
 end

@@ -1,5 +1,5 @@
 namespace :gitcompass do
-  desc "Load the category taxonomy from config/data/categories.yml"
+  desc "Load the category taxonomy from config/data/categories/*.yml"
   task categories: :environment do
     Seeds::Categories.load!
     puts "categories: #{Category.count}"

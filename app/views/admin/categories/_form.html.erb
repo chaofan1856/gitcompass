@@ -1,0 +1,39 @@
+<% c = @category %>
+<% if c.errors.any? %><div class="flash a"><%= c.errors.full_messages.join("；") %></div><% end %>
+<%= form_with model: c, scope: :category, url: (c.persisted? ? admin_category_path(c) : admin_categories_path), method: (c.persisted? ? :patch : :post) do |f| %>
+  <div class="card">
+    <h2>基本信息</h2>
+    <div class="row">
+      <div><label>slug（网址用，例如 ai-agents）</label><%= f.text_field :slug, required: true, pattern: "[a-z0-9][a-z0-9-]*" %><% if c.persisted? %><div class="mut sm">改 slug 会改变分类页网址，旧网址会失效。</div><% end %></div>
+      <div><label>上级分类</label><%= f.select :parent_id, options_for_select(Category.roots.where.not(id: c.id).map { [_1.name, _1.id] }, c.parent_id), include_blank: "（无，作为大类）" %></div>
+      <div><label>图标（emoji）</label><%= f.text_field :icon %></div>
+      <div><label>排序（越小越靠前）</label><%= f.number_field :position %></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>名称</h2>
+    <div class="row">
+      <% SiteLocales::ALL.each do |loc| %>
+        <div><label><%= SiteLocales::ENGLISH_NAME[loc] %>（<%= loc %>）<%= " *" if loc == "en" %></label>
+          <%= text_field_tag "category[names][#{loc}]", c.names[loc], required: loc == "en" %></div>
+      <% end %>
+    </div>
+    <p class="mut sm">留空的语言显示英文名称。</p>
+  </div>
+  <div class="card">
+    <h2>自动分类规则</h2>
+    <p class="mut sm">用逗号或换行分隔。话题是 GitHub topics（权重 3）；关键词在项目名、简介和话题中按整词匹配（权重 1，多词短语 2，<code>词*</code> 表示前缀，中文按包含匹配）；强信号词一旦出现就权重 8，<code>^词</code> 表示项目名以它开头。</p>
+    <label>GitHub 话题</label><%= text_area_tag "category[topics]", c.topics.join(", "), rows: 3 %>
+    <label>关键词</label><%= text_area_tag "category[keywords]", c.keywords.join(", "), rows: 3 %>
+    <label>强信号词</label><%= text_area_tag "category[strong_keywords]", c.strong_keywords.join(", "), rows: 2 %>
+    <p><label class="inl"><%= check_box_tag :recategorize, "1", true %> 保存后让所有项目重新分类（后台队列，约 1–2 分钟）</label></p>
+  </div>
+  <div class="bar"><button class="p" type="submit">保存</button><a href="<%= admin_categories_path %>">取消</a></div>
+<% end %>
+<% if c.persisted? %>
+  <div class="card" style="margin-top:24px">
+    <h2 class="red">删除分类</h2>
+    <p class="sm mut">只能删除没有子分类的分类。该分类下的项目会在重新计算后归入其他分类。</p>
+    <%= button_to "删除「#{c.name}」", admin_category_path(c), method: :delete, class: "d", form: { onsubmit: "return confirm('确定删除这个分类？')" } %>
+  </div>
+<% end %>

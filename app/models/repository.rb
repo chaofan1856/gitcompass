@@ -5,7 +5,7 @@ class Repository < ApplicationRecord
   has_many :translations, class_name: "RepoTranslation", dependent: :delete_all
   has_many :daily_stats, -> { order(:day) }, class_name: "RepoDailyStat", dependent: :delete_all
 
-  scope :listed, -> { where(archived: false) }
+  scope :listed, -> { where(archived: false, hidden: false) }
   scope :clean, -> { listed.where(anomaly: false) }
   scope :created_within, ->(days) { where(gh_created_at: days.days.ago..) }
   scope :in_categories, ->(ids) { where(id: RepoCategory.where(category_id: ids).select(:repository_id)) }

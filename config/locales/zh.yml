@@ -60,6 +60,8 @@ zh:
     title: "按分类浏览开源项目"
     meta_description: "GitHub 开源项目按 17 个大类、29 个子类整理，从 AI 智能体到自托管应用。"
     intro: "每个项目根据 GitHub 话题和简介，归入 1 个主分类，最多再加 2 个相关分类。"
+    jump: "跳转到"
+    counts: "%{roots} 个大类，%{subs} 个子分类"
   category:
     projects:
       one: "1 个项目"
@@ -71,6 +73,8 @@ zh:
     stat_week: "本周新增 Star"
     stat_active: "活跃项目（90 天内有提交）"
     subcategories: "子分类"
+    all: "全部"
+    all_languages: "全部语言"
     languages: "主要语言"
     sort: "排序"
     sort_score: "评分最高"

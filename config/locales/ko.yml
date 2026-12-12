@@ -60,6 +60,8 @@ ko:
     title: "카테고리별 오픈소스 프로젝트"
     meta_description: "GitHub 오픈소스 프로젝트를 17개 카테고리와 29개 하위 카테고리로 정리했습니다. AI 에이전트부터 셀프 호스팅 앱까지."
     intro: "각 프로젝트는 GitHub 토픽과 설명을 바탕으로 주 카테고리 1개와 관련 카테고리 최대 2개에 분류됩니다."
+    jump: "바로 가기"
+    counts: "카테고리 %{roots}개, 하위 카테고리 %{subs}개"
   category:
     projects:
       one: "프로젝트 1개"
@@ -71,6 +73,8 @@ ko:
     stat_week: "이번 주 스타 증가"
     stat_active: "활성 (90일 내 커밋)"
     subcategories: "하위 카테고리"
+    all: "전체"
+    all_languages: "모든 언어"
     languages: "주요 언어"
     sort: "정렬"
     sort_score: "최고 점수"

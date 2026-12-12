@@ -17,7 +17,7 @@ class CompareController < ApplicationController
     if canonical != params[:r].to_s || params[:add].present?
       return redirect_to(helpers.compare_href(found.map(&:full_name)), status: params[:add].present? ? :see_other : :moved_permanently)
     end
-    @repos = Repository.includes(:translations, :primary_category).where(id: found.map(&:id)).sort_by { _1.full_name.downcase }
+    @repos = Repository.includes(:translations, :primary_category).where(id: found.map(&:id), hidden: false).sort_by { _1.full_name.downcase }
 
     cache_page(edge: 1.hour, tags: ["repos", *@repos.map { "repo-#{_1.id}" }], etag: ["compare", canonical])
     return if performed?

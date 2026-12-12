@@ -1,13 +1,23 @@
 <% content_for :title, t("categories.title") %>
 <% content_for :description, t("categories.meta_description") %>
 <h1><%= t("categories.title") %></h1>
-<p class="mut"><%= t("categories.intro") %></p>
-<div class="grid g3">
+<p class="mut"><%= t("categories.intro") %> <%= t("categories.counts", roots: @roots.size, subs: @roots.sum { _1.children.size }) %></p>
+<nav class="chips" aria-label="<%= t("categories.jump") %>">
+  <% @roots.each do |c| %><a class="chip" href="#<%= c.slug %>"><%= c.icon %> <%= c.name %></a><% end %>
+</nav>
+<div class="grid g2 cats">
   <% @roots.each do |c| %>
-    <a class="cat" href="<%= category_path(c) %>">
-      <div class="t"><%= c.icon %> <%= c.name %></div>
+    <section class="cat" id="<%= c.slug %>">
+      <h2 class="t"><a href="<%= category_path(c) %>"><%= c.icon %> <%= c.name %></a></h2>
       <div class="s"><%= t("category.projects", count: c.repos_count) %> · ★ <%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
-      <% if c.children.any? %><div class="subs"><% c.children.each do |ch| %><span><%= ch.name %></span><% end %></div><% end %>
-    </a>
+      <% kids = c.children.select { _1.repos_count.positive? } %>
+      <% if kids.any? %>
+        <ul class="subs">
+          <% kids.sort_by { -_1.repos_count }.each do |ch| %><li><a href="<%= category_path(ch) %>"><%= ch.name %> <span class="n"><%= ch.repos_count %></span></a></li><% end %>
+        </ul>
+      <% end %>
+    </section>
   <% end %>
 </div>
+<%= json_ld({ "@context" => "https://schema.org", "@type" => "ItemList", "name" => t("categories.title"),
+      "itemListElement" => @roots.each_with_index.map { |c, i| { "@type" => "ListItem", "position" => i + 1, "name" => c.name, "url" => category_url(c) } } }) %>

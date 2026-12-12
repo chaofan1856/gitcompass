@@ -1,0 +1,27 @@
+slug: science
+icon: "🔬"
+names: [Science & Data Science, 科学计算与数据科学, 科學計算與資料科學, 科学計算・データサイエンス, 과학 계산·데이터 과학, Ciencia y ciencia de datos, Ciência e ciência de dados, Wissenschaft & Data Science, Science & science des données, Наука и Data Science]
+topics: [science, scientific-computing, research, data-science, math, mathematics, statistics, physics, biology, chemistry, simulation, numerical]
+keywords: [scien*, scientific, research, data science, math*, statistic*, physics, biology, chemistry, simulation*, numerical, 科学]
+children:
+  - slug: data-science
+    names: [Data Science & Notebooks, 数据科学与 Notebook, 資料科學與 Notebook, データサイエンス・ノートブック, 데이터 과학·노트북, Ciencia de datos y notebooks, Ciência de dados e notebooks, Data Science & Notebooks, Science des données & notebooks, Data Science и ноутбуки]
+    topics: [data-science, jupyter, jupyter-notebook, notebook, notebooks, pandas, numpy, data-analysis, kaggle, scikit-learn, r, rstats, matplotlib, seaborn, streamlit, gradio, marimo, data-wrangling, eda, feature-engineering]
+    keywords: [data science, data scientist*, jupyter, notebook*, pandas, numpy, data analysis, data manipulation, kaggle, matplotlib, streamlit, gradio, exploratory]
+  - slug: scientific-computing
+    names: [Math & Scientific Computing, 数学与科学计算, 數學與科學計算, 数学・科学計算, 수학·과학 계산, Matemáticas y computación científica, Matemática e computação científica, Mathematik & wissenschaftliches Rechnen, Mathématiques & calcul scientifique, Математика и научные вычисления]
+    topics: [scientific-computing, numerical-methods, linear-algebra, optimization, solver, sat-solver, symbolic-math, computer-algebra, statistics, probability, bayesian, julia, matlab, fortran, physics, physics-simulation, simulation, cfd, finite-element, quantum, quantum-computing, astronomy, hpc, mpi, cuda]
+    keywords: [scientific comput*, numerical, linear algebra, numerical optimization, solver, symbolic, computer algebra, statistic*, probabilit*, bayesian, simulat*, physics, cfd, finite element, quantum, astronom*, hpc, mpi, cuda]
+  - slug: bio-health
+    names: [Bioinformatics & Health, 生物信息与医疗健康, 生物資訊與醫療健康, バイオインフォマティクス・ヘルスケア, 생물정보학·헬스케어, Bioinformática y salud, Bioinformática e saúde, Bioinformatik & Gesundheit, Bio-informatique & santé, Биоинформатика и здоровье]
+    topics: [bioinformatics, biology, genomics, genetics, protein, protein-structure, alphafold, drug-discovery, chemistry, cheminformatics, molecular-dynamics, neuroscience, medical, medical-imaging, healthcare, health, fitness, ehr, fhir, mental-health]
+    keywords: [bioinformatic*, biolog*, genom*, genetic*, protein*, drug discovery, chemi*, molecul*, neuroscien*, medical, medicine, healthcare, health, fitness, longevity, 医疗, 健康]
+  - slug: geo-maps
+    names: [GIS & Maps, 地理信息与地图, 地理資訊與地圖, GIS・地図, GIS·지도, SIG y mapas, SIG e mapas, GIS & Karten, SIG & cartes, ГИС и карты]
+    topics: [gis, geospatial, maps, map, mapping, openstreetmap, osm, leaflet, mapbox, maplibre, geojson, geocoding, routing-engine, navigation, gps, satellite, satellite-imagery, remote-sensing, earth-observation, weather, climate]
+    keywords: [gis, geospatial, map*, openstreetmap, geojson, geocod*, gps, navigation, satellite*, remote sensing, earth observation, weather, climate, 地图]
+  - slug: robotics
+    names: [Robotics & Autonomous Driving, 机器人与自动驾驶, 機器人與自動駕駛, ロボティクス・自動運転, 로보틱스·자율주행, Robótica y conducción autónoma, Robótica e direção autônoma, Robotik & autonomes Fahren, Robotique & conduite autonome, Робототехника и автопилоты]
+    topics: [robotics, robot, robots, ros, ros2, autonomous-driving, self-driving, autonomous-vehicles, motion-planning, control, embodied-ai, humanoid, manipulation, simulation-robotics, mujoco, isaac-sim, lerobot, openpilot]
+    keywords: [robot*, ros, ros2, autonomous driving, self-driving, autonomous vehicle*, motion planning, embodied, humanoid*, manipulation, mujoco, 机器人, 自动驾驶]
+    strong: [robotics, robot]

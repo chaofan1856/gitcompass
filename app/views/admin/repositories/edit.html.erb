@@ -1,0 +1,55 @@
+<% r = @repo %>
+<% content_for :title, r.full_name %>
+<p class="sm"><a href="<%= admin_repositories_path %>">← 项目列表</a></p>
+<h1><%= r.full_name %></h1>
+<p class="mut sm">★ <%= number_with_delimiter(r.stars) %> · 评分 <%= r.score %> · <%= r.language.presence || "—" %> ·
+  <a href="https://github.com/<%= r.full_name %>" target="_blank" rel="noopener">GitHub ↗</a>
+  <% unless r.hidden %> · <a href="<%= repo_path(owner: r.owner, name: r.name) %>" target="_blank">网站页面 ↗</a><% end %></p>
+<p class="sm"><%= r.description %></p>
+<p class="sm mut">GitHub 话题：<%= r.topics.join(", ").presence || "—" %><% if r.ai_category %> · AI 建议分类：<%= Category.find_by(slug: r.ai_category)&.name || r.ai_category %><% end %></p>
+
+<div class="card">
+  <h2>展示与异常</h2>
+  <%= form_with model: r, scope: :repository, url: admin_repository_path(r), method: :patch do |f| %>
+    <label class="inl"><%= f.check_box :hidden %> 隐藏这个项目（不在任何列表、搜索和项目页中出现）</label>
+    <label>刷星异常判定 <span class="mut sm">（自动检测结果：<%= r.anomaly ? "异常 · #{r.anomaly_reason}" : "正常" %>）</span></label>
+    <%= f.select :anomaly_override, options_for_select([["自动检测", ""], ["人工判定：异常（不进榜单，评分封顶 45）", "true"], ["人工判定：正常", "false"]], r.anomaly_override.to_s), {}, style: "max-width:420px" %>
+    <p><button class="p" type="submit">保存</button></p>
+  <% end %>
+</div>
+
+<div class="card" id="cats">
+  <h2>分类 <% if r.category_locked %><span class="tag g">手工分类 · 已锁定</span><% else %><span class="tag">自动分类</span><% end %></h2>
+  <p class="sm mut">当前：<%= Category.where(id: @linked).map { |c| c.id == r.primary_category_id ? "<b>#{ERB::Util.h(c.name)}</b>" : ERB::Util.h(c.name) }.join(" · ").html_safe.presence || "未分类" %></p>
+  <% grouped = @categories.map { |root| [root.name, [[root.name + "（大类）", root.id]] + root.children.map { [_1.name, _1.id] }] } %>
+  <%= form_with url: categories_admin_repository_path(r), method: :patch do %>
+    <div class="row">
+      <div><label>主分类</label><%= select_tag :primary_category_id, grouped_options_for_select(grouped, r.primary_category_id), include_blank: "请选择", required: true %></div>
+      <div><label>附加分类（按住 ⌘/Ctrl 多选）</label><%= select_tag "category_ids[]", grouped_options_for_select(grouped, @linked - [r.primary_category_id]), multiple: true, size: 8 %></div>
+    </div>
+    <p class="bar"><button class="p" type="submit">保存并锁定</button><span class="mut sm">上级大类会自动加上。</span></p>
+  <% end %>
+  <% if r.category_locked %><%= button_to "恢复自动分类", unlock_admin_repository_path(r) %><% end %>
+</div>
+
+<div class="card" id="intro">
+  <h2>介绍（10 种语言）</h2>
+  <p class="sm mut">这里的文字显示在项目卡片和项目页上。人工改过的语言会标记“人工”，AI 不会覆盖。</p>
+  <%= form_with url: translations_admin_repository_path(r), method: :patch do %>
+    <label>上手难度</label>
+    <%= select_tag :difficulty, options_for_select([["简单", "easy"], ["中等", "medium"], ["较难", "hard"]], @translations.values.first&.difficulty), include_blank: "（不变）", style: "max-width:200px" %>
+    <% SiteLocales::ALL.each do |loc| %>
+      <% t = @translations[loc] %>
+      <details <%= "open" if loc == "zh" || loc == "en" %> style="margin-top:12px">
+        <summary><%= SiteLocales::ENGLISH_NAME[loc] %>（<%= loc %>）<% if t&.reviewed %><span class="tag g">人工</span><% elsif t %><span class="tag">AI</span><% else %><span class="tag w">空</span><% end %></summary>
+        <label>一句话介绍</label><%= text_field_tag "t[#{loc}][tagline]", t&.tagline, maxlength: 300 %>
+        <label>是什么</label><%= text_area_tag "t[#{loc}][what]", t&.what, rows: 3, maxlength: 1200 %>
+        <label>适合谁</label><%= text_area_tag "t[#{loc}][audience]", t&.audience, rows: 2, maxlength: 600 %>
+      </details>
+    <% end %>
+    <p><button class="p" type="submit">保存介绍</button></p>
+  <% end %>
+  <% if @translations.values.any?(&:reviewed) %>
+    <%= button_to "交还给 AI 重写", reset_translations_admin_repository_path(r), form: { onsubmit: "return confirm('人工修改的介绍会在下次 AI 生成时被覆盖，确定吗？')" } %>
+  <% end %>
+</div>

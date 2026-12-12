@@ -1,0 +1,27 @@
+<% content_for :title, "分类" %>
+<div class="bar" style="justify-content:space-between"><h1>分类</h1>
+  <div class="bar"><a class="btn p" href="<%= new_admin_category_path %>">＋ 新建大类</a><a class="btn" href="<%= export_admin_categories_path %>">导出 YAML</a></div></div>
+<p class="mut sm">改动后会标记为“后台改过”，部署时的 YAML 分类表不会覆盖它。保存时可以勾选“重新分类”，让所有项目按新规则重新归类。</p>
+<div class="card tw">
+<table>
+  <tr><th>分类</th><th>slug</th><th>项目数</th><th>排序</th><th>规则</th><th></th></tr>
+  <% @roots.each do |r| %>
+    <tr style="background:var(--bg)">
+      <td><b><%= r.icon %> <%= r.name %></b> <span class="mut sm"><%= r.names["en"] %></span> <% if r.manually_edited %><span class="tag w">后台改过</span><% end %></td>
+      <td class="sm"><a href="<%= category_path(slug: r.slug) %>" target="_blank"><%= r.slug %></a></td>
+      <td><%= number_with_delimiter(r.repos_count) %></td><td><%= r.position %></td>
+      <td class="sm mut"><%= r.topics.size %> 话题 · <%= r.keywords.size %> 关键词</td>
+      <td class="bar"><a href="<%= edit_admin_category_path(r) %>">编辑</a> <a href="<%= new_admin_category_path(parent_id: r.id) %>">＋子类</a> <a href="<%= admin_repositories_path(cat: r.slug) %>">项目</a></td>
+    </tr>
+    <% r.children.each do |c| %>
+      <tr>
+        <td style="padding-left:28px"><%= c.name %> <span class="mut sm"><%= c.names["en"] %></span> <% if c.manually_edited %><span class="tag w">后台改过</span><% end %></td>
+        <td class="sm"><a href="<%= category_path(slug: c.slug) %>" target="_blank"><%= c.slug %></a></td>
+        <td><%= number_with_delimiter(c.repos_count) %></td><td><%= c.position %></td>
+        <td class="sm mut"><%= c.topics.size %> 话题 · <%= c.keywords.size %> 关键词<%= " · #{c.strong_keywords.size} 强信号" if c.strong_keywords.any? %></td>
+        <td class="bar"><a href="<%= edit_admin_category_path(c) %>">编辑</a> <a href="<%= admin_repositories_path(cat: c.slug) %>">项目</a></td>
+      </tr>
+    <% end %>
+  <% end %>
+</table>
+</div>

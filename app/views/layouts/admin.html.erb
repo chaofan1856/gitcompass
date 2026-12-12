@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title><%= content_for?(:title) ? "#{yield(:title)} · " : "" %>GitCompass 后台</title>
+  <%= csrf_meta_tags %>
+  <style>
+    :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--mut:#656d76;--line:#d8dee4;--acc:#0969da;--red:#cf222e;--green:#1a7f37;--warn:#9a6700}
+    @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--mut:#8d96a0;--line:#30363d;--acc:#4493f8;--red:#f85149;--green:#3fb950;--warn:#d29922}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+    header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    header .in{max-width:1200px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    header b{font-size:15px}header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a[aria-current]{font-weight:700;color:var(--ink)}
+    main{max-width:1200px;margin:auto;padding:18px 16px 60px}
+    h1{font-size:22px;margin:4px 0 14px}h2{font-size:16px;margin:0 0 10px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+    .flash{padding:10px 14px;border-radius:8px;margin-bottom:14px;border:1px solid}
+    .flash.n{border-color:var(--green);color:var(--green)}.flash.a{border-color:var(--red);color:var(--red)}
+    .mut{color:var(--mut)}.sm{font-size:12.5px}.red{color:var(--red)}.ok{color:var(--green)}.warn{color:var(--warn)}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:12.5px;color:var(--mut);font-weight:600}
+    .tw{overflow-x:auto}
+    input[type=text],input[type=search],input[type=number],select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+    textarea{min-height:64px;resize:vertical}
+    label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}label.inl{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin:0}
+    .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .btn,button{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+    .btn.p,button.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.d,button.d{color:var(--red)}
+    .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar form{display:inline}
+    .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:4px;white-space:nowrap}
+    .tag.r{color:var(--red);border-color:var(--red)}.tag.g{color:var(--green);border-color:var(--green)}.tag.w{color:var(--warn);border-color:var(--warn)}
+    .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+    .stats b{display:block;font-size:20px}
+    .err{color:var(--red);font-size:13px}
+    .pager{display:flex;gap:10px;margin-top:12px;align-items:center}
+    details summary{cursor:pointer;font-weight:600}
+  </style>
+</head>
+<body>
+  <header><div class="in">
+    <b>🧭 GitCompass 后台</b>
+    <nav>
+      <% here = request.path %>
+      <a href="<%= admin_root_path %>" <%= "aria-current=page" if here == admin_root_path %>>概览</a>
+      <a href="<%= admin_categories_path %>" <%= "aria-current=page" if here.start_with?(admin_categories_path) %>>分类</a>
+      <a href="<%= admin_repositories_path %>" <%= "aria-current=page" if here.start_with?(admin_repositories_path) %>>项目</a>
+      <a href="<%= root_path %>" target="_blank" rel="noopener">查看网站 ↗</a>
+    </nav>
+  </div></header>
+  <main>
+    <% if notice %><div class="flash n"><%= notice %></div><% end %>
+    <% if alert %><div class="flash a"><%= alert %></div><% end %>
+    <%= yield %>
+  </main>
+</body>
+</html>

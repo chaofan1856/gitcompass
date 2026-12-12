@@ -1,0 +1,47 @@
+slug: backend
+icon: "⚙️"
+names: [Backend & APIs, 后端与 API, 後端與 API, バックエンド・API, 백엔드·API, Backend y APIs, Backend e APIs, Backend & APIs, Backend & API, Бэкенд и API]
+topics: [backend, back-end, api, rest-api, restful-api, graphql, grpc, web-framework, http, microservices, microservice, server, rpc, websocket, nodejs-server]
+keywords: [backend, back-end, rest api, restful, api, graphql, grpc, http server, web server framework, server, microservice*, rpc, middleware, 后端, 微服务]
+children:
+  - slug: web-frameworks-backend
+    names: [Backend Frameworks, 后端框架, 後端框架, バックエンドフレームワーク, 백엔드 프레임워크, Frameworks backend, Frameworks backend, Backend-Frameworks, Frameworks back-end, Бэкенд-фреймворки]
+    topics: [web-framework, django, flask, fastapi, express, expressjs, koa, nestjs, spring-boot, springboot, spring, spring-framework, spring-cloud, rails, ruby-on-rails, laravel, symfony, gin, fiber, echo, actix-web, axum, hono, phoenix, aspnetcore, asp-net-core, fastify, adonisjs, quarkus, micronaut, go-zero, kratos]
+    keywords: [web framework, http framework, middleware, spring, express, koa, django, flask, fastapi, laravel, symfony, rails, nestjs, 框架]
+  - slug: api-tools
+    names: ["API Design, GraphQL & gRPC", API 设计、GraphQL 与 gRPC, API 設計、GraphQL 與 gRPC, API設計・GraphQL・gRPC, API 설계·GraphQL·gRPC, "Diseño de APIs, GraphQL y gRPC", "Design de APIs, GraphQL e gRPC", "API-Design, GraphQL & gRPC", "Conception d'API, GraphQL & gRPC", "Проектирование API, GraphQL и gRPC"]
+    topics: [graphql, grpc, openapi, swagger, openapi-specification, api-gateway, rest, json-rpc, trpc, protobuf, protocol-buffers, api-documentation, api-design, api-management, postgrest]
+    keywords: [graphql, grpc, openapi, swagger, api gateway, protobuf, protocol buffers, json-rpc, trpc, api documentation, api specification]
+  - slug: auth
+    names: [Auth & Identity, 认证与身份, 驗證與身分, 認証・ID管理, 인증·신원, Autenticación e identidad, Autenticação e identidade, Auth & Identität, Authentification & identité, Аутентификация и доступ]
+    topics: [authentication, auth, oauth, oauth2, oidc, openid-connect, sso, identity, jwt, keycloak, passkeys, webauthn, authorization, rbac, permissions, iam, saml, 2fa, totp, access-control]
+    keywords: [authentication, authorization, identity, sso, single sign-on, oauth, oidc, jwt, passkey*, webauthn, rbac, permission*, access control, 2fa, 认证, 权限]
+  - slug: messaging
+    names: [Message Queues & Events, 消息队列与事件, 訊息佇列與事件, メッセージキュー・イベント, 메시지 큐·이벤트, Colas de mensajes y eventos, Filas de mensagens e eventos, Message Queues & Events, Files de messages & événements, Очереди сообщений и события]
+    topics: [message-queue, mq, kafka, rabbitmq, pulsar, nats, mqtt, event-driven, event-sourcing, pubsub, pub-sub, message-broker, cqrs, event-streaming, rocketmq, redis-queue]
+    keywords: [message queue, message broker, event-driven, event sourcing, pub/sub, pubsub, kafka, rabbitmq, streaming platform, 消息队列]
+  - slug: workflow-automation
+    names: [Workflows & Automation, 工作流与自动化, 工作流與自動化, ワークフロー・自動化, 워크플로·자동화, Flujos de trabajo y automatización, Fluxos de trabalho e automação, Workflows & Automatisierung, Workflows & automatisation, Воркфлоу и автоматизация]
+    topics: [workflow, workflows, workflow-engine, workflow-automation, automation, n8n, temporal, job-queue, job-scheduler, task-queue, cron, scheduler, background-jobs, zapier, ifttt, integration, ipaas, bpmn, orchestration, durable-execution, rpa]
+    keywords: [workflow*, automation, automate*, job queue, task queue, job schedul*, task schedul*, cron, background job*, scheduler, orchestrat*, durable execution, zapier, rpa, 任务调度, 工作流, 自动化]
+  - slug: cms
+    names: [CMS & Site Builders, CMS 与建站, CMS 與架站, CMS・サイトビルダー, CMS·사이트 빌더, CMS y creadores de sitios, CMS e criadores de sites, CMS & Website-Builder, CMS & créateurs de sites, CMS и конструкторы сайтов]
+    topics: [cms, headless-cms, content-management, content-management-system, wordpress, strapi, ghost, directus, payload, website-builder, page-builder, forum, community, discourse, wiki]
+    keywords: [cms, headless cms, content management, wordpress, website builder, page builder, forum*, wiki, 建站]
+  - slug: ecommerce-payments
+    names: [E-commerce & Payments, 电商与支付, 電商與支付, EC・決済, 이커머스·결제, Comercio electrónico y pagos, E-commerce e pagamentos, E-Commerce & Zahlungen, E-commerce & paiements, Электронная коммерция и платежи]
+    topics: [ecommerce, e-commerce, shop, shopping-cart, payment, payments, stripe, paypal, billing, subscription, invoice, saas-boilerplate, marketplace, mall, shopify, alipay, wechat-pay]
+    keywords: [e-commerce, ecommerce, online shop*, online store, shopping, payment*, billing, subscription*, invoice*, checkout, 商城, 电商, 支付]
+  - slug: search-engines
+    names: [Search Engines, 搜索引擎, 搜尋引擎, 検索エンジン, 검색 엔진, Motores de búsqueda, Motores de busca, Suchmaschinen, Moteurs de recherche, Поисковые движки]
+    topics: [search-engine, search, full-text-search, elasticsearch, opensearch, meilisearch, typesense, lucene, solr, fuzzy-search, search-server, metasearch, searxng, instant-search]
+    keywords: [search engine, full-text search, full text search, fuzzy search, search server, meta search, metasearch, instant search, 搜索引擎]
+    strong: [search engine]
+  - slug: realtime
+    names: [Realtime & WebSockets, 实时通信与 WebSocket, 即時通訊與 WebSocket, リアルタイム・WebSocket, 실시간·WebSocket, Tiempo real y WebSockets, Tempo real e WebSockets, Echtzeit & WebSockets, Temps réel & WebSockets, Реалтайм и WebSocket]
+    topics: [websocket, websockets, socket-io, realtime, real-time, webrtc, sse, server-sent-events, multiplayer, sync, signaling, push-notifications, chat-server]
+    keywords: [websocket*, webrtc, realtime communication, real-time communication, realtime sync, server-sent events, push notification*, signaling]
+  - slug: baas-serverless
+    names: [BaaS & Serverless, 后端即服务与 Serverless, 後端即服務與 Serverless, BaaS・サーバーレス, BaaS·서버리스, BaaS y serverless, BaaS e serverless, BaaS & Serverless, BaaS & serverless, BaaS и serverless]
+    topics: [baas, backend-as-a-service, firebase, firebase-alternative, supabase, appwrite, pocketbase, serverless, faas, lambda, aws-lambda, edge-functions, cloudflare-workers, workers, low-latency]
+    keywords: [backend as a service, backend-as-a-service, baas, firebase alternative, serverless, faas, edge function*, cloudflare workers, lambda]

@@ -60,6 +60,8 @@ de:
     title: "Open-Source-Projekte nach Kategorie"
     meta_description: "Open-Source-Projekte auf GitHub in 17 Kategorien und 29 Unterkategorien – von KI-Agenten bis zu selbst gehosteten Apps."
     intro: "Jedes Projekt wird anhand seiner GitHub-Topics und Beschreibung einer Hauptkategorie und bis zu zwei weiteren zugeordnet."
+    jump: "Springe zu"
+    counts: "%{roots} Kategorien, %{subs} Unterkategorien"
   category:
     projects:
       one: "1 Projekt"
@@ -71,6 +73,8 @@ de:
     stat_week: "Sterne diese Woche"
     stat_active: "Aktiv (Commits in 90 Tagen)"
     subcategories: "Unterkategorien"
+    all: "Alle"
+    all_languages: "Alle Sprachen"
     languages: "Wichtigste Sprachen"
     sort: "Sortierung"
     sort_score: "Am besten bewertet"

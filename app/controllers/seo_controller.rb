@@ -10,6 +10,7 @@ class SeoController < ApplicationController
       Allow: /
       Disallow: /search
       Disallow: /*/search
+      Disallow: /admin
 
       # AI crawlers (answer engines): explicitly allowed.
       User-agent: GPTBot
@@ -23,6 +24,7 @@ class SeoController < ApplicationController
       User-agent: Applebot-Extended
       Allow: /
       Disallow: /search
+      Disallow: /admin
 
       Sitemap: #{sitemap_index_url}
     TXT

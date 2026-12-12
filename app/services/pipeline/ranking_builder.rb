@@ -10,7 +10,7 @@ module Pipeline
       conn = ActiveRecord::Base.connection
       d = conn.quote(today)
       eligible = <<~SQL.squish
-        r.archived = false AND r.anomaly = false AND r.is_fork = false
+        r.archived = false AND r.hidden = false AND r.anomaly = false AND r.is_fork = false
         AND r.synced_at > now() - interval '3 days'
       SQL
       new_cond = "r.gh_created_at > now() - interval '#{Repository::NEW_DAYS} days'"

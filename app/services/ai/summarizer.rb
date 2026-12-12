@@ -22,20 +22,25 @@ module Ai
       }
     }.freeze
 
-    SCHEMA = {
-      type: "object",
-      additionalProperties: false,
-      required: %w[difficulty locales],
-      properties: {
-        difficulty: { type: "string", enum: RepoTranslation::DIFFICULTIES },
-        locales: {
-          type: "object",
-          additionalProperties: false,
-          required: SiteLocales::ALL,
-          properties: SiteLocales::ALL.index_with { LOCALE_SCHEMA }
+    # The category enum comes from the live taxonomy, so it is built per run.
+    def schema
+      @schema ||= {
+        type: "object",
+        additionalProperties: false,
+        required: %w[difficulty category locales],
+        properties: {
+          difficulty: { type: "string", enum: RepoTranslation::DIFFICULTIES },
+          category: { type: "string", enum: Category.where.not(parent_id: nil).order(:slug).pluck(:slug),
+                      description: "The single best-fitting sub-category slug for what the project mainly is." },
+          locales: {
+            type: "object",
+            additionalProperties: false,
+            required: SiteLocales::ALL,
+            properties: SiteLocales::ALL.index_with { LOCALE_SCHEMA }
+          }
         }
       }
-    }.freeze
+    end
 
     SYSTEM = <<~TXT.freeze
       You write short, factual descriptions of open-source projects for a project directory read by developers in ten languages.
@@ -43,6 +48,7 @@ module Ai
       Keep project names, product names, commands and code identifiers exactly as written (never translate them).
       Write natural, plain text in each language (no Markdown, no emoji, no marketing words such as "revolutionary" or "best").
       difficulty means how hard it is to start using: easy (install and use in minutes), medium (needs setup or domain knowledge), hard (complex infrastructure or expertise).
+      category is the directory sub-category that best describes what the project mainly is (not the language it is written in or what it is built with).
     TXT
 
     def self.available?
@@ -93,7 +99,7 @@ module Ai
         max_tokens: 8000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: :default,
-        output_config: { effort: :low, format_: { type: :json_schema, schema: SCHEMA } },
+        output_config: { effort: :low, format_: { type: :json_schema, schema: schema } },
         system_: SYSTEM,
         messages: [{ role: "user", content: prompt(repo, readme) }]
       )
@@ -134,17 +140,22 @@ module Ai
 
     def save(repo, data, digest)
       now = Time.current
+      edited = repo.translations.where(reviewed: true).pluck(:locale) # hand-edited text is never overwritten
       rows = SiteLocales::ALL.filter_map do |loc|
+        next if edited.include?(loc)
         l = data.dig("locales", loc) or next
         { repository_id: repo.id, locale: loc, tagline: l["tagline"].to_s.strip.first(300),
           what: l["what"].to_s.strip.first(1200), audience: l["audience"].to_s.strip.first(600),
           difficulty: data["difficulty"], reviewed: false, source_digest: digest, created_at: now, updated_at: now }
       end
       RepoTranslation.transaction do
-        RepoTranslation.upsert_all(rows, unique_by: %i[repository_id locale],
-                                   update_only: %i[tagline what audience difficulty source_digest updated_at],
-                                   record_timestamps: false)
-        repo.update_columns(readme_digest: digest, updated_at: now)
+        if rows.any?
+          RepoTranslation.upsert_all(rows, unique_by: %i[repository_id locale],
+                                     update_only: %i[tagline what audience difficulty source_digest updated_at],
+                                     record_timestamps: false)
+        end
+        cat = data["category"].presence_in(schema.dig(:properties, :category, :enum))
+        repo.update_columns(readme_digest: digest, ai_category: cat || repo.ai_category, updated_at: now)
       end
     end
   end

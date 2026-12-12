@@ -1,0 +1,30 @@
+slug: security
+icon: "🔐"
+names: [Security & Privacy, 安全与隐私, 安全與隱私, セキュリティ・プライバシー, 보안·개인정보, Seguridad y privacidad, Segurança e privacidade, Sicherheit & Datenschutz, Sécurité & vie privée, Безопасность и приватность]
+topics: [security, cybersecurity, infosec, security-tools, hacking, hacking-tool, privacy, cyber-security, ctf, red-team, blue-team]
+keywords: [security, cybersecurity, infosec, hacking, hacker*, exploit*, vulnerab*, attack*, privacy, 安全, 渗透, 漏洞]
+children:
+  - slug: pentest
+    names: [Pentesting & Red Team, 渗透测试与红队, 滲透測試與紅隊, ペネトレーションテスト・レッドチーム, 모의 해킹·레드팀, Pentesting y red team, Pentest e red team, Pentesting & Red Team, Pentest & red team, Пентест и Red Team]
+    topics: [pentest, pentesting, penetration-testing, pentest-tool, red-team, redteam, exploit, exploitation, payload, payloads, c2, command-and-control, bug-bounty, ctf, ctf-tools, web-security, sqli, xss, burp, burpsuite, metasploit, nmap, kali-linux, wordlist, wordlists, brute-force, password-cracking]
+    keywords: [pentest*, penetration test*, red team, exploit*, payload*, c2, bug bounty, ctf, sql injection, xss, brute force, wordlist*, password crack*, 渗透, 红队]
+  - slug: vuln-scanning
+    names: [Vulnerability Scanning & AppSec, 漏洞扫描与应用安全, 漏洞掃描與應用安全, 脆弱性スキャン・AppSec, 취약점 스캔·AppSec, Escaneo de vulnerabilidades y AppSec, Varredura de vulnerabilidades e AppSec, Schwachstellen-Scans & AppSec, Scan de vulnérabilités & AppSec, Сканирование уязвимостей и AppSec]
+    topics: [vulnerability-scanner, vulnerability-detection, vulnerability, vulnerabilities, cve, sast, dast, sca, devsecops, supply-chain-security, sbom, container-security, secret-scanning, secrets-detection, security-scanner, scanner, nuclei, trivy, semgrep, fuzzer, security-audit, waf, web-application-firewall, ids, intrusion-detection, siem, edr, firewall]
+    keywords: [vulnerability scan*, scanner, cve*, sast, dast, devsecops, supply chain, sbom, secret scanning, leaked secrets, security audit, waf, web application firewall, intrusion detection, siem, edr, firewall, 漏洞扫描]
+  - slug: reverse-engineering
+    names: [Reverse Engineering & Malware, 逆向工程与恶意软件分析, 逆向工程與惡意軟體分析, リバースエンジニアリング・マルウェア解析, 리버스 엔지니어링·악성코드 분석, Ingeniería inversa y malware, Engenharia reversa e malware, Reverse Engineering & Malware, Rétro-ingénierie & malware, Реверс-инжиниринг и анализ вредоносного ПО]
+    topics: [reverse-engineering, reverse-engineering-tools, disassembler, decompiler, debugger, binary-analysis, malware, malware-analysis, malware-research, forensics, dfir, frida, ida, ida-pro, ghidra, radare2, x64dbg, binary-exploitation, firmware-analysis, anti-cheat, jailbreak-ios, android-reverse]
+    keywords: [reverse engineer*, disassembl*, decompil*, binary analysis, malware, forensic*, frida, ghidra, ida pro, radare2, unpack*, deobfuscat*, 逆向]
+  - slug: osint
+    names: [OSINT & Recon, 开源情报与信息收集, 開源情報與資訊收集, OSINT・偵察, OSINT·정찰, OSINT y reconocimiento, OSINT e reconhecimento, OSINT & Aufklärung, OSINT & reconnaissance, OSINT и разведка]
+    topics: [osint, recon, reconnaissance, information-gathering, subdomain-enumeration, subdomain, social-media-analysis, sherlock, username, dorks, google-dorks, threat-intelligence, intelligence]
+    keywords: [osint, recon, reconnaissance, information gathering, subdomain*, username*, dork*, threat intelligence, 信息收集]
+  - slug: secrets-crypto
+    names: [Cryptography & Passwords, 密码学与密码管理, 密碼學與密碼管理, 暗号・パスワード管理, 암호학·비밀번호 관리, Criptografía y contraseñas, Criptografia e senhas, Kryptografie & Passwörter, Cryptographie & mots de passe, Криптография и пароли]
+    topics: [cryptography, crypto, encryption, end-to-end-encryption, e2ee, password-manager, passwords, password, secrets, secrets-management, vault, keepass, bitwarden, gpg, pgp, ssh-keys, tls, openssl, hashing, zero-knowledge, signal-protocol]
+    keywords: [cryptograph*, encrypt*, decrypt*, password manager, password*, secret*, vault, gpg, pgp, openssl, hashing, zero-knowledge, 加密, 密码]
+  - slug: privacy
+    names: [Privacy & Anti-tracking, 隐私保护与反追踪, 隱私保護與反追蹤, プライバシー・トラッキング対策, 개인정보 보호·추적 차단, Privacidad y antirrastreo, Privacidade e antirrastreamento, Datenschutz & Anti-Tracking, Vie privée & anti-pistage, Приватность и защита от слежки]
+    topics: [privacy, privacy-tools, anti-tracking, adblock, ad-blocker, adblocker, tracker-blocker, ublock, ublock-origin, pi-hole, dns-filter, telemetry, anonymity, tor, fingerprinting, browser-fingerprinting, degoogle, privacy-protection]
+    keywords: [privacy, privacy-focused, anti-tracking, ad block*, adblock*, ad-block*, tracker*, telemetry, anonym*, tor, fingerprint*, degoogle, 隐私, 广告拦截, 去广告]

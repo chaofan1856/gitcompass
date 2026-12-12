@@ -1,0 +1,40 @@
+slug: database
+icon: "🗄️"
+names: [Databases & Data, 数据库与数据, 資料庫與資料, データベース・データ, 데이터베이스·데이터, Bases de datos y datos, Bancos de dados e dados, Datenbanken & Daten, Bases de données & data, Базы данных и данные]
+topics: [database, databases, sql, nosql, postgresql, postgres, mysql, sqlite, redis, mongodb, data, big-data, data-engineering, etl, olap, duckdb, clickhouse, dataframe]
+keywords: [database*, sql, nosql, data pipeline*, etl, big data, dataset*, 数据库, 数据]
+children:
+  - slug: databases
+    names: [Database Engines, 数据库引擎, 資料庫引擎, データベースエンジン, 데이터베이스 엔진, Motores de bases de datos, Motores de bancos de dados, Datenbank-Engines, Moteurs de bases de données, СУБД]
+    topics: [database, relational-database, distributed-database, newsql, postgresql, mysql, sqlite, mongodb, tidb, cockroachdb, mariadb, database-engine, storage-engine, graph-database, document-database, embedded-database, htap, oltp, olap, columnar, clickhouse, duckdb]
+    keywords: [database engine, distributed database, relational database, sql database, embedded database, graph database, document database, storage engine, distributed sql, oltp, olap, htap, columnar, 分布式数据库]
+  - slug: orm-db-tools
+    names: [ORMs & Database Tools, ORM 与数据库工具, ORM 與資料庫工具, ORM・DBツール, ORM·DB 도구, ORM y herramientas de BD, ORMs e ferramentas de BD, ORMs & DB-Tools, ORM & outils de base de données, ORM и инструменты для БД]
+    topics: [orm, query-builder, prisma, drizzle, typeorm, sequelize, sqlalchemy, mybatis, hibernate, gorm, database-client, sql-client, database-gui, database-management, migrations, schema-migration, sql-editor, connection-pool, jdbc, dbeaver]
+    keywords: [orm, query builder, database client, sql client, database gui, database management tool, sql editor, migration*, connection pool, database tool*, jdbc, 连接池]
+  - slug: cache-kv
+    names: [Cache & Key-Value Stores, 缓存与键值存储, 快取與鍵值儲存, キャッシュ・KVストア, 캐시·키-값 저장소, Caché y almacenes clave-valor, Cache e armazenamento chave-valor, Cache & Key-Value-Stores, Cache & stockage clé-valeur, Кэш и key-value хранилища]
+    topics: [redis, cache, caching, key-value, key-value-store, kv, memcached, in-memory-database, lsm-tree, rocksdb, leveldb, etcd, dragonfly, valkey]
+    keywords: [cache, caching, key-value, key value store, in-memory, redis, memcached, lsm, 缓存]
+  - slug: vector-db
+    names: [Vector Databases, 向量数据库, 向量資料庫, ベクトルデータベース, 벡터 데이터베이스, Bases de datos vectoriales, Bancos de dados vetoriais, Vektordatenbanken, Bases vectorielles, Векторные БД]
+    topics: [vector-database, vector-search, vector-db, similarity-search, ann, approximate-nearest-neighbor, milvus, qdrant, weaviate, chroma, faiss, pgvector, hnsw, embeddings-search]
+    keywords: [vector database, vector search, vector store, similarity search, nearest neighbor*, hnsw, 向量数据库]
+    strong: [vector database]
+  - slug: time-series
+    names: [Time Series & Streaming, 时序与流处理, 時序與串流處理, 時系列・ストリーム処理, 시계열·스트림 처리, Series temporales y streaming, Séries temporais e streaming, Zeitreihen & Streaming, Séries temporelles & streaming, Временные ряды и потоки]
+    topics: [time-series, timeseries, time-series-database, tsdb, stream-processing, streaming, flink, spark-streaming, event-streaming, influxdb, timescaledb, cdc, change-data-capture, real-time-analytics]
+    keywords: [time series, time-series, timeseries, stream processing, streaming data, change data capture, cdc, real-time analytics, 时序]
+  - slug: data-engineering
+    names: [Data Engineering & ETL, 数据工程与 ETL, 資料工程與 ETL, データエンジニアリング・ETL, 데이터 엔지니어링·ETL, Ingeniería de datos y ETL, Engenharia de dados e ETL, Data Engineering & ETL, Ingénierie des données & ETL, Инженерия данных и ETL]
+    topics: [data-engineering, etl, elt, data-pipeline, data-pipelines, airflow, dbt, spark, apache-spark, hadoop, data-lake, lakehouse, data-warehouse, iceberg, delta-lake, data-integration, data-quality, data-catalog, dataframe, pandas, polars, arrow, parquet]
+    keywords: [etl, elt, data pipeline*, data engineering, data lake*, lakehouse, data warehouse, data integration, data quality, dataframe*, spark, parquet, arrow, 数据仓库, 数据湖]
+  - slug: analytics-bi
+    names: [Analytics & BI, 分析与商业智能, 分析與商業智慧, 分析・BI, 분석·BI, Analítica y BI, Analytics e BI, Analytics & BI, Analytique & BI, Аналитика и BI]
+    topics: [analytics, business-intelligence, bi, dashboards, reporting, metabase, superset, web-analytics, product-analytics, google-analytics, plausible, umami, posthog, data-analysis, data-exploration, notebook-bi, spreadsheet]
+    keywords: [analytics, business intelligence, bi tool, reporting, dashboard*, web analytics, product analytics, data analysis, data exploration, spreadsheet*, 数据分析, 报表]
+  - slug: web-scraping
+    names: [Crawlers & Web Scraping, 爬虫与数据采集, 爬蟲與資料擷取, クローラー・スクレイピング, 크롤러·웹 스크래핑, Crawlers y web scraping, Crawlers e web scraping, Crawler & Web-Scraping, Crawlers & web scraping, Краулеры и веб-скрапинг]
+    topics: [crawler, web-crawler, spider, scraper, scraping, web-scraping, web-scraper, scrapy, data-extraction, crawl4ai, firecrawl, html-to-markdown, web-crawling]
+    keywords: [crawler*, crawl*, spider*, scrap*, data extraction, web data, 爬虫, 采集]
+    strong: [web scraping, web crawler, 爬虫]

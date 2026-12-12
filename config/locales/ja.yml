@@ -60,6 +60,8 @@ ja:
     title: "カテゴリからオープンソースを探す"
     meta_description: "GitHub のオープンソースプロジェクトを 17 カテゴリ・29 サブカテゴリに整理。AI エージェントからセルフホストアプリまで。"
     intro: "各プロジェクトは GitHub トピックと説明文から、メインカテゴリ 1 つと関連カテゴリ最大 2 つに分類されます。"
+    jump: "ジャンプ"
+    counts: "%{roots} カテゴリ・%{subs} サブカテゴリ"
   category:
     projects:
       one: "1 プロジェクト"
@@ -71,6 +73,8 @@ ja:
     stat_week: "今週のスター増加"
     stat_active: "アクティブ（90 日以内に更新）"
     subcategories: "サブカテゴリ"
+    all: "すべて"
+    all_languages: "すべての言語"
     languages: "主な言語"
     sort: "並び替え"
     sort_score: "高スコア"

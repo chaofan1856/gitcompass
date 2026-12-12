@@ -1,0 +1,37 @@
+slug: games-graphics
+icon: "🎮"
+names: [Games & Graphics, 游戏与图形, 遊戲與圖形, ゲーム・グラフィックス, 게임·그래픽, Juegos y gráficos, Jogos e gráficos, Spiele & Grafik, Jeux & graphismes, Игры и графика]
+topics: [game, games, gamedev, game-development, graphics, computer-graphics, rendering, 3d, 2d, design]
+keywords: [game*, gamedev, graphics, rendering, render*, 3d, 2d, 游戏]
+children:
+  - slug: game-engines
+    names: [Game Engines & Frameworks, 游戏引擎与框架, 遊戲引擎與框架, ゲームエンジン・フレームワーク, 게임 엔진·프레임워크, Motores y frameworks de juegos, Engines e frameworks de jogos, Spiele-Engines & Frameworks, Moteurs & frameworks de jeu, Игровые движки и фреймворки]
+    topics: [game-engine, gameengine, godot, godot-engine, unity, unity3d, unreal-engine, unreal, bevy, love2d, raylib, sdl, sdl2, phaser, pixijs, cocos2d, monogame, libgdx, ecs, entity-component-system, physics-engine, game-framework]
+    keywords: [game engine, game framework, godot, unity, unreal, bevy, raylib, sdl, phaser, pixi, cocos, physics engine, entity component system, ecs]
+    strong: [game engine]
+  - slug: games
+    names: [Open-source Games, 开源游戏, 開源遊戲, オープンソースゲーム, 오픈소스 게임, Juegos de código abierto, Jogos de código aberto, Open-Source-Spiele, Jeux open source, Игры с открытым кодом]
+    topics: [game, games, browser-game, html5-game, puzzle-game, rpg, roguelike, strategy-game, multiplayer-game, minecraft, minecraft-server, minecraft-mod, chess, chess-engine, sudoku, tetris, snake-game, game-server, mmorpg, retro-games]
+    keywords: [a game, the game, browser game, puzzle game, rpg, roguelike, strategy game, minecraft, chess, sudoku, tetris, mmo*, game server]
+  - slug: emulators
+    names: [Emulators & Retro Gaming, 模拟器与复古游戏, 模擬器與復古遊戲, エミュレーター・レトロゲーム, 에뮬레이터·레트로 게임, Emuladores y retro gaming, Emuladores e retrogaming, Emulatoren & Retro-Gaming, Émulateurs & rétrogaming, Эмуляторы и ретро-игры]
+    topics: [emulator, emulation, emulators, nintendo, nintendo-switch, switch, nes, snes, gameboy, game-boy, gba, nds, 3ds, playstation, ps2, ps3, psp, xbox, retroarch, libretro, retro-gaming, arcade, mame]
+    keywords: [nintendo, switch emulator, nes, snes, game boy, gameboy, gba, playstation, ps2, ps3, psp, xbox, retroarch, arcade, 模拟器]
+    strong: [game emulator, console emulator, switch emulator, ps2 emulator, ps3 emulator, ps4 emulator, ps5 emulator, nes emulator, gba emulator, 3ds emulator, playstation emulator, xbox emulator, 模拟器]
+  - slug: game-tools
+    names: ["Game Tools, Mods & Launchers", 游戏工具、模组与启动器, 遊戲工具、模組與啟動器, ゲームツール・MOD・ランチャー, 게임 도구·모드·런처, "Herramientas de juego, mods y launchers", "Ferramentas de jogos, mods e launchers", "Spiele-Tools, Mods & Launcher", "Outils de jeu, mods & lanceurs", "Игровые утилиты, моды и лаунчеры"]
+    topics: [game-mod, mods, modding, game-launcher, steam, steamdeck, steam-deck, cheat, cheats, trainer, game-hacking, genshin-impact, honkai-star-rail, arknights, auto-game, game-automation, game-bot, wemod, epic-games]
+    keywords: [mods, modding, game launcher, steam, steam deck, cheat*, trainer, genshin, star rail, arknights, 原神, 星穹铁道, 明日方舟, 游戏助手, 自动化脚本, game assistant]
+  - slug: graphics-3d
+    names: ["3D, Rendering & Graphics APIs", 3D、渲染与图形 API, 3D、渲染與圖形 API, 3D・レンダリング・グラフィックスAPI, 3D·렌더링·그래픽 API, "3D, renderizado y APIs gráficas", "3D, renderização e APIs gráficas", "3D, Rendering & Grafik-APIs", "3D, rendu & API graphiques", "3D, рендеринг и графические API"]
+    topics: [3d, 3d-graphics, rendering, renderer, ray-tracing, raytracing, path-tracing, opengl, vulkan, directx, metal, shader, shaders, glsl, gpu, blender, blender-addon, cad, 3d-printing, mesh, point-cloud, voxel, threejs, babylonjs]
+    keywords: [3d, render*, ray trac*, raytrac*, path trac*, opengl, vulkan, directx, shader*, glsl, blender, cad, 3d print*, mesh, voxel*]
+  - slug: design-tools
+    names: [Design & Drawing Tools, 设计与绘图工具, 設計與繪圖工具, デザイン・描画ツール, 디자인·드로잉 도구, Herramientas de diseño y dibujo, Ferramentas de design e desenho, Design- & Zeichen-Tools, Outils de design & dessin, Инструменты дизайна и рисования]
+    topics: [design, design-tool, design-tools, figma, figma-plugin, figma-alternative, sketch, prototyping, drawing, painting, pixel-art, image-editor, photoshop-alternative, vector-graphics, illustration, whiteboard, excalidraw, penpot, krita, gimp, color, color-palette, mockup, wireframe]
+    keywords: [design tool*, figma, sketch, prototyp*, drawing, draw, paint*, pixel art, image editor, vector graphics, illustrat*, whiteboard, color palette, colors, mockup*, wireframe*]
+  - slug: fonts-icons
+    names: [Fonts & Icons, 字体与图标, 字型與圖示, フォント・アイコン, 폰트·아이콘, Fuentes e iconos, Fontes e ícones, Schriften & Icons, Polices & icônes, Шрифты и иконки]
+    topics: [font, fonts, typeface, typography, programming-font, monospace-font, ligatures, nerd-fonts, cjk, icons, icon, icon-font, icon-pack, icon-set, svg-icons, emoji, iconfont, logo, logos]
+    keywords: [font*, typeface, typography, monospace*, ligature*, icon*, emoji*, logo*, 字体, 图标]
+    strong: [^font, icon set, icon font, icon pack, icon library, typeface, programming font, monospaced font, font family, 字体]

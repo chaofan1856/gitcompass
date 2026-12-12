@@ -16,7 +16,7 @@ module Pipeline
         rows = batch.map do |r|
           parts = self.class.components(r, now)
           total = WEIGHTS.sum { |k, w| parts[k] * w }.round
-          anomaly, reason = self.class.anomaly(r)
+          anomaly, reason = r.anomaly_override.nil? ? self.class.anomaly(r) : [r.anomaly_override, ("manual" if r.anomaly_override)]
           total = [total, 45].min if anomaly
           { id: r.id, score: total, score_momentum: parts[:momentum], score_maintenance: parts[:maintenance],
             score_community: parts[:community], score_docs: parts[:docs], score_reliability: parts[:reliability],

@@ -1,0 +1,28 @@
+slug: multimedia
+icon: "🎬"
+names: [Audio & Video, 音视频, 影音, 音声・動画, 오디오·비디오, Audio y vídeo, Áudio e vídeo, Audio & Video, Audio & vidéo, Аудио и видео]
+topics: [video, audio, multimedia, media, music, ffmpeg, codec, player, media-player]
+keywords: [video*, audio, multimedia, media, music, ffmpeg, codec*, player, 视频, 音频, 音乐]
+children:
+  - slug: video-tools
+    names: [Video Processing & Editing, 视频处理与剪辑, 影片處理與剪輯, 動画処理・編集, 영상 처리·편집, Procesamiento y edición de vídeo, Processamento e edição de vídeo, Videoverarbeitung & Schnitt, Traitement & montage vidéo, Обработка и монтаж видео]
+    topics: [video-editor, video-editing, video-processing, ffmpeg, transcoding, video-converter, subtitles, subtitle, gif, screen-recorder, screen-recording, screenshot, screenshots, screen-capture, video-player, mpv, vlc, hls, codec, av1, h264, hevc, video-compression]
+    keywords: [video edit*, video process*, transcod*, video convert*, subtitle*, gif, screen record*, screen captur*, screenshot*, video player, mpv, vlc, hls, codec*, 剪辑, 字幕, 截图, 录屏]
+  - slug: audio-music
+    names: [Audio & Music, 音频与音乐, 音訊與音樂, オーディオ・音楽, 오디오·음악, Audio y música, Áudio e música, Audio & Musik, Audio & musique, Аудио и музыка]
+    topics: [music, music-player, audio, audio-processing, audio-player, daw, synthesizer, midi, sound, spotify, spotify-client, netease-cloud-music, lyrics, podcast, podcasts, equalizer, vst, plugin-audio, music-production, audio-visualizer]
+    keywords: [music*, audio*, sound*, daw, synth*, midi, spotify, lyrics, podcast*, equalizer, 音乐, 网易云]
+  - slug: streaming-iptv
+    names: [Live Streaming & IPTV, 直播与 IPTV, 直播與 IPTV, ライブ配信・IPTV, 라이브 스트리밍·IPTV, Streaming en directo e IPTV, Transmissão ao vivo e IPTV, Livestreaming & IPTV, Streaming en direct & IPTV, Стриминг и IPTV]
+    topics: [iptv, m3u, m3u8, live-streaming, livestream, live, streaming, rtmp, rtsp, webrtc-streaming, obs, obs-studio, twitch, epg, tv, tvbox, danmaku, bilibili-live, srs, media-streaming]
+    keywords: [iptv, m3u*, live stream*, livestream*, streaming server, rtmp, rtsp, obs, twitch, epg, tv, 直播, 电视, 弹幕]
+    strong: [iptv]
+  - slug: downloaders
+    names: [Media Downloaders, 媒体下载器, 媒體下載器, メディアダウンローダー, 미디어 다운로더, Descargadores de medios, Downloaders de mídia, Medien-Downloader, Téléchargeurs de médias, Загрузчики медиа]
+    topics: [downloader, video-downloader, youtube-dl, yt-dlp, youtube-downloader, download-manager, bilibili-downloader, aria2, m3u8-downloader, douyin, tiktok-downloader, instagram-downloader, twitter-downloader, spotify-downloader, music-downloader]
+    keywords: [download*, downloader, yt-dlp, youtube-dl, aria2, 下载]
+    strong: [downloader, video downloader]
+  - slug: image-tools
+    names: [Image Processing & Tools, 图像处理与工具, 影像處理與工具, 画像処理・ツール, 이미지 처리·도구, Procesamiento de imágenes y herramientas, Processamento de imagens e ferramentas, Bildverarbeitung & Tools, Traitement d'images & outils, Обработка изображений и утилиты]
+    topics: [image-processing, image, images, image-compression, image-optimization, image-viewer, image-converter, imagemagick, photo-editor, raw, exif, qrcode, qr-code, barcode, avif, webp, heic, svg-optimizer, image-hosting]
+    keywords: [image process*, image compress*, image optimi*, image viewer, image convert*, photo editor, exif, qr code*, qrcode, barcode, webp, avif, heic, 图片, 图床, 二维码]
