@@ -10,7 +10,7 @@
   <% %w[day week month].each do |p| %>
     <a href="<%= trending_path(period: p, new: (1 if @new_only), cat: @category&.slug, lang: @language) %>" <%= "aria-current=page" if p == @period %>><%= t("period.#{p}") %></a>
   <% end %>
-  <a href="<%= trending_path(period: @period, new: (@new_only ? nil : 1), cat: @category&.slug, lang: @language) %>" <%= "aria-current=page" if @new_only %>>🌱 <%= t("trending.new_only") %></a>
+  <a href="<%= trending_path(period: @period, new: (@new_only ? nil : 1), cat: @category&.slug, lang: @language) %>" <%= "aria-current=page" if @new_only %>><%= icon("sprout") %> <%= t("trending.new_only") %></a>
 </nav>
 <form class="filters" action="<%= trending_path(period: @period) %>" method="get" data-autosubmit>
   <% if @new_only %><input type="hidden" name="new" value="1"><% end %>

@@ -16,12 +16,12 @@
   <div style="min-width:0">
     <h1><span class="mut" style="font-weight:400"><%= @repo.owner %>/</span><%= @repo.name %>
       <% if @repo.new? %><span class="badge b-new"><%= t("badge.new") %></span><% end %>
-      <% if @repo.anomaly %><span class="badge b-warn">⚠ <%= t("badge.anomaly") %></span><% end %>
+      <% if @repo.anomaly %><span class="badge b-warn"><%= icon("alert") %> <%= t("badge.anomaly") %></span><% end %>
       <% if @repo.archived %><span class="badge b-warn"><%= t("badge.archived") %></span><% end %>
     </h1>
     <div class="meta" style="margin-top:6px">
       <% if @repo.language %><span><span class="dot" style="background:<%= lang_color(@repo.language) %>"></span><%= @repo.language %></span><% end %>
-      <span>★ <%= number_with_delimiter(@repo.stars) %></span>
+      <span><%= icon("star", cls: "st") %><%= number_with_delimiter(@repo.stars) %></span>
       <span>⑂ <%= number_with_delimiter(@repo.forks) %></span>
       <% if @repo.license %><span><%= @repo.license %></span><% end %>
       <% if @repo.gh_pushed_at %><span><%= t("repo.pushed", time: time_ago_in_words(@repo.gh_pushed_at)) %></span><% end %>
@@ -29,9 +29,9 @@
   </div>
 </div>
 <div class="actions">
-  <a class="btn pri" href="<%= @repo.github_url %>" rel="noopener"><%= t("repo.open_github") %> ↗</a>
-  <a class="btn" href="<%= compare_href(([@repo] + @similar.first(2)).map(&:full_name)) %>" rel="nofollow">⇄ <%= t("compare.cta") %></a>
-  <% if (home = @repo.safe_homepage) %><a class="btn" href="<%= home %>" rel="noopener nofollow"><%= t("repo.homepage") %> ↗</a><% end %>
+  <a class="btn pri" href="<%= @repo.github_url %>" rel="noopener"><%= icon("github") %><%= t("repo.open_github") %></a>
+  <a class="btn" href="<%= compare_href(([@repo] + @similar.first(2)).map(&:full_name)) %>" rel="nofollow"><%= icon("compare") %><%= t("compare.cta") %></a>
+  <% if (home = @repo.safe_homepage) %><a class="btn" href="<%= home %>" rel="noopener nofollow"><%= icon("external") %><%= t("repo.homepage") %></a><% end %>
 </div>
 
 <div class="cols">

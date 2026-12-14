@@ -43,7 +43,42 @@ function wire() {
     try { localStorage.setItem("theme", next) } catch (e) {}
   })
   document.querySelectorAll("form[data-autosubmit] select").forEach(s => s.addEventListener("change", () => s.form.requestSubmit()))
+  reveal()
 }
+
+// Fade cards and panels in as they scroll into view, staggered within each grid.
+let observer
+function reveal() {
+  observer?.disconnect()
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  observer = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue
+      const el = e.target
+      el.classList.add("in")
+      observer.unobserve(el)
+      setTimeout(() => el.classList.add("done"), 700 + (parseInt(el.style.getPropertyValue("--d")) || 0))
+    }
+  }, { rootMargin: "0px 0px -6% 0px" })
+  const fold = window.innerHeight
+  document.querySelectorAll("main .card, main .cat, main .stat, main .box, main .row, main .faq").forEach(el => {
+    if (el.getBoundingClientRect().top < fold) return // already visible: show at once
+    const siblings = [...el.parentElement.children]
+    el.style.setProperty("--d", `${Math.min(siblings.indexOf(el), 8) * 45}ms`)
+    el.classList.add("rv")
+    observer.observe(el)
+  })
+}
+
+// Spotlight that follows the pointer on cards (desktop only).
+document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return
+  const el = e.target.closest?.(".card, .cat")
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  el.style.setProperty("--mx", `${e.clientX - r.left}px`)
+  el.style.setProperty("--my", `${e.clientY - r.top}px`)
+}, { passive: true })
 
 // Close the language menu when tapping elsewhere (mobile). Registered once.
 document.addEventListener("click", e => { const d = document.querySelector("details.lang[open]"); if (d && !d.contains(e.target)) d.open = false })

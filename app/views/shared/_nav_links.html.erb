@@ -1,8 +1,9 @@
-<% here = request.path %>
-<a href="<%= trending_path(period: "day") %>" <%= 'aria-current=page' if here.include?("/trending") %>>🔥 <%= t("nav.trending") %></a>
-<a href="<%= trending_path(period: "week", new: 1) %>"><%= "🌱 " + t("nav.new") %></a>
-<a href="<%= categories_path %>" <%= 'aria-current=page' if here.include?("/categories") || here.include?("/c/") %>>🗂️ <%= t("nav.categories") %></a>
-<a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>>📊 <%= t("nav.stats") %></a>
-<a href="<%= compare_path %>" <%= 'aria-current=page' if here.include?("/compare") %>>⇄ <%= t("nav.compare") %></a>
-<a class="nav-search" href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>>🔍 <%= t("nav.search") %></a>
-<a href="<%= ranking_method_path %>" <%= 'aria-current=page' if here.include?("/about/ranking") %>>📏 <%= t("nav.method") %></a>
+<%# locals: (tabbar: false) %>
+<% here = request.path; fresh = here.include?("/trending") && params[:new].present? %>
+<a href="<%= trending_path(period: "day") %>" <%= 'aria-current=page' if here.include?("/trending") && !fresh %>><%= icon("flame") %><span><%= t("nav.trending") %></span></a>
+<a href="<%= trending_path(period: "week", new: 1) %>" <%= 'aria-current=page' if fresh %>><%= icon("sprout") %><span><%= t("nav.new") %></span></a>
+<a href="<%= categories_path %>" <%= 'aria-current=page' if here.include?("/categories") || here.include?("/c/") %>><%= icon("grid") %><span><%= t("nav.categories") %></span></a>
+<a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>><%= icon("chart") %><span><%= t("nav.stats") %></span></a>
+<% unless tabbar %><a href="<%= compare_path %>" <%= 'aria-current=page' if here.include?("/compare") %>><%= icon("compare") %><span><%= t("nav.compare") %></span></a><% end %>
+<a class="nav-search" href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>><%= icon("search") %><span><%= t("nav.search") %></span></a>
+<% unless tabbar %><a href="<%= ranking_method_path %>" <%= 'aria-current=page' if here.include?("/about/ranking") %>><%= icon("award") %><span><%= t("nav.method") %></span></a><% end %>

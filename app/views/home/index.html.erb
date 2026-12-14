@@ -9,16 +9,16 @@
   </form>
   <nav class="chips" aria-label="<%= t("nav.categories") %>">
     <% Category.cached_roots.each do |c| %>
-      <a class="chip" href="<%= category_path(c) %>"><%= c.icon %> <%= c.name %></a>
+      <a class="chip cchip" style="<%= category_style(c) %>" href="<%= category_path(c) %>"><%= category_icon(c, size: "sm") %><%= c.name %></a>
     <% end %>
   </nav>
 </section>
 
 <section aria-labelledby="h-today">
   <div class="sec">
-    <h2 id="h-today">🔥 <%= @fallback ? t("home.top_new") : t("home.today") %></h2>
+    <h2 id="h-today"><%= icon("flame", cls: "hi hot") %><%= @fallback ? t("home.top_new") : t("home.today") %></h2>
     <span class="mut sm"><%= @fallback ? t("home.top_new_hint") : t("home.today_hint") %></span>
-    <a class="r" href="<%= trending_path(period: "day") %>"><%= t("common.see_all") %> →</a>
+    <a class="r" href="<%= trending_path(period: "day") %>"><%= t("common.see_all") %><%= icon("arrow") %></a>
   </div>
   <div class="grid g3">
     <% if @fallback %>
@@ -31,9 +31,9 @@
 
 <section aria-labelledby="h-rising">
   <div class="sec">
-    <h2 id="h-rising">🌱 <%= t("home.rising") %></h2>
+    <h2 id="h-rising"><%= icon("sprout", cls: "hi grow") %><%= t("home.rising") %></h2>
     <span class="mut sm"><%= t("home.rising_hint", days: Repository::NEW_DAYS) %></span>
-    <a class="r" href="<%= trending_path(period: "week", new: 1) %>"><%= t("common.more") %> →</a>
+    <a class="r" href="<%= trending_path(period: "week", new: 1) %>"><%= t("common.more") %><%= icon("arrow") %></a>
   </div>
   <div class="grid g4">
     <% @rising_repos.each do |r| %><%= render "shared/repo_card", repo: r, gain: (r.stars_7d if @rising.any?), gain_label: t("period.week_short") %><% end %>
@@ -41,19 +41,19 @@
 </section>
 
 <section aria-labelledby="h-cats">
-  <div class="sec"><h2 id="h-cats">📈 <%= t("home.categories") %></h2><a class="r" href="<%= categories_path %>"><%= t("common.all_categories") %> →</a></div>
+  <div class="sec"><h2 id="h-cats"><%= icon("trending", cls: "hi blue") %><%= t("home.categories") %></h2><a class="r" href="<%= categories_path %>"><%= t("common.all_categories") %><%= icon("arrow") %></a></div>
   <div class="grid g4">
     <% @categories.each do |c| %>
-      <a class="cat" href="<%= category_path(c) %>">
-        <div class="t"><%= c.icon %> <%= c.name %></div>
-        <div class="s"><%= t("category.projects", count: c.repos_count) %> · ★ <%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
+      <a class="cat" style="<%= category_style(c) %>" href="<%= category_path(c) %>">
+        <div class="t"><%= category_icon(c) %><%= c.name %></div>
+        <div class="s"><%= t("category.projects", count: c.repos_count) %> · <%= icon("star", cls: "st") %><%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
       </a>
     <% end %>
   </div>
 </section>
 
 <section aria-labelledby="h-top">
-  <div class="sec"><h2 id="h-top">🏆 <%= t("home.top_rated") %></h2><a class="r" href="<%= ranking_method_path %>"><%= t("home.how_scored") %> →</a></div>
+  <div class="sec"><h2 id="h-top"><%= icon("trophy", cls: "hi gold") %><%= t("home.top_rated") %></h2><a class="r" href="<%= ranking_method_path %>"><%= t("home.how_scored") %><%= icon("arrow") %></a></div>
   <div class="grid g3">
     <% @top_rated.each do |r| %><%= render "shared/repo_card", repo: r %><% end %>
   </div>

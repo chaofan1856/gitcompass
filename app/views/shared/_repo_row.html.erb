@@ -1,5 +1,5 @@
 <%# locals: (repo:, rank:, gain:, prev_rank: nil, spark: nil) %>
-<li class="row">
+<li class="row<%= " top#{rank}" if rank <= 3 %>">
   <div class="rk"><%= rank %>
     <% if prev_rank.nil? %><small class="mut">—</small>
     <% elsif prev_rank > rank %><small class="up">▲<%= prev_rank - rank %></small>
@@ -12,10 +12,10 @@
     <p class="desc"><%= repo.tagline || t("repo.no_description") %></p>
     <div class="meta">
       <% if repo.language %><span><span class="dot" style="background:<%= lang_color(repo.language) %>"></span><%= repo.language %></span><% end %>
-      <span>★ <%= compact_number(repo.stars) %></span>
+      <span><%= icon("star", cls: "st") %><%= compact_number(repo.stars) %></span>
       <span class="score <%= score_class(repo.score) %>"><%= repo.score %></span>
     </div>
   </div>
-  <div class="gain"><b class="<%= gain.to_i.positive? ? "up" : "mut" %>"><%= delta(gain) %></b><span class="xs mut">★</span></div>
+  <div class="gain"><b class="<%= gain.to_i.positive? ? "up" : "mut" %>"><%= delta(gain) %></b><%= icon("star", cls: "st") %></div>
   <div class="spark"><%= sparkline_svg(spark) %></div>
 </li>

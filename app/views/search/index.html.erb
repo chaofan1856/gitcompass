@@ -15,5 +15,5 @@
   <% end %>
 <% else %>
   <p class="mut"><%= t("search.tips") %></p>
-  <nav class="chips"><% Category.cached_roots.each do |c| %><a class="chip" href="<%= category_path(c) %>"><%= c.icon %> <%= c.name %></a><% end %></nav>
+  <nav class="chips"><% Category.cached_roots.each do |c| %><a class="chip cchip" style="<%= category_style(c) %>" href="<%= category_path(c) %>"><%= category_icon(c, size: "sm") %><%= c.name %></a><% end %></nav>
 <% end %>

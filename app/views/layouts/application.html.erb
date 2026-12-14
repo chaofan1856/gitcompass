@@ -30,7 +30,8 @@
   <link rel="apple-touch-icon" href="/icon.png">
   <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
   <link rel="alternate" type="application/atom+xml" title="<%= t("nav.trending") %>" href="<%= trending_feed_url(period: "day") %>">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="view-transition" content="same-origin">
   <%= stylesheet_link_tag "application" %>
   <%= javascript_importmap_tags %>
   <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => "GitCompass", "url" => root_url,
@@ -39,37 +40,40 @@
   <%= yield :head %>
 </head>
 <body data-locale="<%= I18n.locale %>">
+  <%= icon_sprite %>
+  <div class="bgfx" aria-hidden="true"></div>
   <a class="skip" href="#main"><%= t("nav.skip") %></a>
   <div id="lang-suggest" class="suggest" hidden></div>
   <header class="hdr">
-    <div class="wrap bar">
-      <a class="logo" href="<%= root_path %>" aria-label="GitCompass">Git<span>Compass</span></a>
+    <div class="wrap hbar">
+      <a class="logo" href="<%= root_path %>" aria-label="GitCompass"><%= render "shared/logo_mark" %><b>Git<span>Compass</span></b></a>
       <nav class="nav desk" aria-label="<%= t("nav.main") %>"><%= render "shared/nav_links" %></nav>
       <span class="sp"></span>
       <form class="hsearch" action="<%= search_path %>" method="get" role="search">
         <label class="sr" for="hq"><%= t("search.label") %></label>
         <input id="hq" type="search" name="q" placeholder="<%= t("search.placeholder_short") %>" enterkeyhint="search">
       </form>
-      <a class="ibtn" href="<%= search_path %>" aria-label="<%= t("search.label") %>" data-mobile-only>🔍</a>
+      <a class="ibtn" href="<%= search_path %>" aria-label="<%= t("search.label") %>" data-mobile-only><%= icon("search") %></a>
       <details class="lang">
-        <summary class="ibtn" aria-label="<%= t("nav.language") %>">🌐 <span class="lbl"><%= SiteLocales::NATIVE[I18n.locale.to_s] %></span></summary>
+        <summary class="ibtn" aria-label="<%= t("nav.language") %>"><%= icon("globe") %><span class="lbl"><%= SiteLocales::NATIVE[I18n.locale.to_s] %></span></summary>
         <ul>
           <% SiteLocales::ALL.each do |loc| %>
             <li><a href="<%= alternate_urls[loc] %>" hreflang="<%= SiteLocales::HREFLANG[loc] %>" lang="<%= SiteLocales::HREFLANG[loc] %>" aria-current="<%= loc == I18n.locale.to_s %>"><%= SiteLocales::NATIVE[loc] %></a></li>
           <% end %>
         </ul>
       </details>
-      <button class="ibtn" type="button" data-theme-toggle aria-label="<%= t("nav.theme") %>">◐</button>
+      <button class="ibtn" type="button" data-theme-toggle aria-label="<%= t("nav.theme") %>"><%= icon("moon", cls: "i-dark") %><%= icon("sun", cls: "i-light") %></button>
     </div>
     <div class="nav-row"><nav class="wrap nav" aria-label="<%= t("nav.main") %>"><%= render "shared/nav_links" %></nav></div>
   </header>
   <main id="main" class="wrap">
     <%= yield %>
   </main>
+  <nav class="tabbar" aria-label="<%= t("nav.main") %>"><%= render "shared/nav_links", tabbar: true %></nav>
   <footer class="ftr">
     <div class="wrap cols3">
       <div>
-        <div class="logo">Git<span>Compass</span></div>
+        <div class="logo"><%= render "shared/logo_mark" %><b>Git<span>Compass</span></b></div>
         <p><%= t("footer.about") %></p>
         <p class="xs"><%= t("footer.data") %></p>
       </div>

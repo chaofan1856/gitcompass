@@ -3,13 +3,13 @@
 <h1><%= t("categories.title") %></h1>
 <p class="mut"><%= t("categories.intro") %> <%= t("categories.counts", roots: @roots.size, subs: @roots.sum { _1.children.size }) %></p>
 <nav class="chips" aria-label="<%= t("categories.jump") %>">
-  <% @roots.each do |c| %><a class="chip" href="#<%= c.slug %>"><%= c.icon %> <%= c.name %></a><% end %>
+  <% @roots.each do |c| %><a class="chip cchip" style="<%= category_style(c) %>" href="#<%= c.slug %>"><%= category_icon(c, size: "sm") %><%= c.name %></a><% end %>
 </nav>
 <div class="grid g2 cats">
   <% @roots.each do |c| %>
-    <section class="cat" id="<%= c.slug %>">
-      <h2 class="t"><a href="<%= category_path(c) %>"><%= c.icon %> <%= c.name %></a></h2>
-      <div class="s"><%= t("category.projects", count: c.repos_count) %> · ★ <%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
+    <section class="cat" id="<%= c.slug %>" style="<%= category_style(c) %>">
+      <h2 class="t"><a href="<%= category_path(c) %>"><%= category_icon(c, size: "lg") %><%= c.name %></a></h2>
+      <div class="s"><%= t("category.projects", count: c.repos_count) %> · <%= icon("star", cls: "st") %><%= compact_number(c.stars_total) %><% if c.stars_7d.positive? %> · <span class="up">+<%= compact_number(c.stars_7d) %> <%= t("period.week_short") %></span><% end %></div>
       <% kids = c.children.select { _1.repos_count.positive? } %>
       <% if kids.any? %>
         <ul class="subs">

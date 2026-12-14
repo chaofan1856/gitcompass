@@ -8,7 +8,7 @@
 
 <div class="stats">
   <div class="stat"><div class="v"><%= number_with_delimiter(o[:repos]) %></div><div class="l"><%= t("stats.tracked") %></div></div>
-  <div class="stat"><div class="v">★ <%= compact_number(o[:stars]) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
+  <div class="stat"><div class="v"><%= icon("star", cls: "st") %><%= compact_number(o[:stars]) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
   <div class="stat"><div class="v up"><%= growing ? "+#{compact_number(o[:stars_7d])}" : "—" %></div><div class="l"><%= t("category.stat_week") %></div></div>
   <div class="stat"><div class="v"><%= number_with_delimiter(o[:new_repos]) %></div><div class="l"><%= t("stats.new_repos", days: Repository::NEW_DAYS) %></div></div>
   <div class="stat"><div class="v"><%= o[:repos].positive? ? o[:active] * 100 / o[:repos] : 0 %>%</div><div class="l"><%= t("category.stat_active") %></div></div>

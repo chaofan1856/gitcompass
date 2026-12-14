@@ -4,10 +4,10 @@
 <% content_for :description, t("category.meta_description", name: @category.name, count: @category.repos_count) %>
 <% content_for(:noindex, true) if params[:after].present? || @lang %>
 <nav class="crumbs" aria-label="breadcrumb"><a href="<%= categories_path %>"><%= t("nav.categories") %></a><% if @parent %> › <a href="<%= category_path(@parent) %>"><%= @parent.name %></a><% end %> › <%= @category.name %></nav>
-<h1><%= @category.icon %> <%= title %></h1>
+<h1 class="ch1" style="<%= category_style(@category) %>"><%= category_icon(@category, size: "lg") %><span><%= title %></span></h1>
 <div class="stats">
   <div class="stat"><div class="v"><%= number_with_delimiter(@category.repos_count) %></div><div class="l"><%= t("category.stat_projects") %></div></div>
-  <div class="stat"><div class="v">★ <%= compact_number(@category.stars_total) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
+  <div class="stat"><div class="v"><%= icon("star", cls: "st") %><%= compact_number(@category.stars_total) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
   <div class="stat"><div class="v up">+<%= compact_number(@category.stars_7d) %></div><div class="l"><%= t("category.stat_week") %></div></div>
   <div class="stat"><div class="v"><%= @category.repos_count.positive? ? (@category.active_count * 100 / @category.repos_count) : 0 %>%</div><div class="l"><%= t("category.stat_active") %></div></div>
 </div>
@@ -33,7 +33,7 @@
   <% @list.items.each do |r| %><%= render "shared/repo_card", repo: r, gain: (r.stars_7d if @sort == "week"), gain_label: t("period.week_short") %><% end %>
 </div>
 <% if @list.next_cursor %>
-  <a class="more" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), lang: @lang, after: @list.next_cursor) %>" rel="next"><%= t("common.next_page") %> →</a>
+  <a class="more" href="<%= category_path(@category, sort: (@sort unless @sort == "score"), lang: @lang, after: @list.next_cursor) %>" rel="next"><%= t("common.next_page") %><%= icon("arrow") %></a>
 <% end %>
 
 <% if @top.present? %>
