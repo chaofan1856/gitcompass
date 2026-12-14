@@ -87,7 +87,7 @@ module Admin
 
     def unlock
       @repo.update!(category_locked: false)
-      Pipeline::Categorizer.new.run(Repository.where(id: @repo.id))
+      Pipeline::Categorizer.new.run(Repository.where(id: @repo.id), force: true)
       Pipeline::CategoryStats.new.run
       refresh_public_pages!
       redirect_to edit_admin_repository_path(@repo), notice: "已恢复自动分类。", status: :see_other

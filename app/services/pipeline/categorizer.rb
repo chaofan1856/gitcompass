@@ -31,6 +31,8 @@ module Pipeline
       (YAML.load_file(OVERRIDES) || {}).transform_keys { _1.to_s.downcase }
     end
 
+    VERSION = 2 # bump when the scoring code changes, to re-classify everything
+
     def initialize(overrides: self.class.overrides)
       @cats = Category.order(:parent_id, :position).to_a
       @by_slug = @cats.index_by(&:slug)
@@ -62,24 +64,40 @@ module Pipeline
       name.to_s.gsub(/([a-z\d])([A-Z])/, '\1 \2').tr("-_.", "   ").downcase
     end
 
-    def run(scope = Repository.all)
+    # Only projects whose inputs changed since their last classification are re-scored:
+    # a change to any rule or override changes every fingerprint and re-runs them all.
+    def run(scope = Repository.all, force: false)
       scope.where(category_locked: false).find_in_batches(batch_size: 2000) do |batch|
         links = []
         primaries = []
         batch.each do |repo|
+          digest = digest_for(repo)
+          next if !force && repo.category_digest == digest
           ids, primary = classify(repo)
-          primaries << { id: repo.id, primary_category_id: primary }
+          primaries << { id: repo.id, primary_category_id: primary, category_digest: digest }
           ids.each { |cid| links << { repository_id: repo.id, category_id: cid, primary: cid == primary } }
         end
+        next if primaries.empty?
         Repository.transaction do
-          RepoCategory.where(repository_id: batch.map(&:id)).delete_all
+          RepoCategory.where(repository_id: primaries.map { _1[:id] }).delete_all
           RepoCategory.insert_all(links) if links.any?
-          BulkUpdate.call(Repository, primaries, types: { primary_category_id: "bigint" })
+          BulkUpdate.call(Repository, primaries, types: { primary_category_id: "bigint", category_digest: "varchar" })
         end
       end
     end
 
-    # Score of every category with any signal: { Category => Integer }.
+    def digest_for(repo)
+      Digest::MD5.hexdigest([rules_digest, repo.full_name, repo.name, repo.description, repo.topics.join(","), repo.ai_category].join("\u0001"))
+    end
+
+    def rules_digest
+      @rules_digest ||= Digest::MD5.hexdigest(
+        [Pipeline::Categorizer::VERSION,
+         @cats.map { [_1.id, _1.slug, _1.parent_id, _1.position, _1.topics, _1.keywords, _1.strong_keywords] },
+         @overrides.map { |name, c| [name, c.id] }.sort].to_json
+      )
+    end
+
     def scores(repo)
       name = self.class.words_of(repo.name)
       topics = repo.topics.map(&:downcase)

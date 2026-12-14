@@ -6,41 +6,54 @@ module Pipeline
   # data reaching back that far, the oldest point we have is used and the covered
   # span is recorded (history_hours / history_days) so pages can say so.
   class GrowthRollup
+    # One pass over each series (window + grouped aggregates), so the cost grows linearly
+    # with the number of repositories. The earlier version used correlated sub-queries on a
+    # CTE, which was quadratic and took over ten minutes at 70k repositories.
+    #
+    # 1d base: the newest point at least 23 hours older than the latest one, otherwise the oldest.
+    HOURLY_WINDOWS = <<~SQL.freeze
+      SELECT repository_id, last_at, stars,
+             COALESCE(old_at, first_at) AS base_at, COALESCE(old_stars, first_stars) AS base_stars
+      FROM (
+        SELECT repository_id, last_at,
+          (array_agg(stars ORDER BY taken_at DESC))[1] AS stars,
+          max(taken_at) FILTER (WHERE taken_at <= last_at - interval '23 hours') AS old_at,
+          (array_agg(stars ORDER BY taken_at DESC) FILTER (WHERE taken_at <= last_at - interval '23 hours'))[1] AS old_stars,
+          min(taken_at) AS first_at,
+          (array_agg(stars ORDER BY taken_at ASC))[1] AS first_stars
+        FROM (SELECT repository_id, taken_at, stars, max(taken_at) OVER (PARTITION BY repository_id) AS last_at
+              FROM repo_hourly_snapshots) h
+        GROUP BY repository_id, last_at
+      ) x
+    SQL
+
+    # 7d / 30d bases: the newest daily point at least 7 / 30 days before the latest one.
+    DAILY_WINDOWS = <<~SQL.freeze
+      SELECT repository_id, last_day,
+        (array_agg(stars ORDER BY day DESC))[1] AS stars,
+        (array_agg(forks ORDER BY day DESC))[1] AS forks,
+        (array_agg(stars ORDER BY day DESC) FILTER (WHERE day <= last_day - 7))[1] AS s7,
+        (array_agg(stars ORDER BY day DESC) FILTER (WHERE day <= last_day - 30))[1] AS s30,
+        (array_agg(forks ORDER BY day DESC) FILTER (WHERE day <= last_day - 7 AND forks IS NOT NULL))[1] AS f7,
+        min(day) AS first_day,
+        (array_agg(stars ORDER BY day ASC))[1] AS s_first
+      FROM (SELECT repository_id, day, stars, forks, max(day) OVER (PARTITION BY repository_id) AS last_day
+            FROM repo_daily_stats WHERE day >= CURRENT_DATE - 31) d
+      GROUP BY repository_id, last_day
+    SQL
+
     def run
       conn = ActiveRecord::Base.connection
       conn.execute(<<~SQL)
-        WITH latest AS (
-          SELECT DISTINCT ON (repository_id) repository_id, taken_at, stars
-          FROM repo_hourly_snapshots ORDER BY repository_id, taken_at DESC
-        ), base_1d AS (
-          SELECT DISTINCT ON (h.repository_id) h.repository_id, h.taken_at, h.stars
-          FROM repo_hourly_snapshots h JOIN latest l USING (repository_id)
-          ORDER BY h.repository_id,
-                   (h.taken_at <= l.taken_at - interval '23 hours') DESC,  -- prefer a point ≥ 23h old
-                   CASE WHEN h.taken_at <= l.taken_at - interval '23 hours' THEN h.taken_at END DESC NULLS LAST,
-                   h.taken_at ASC                                           -- otherwise the oldest we have
-        )
+        WITH h AS (#{HOURLY_WINDOWS})
         UPDATE repositories r SET
-          stars_1d = GREATEST(l.stars - b.stars, 0),
-          history_hours = LEAST(EXTRACT(EPOCH FROM (l.taken_at - b.taken_at)) / 3600, 24)::int
-        FROM latest l JOIN base_1d b USING (repository_id)
-        WHERE r.id = l.repository_id
+          stars_1d = GREATEST(h.stars - h.base_stars, 0),
+          history_hours = LEAST(EXTRACT(EPOCH FROM (h.last_at - h.base_at)) / 3600, 24)::int
+        FROM h WHERE r.id = h.repository_id
       SQL
 
       conn.execute(<<~SQL)
-        WITH d AS (
-          SELECT repository_id, day, stars, forks FROM repo_daily_stats WHERE day >= CURRENT_DATE - 31
-        ), latest AS (
-          SELECT DISTINCT ON (repository_id) repository_id, day, stars, forks FROM d ORDER BY repository_id, day DESC
-        ), w AS (
-          SELECT l.repository_id, l.stars, l.forks, l.day AS last_day,
-            (SELECT d2.stars FROM d d2 WHERE d2.repository_id = l.repository_id AND d2.day <= l.day - 7  ORDER BY d2.day DESC LIMIT 1) AS s7,
-            (SELECT d2.stars FROM d d2 WHERE d2.repository_id = l.repository_id AND d2.day <= l.day - 30 ORDER BY d2.day DESC LIMIT 1) AS s30,
-            (SELECT d2.forks FROM d d2 WHERE d2.repository_id = l.repository_id AND d2.day <= l.day - 7 AND d2.forks IS NOT NULL ORDER BY d2.day DESC LIMIT 1) AS f7,
-            (SELECT min(d2.day) FROM d d2 WHERE d2.repository_id = l.repository_id) AS first_day,
-            (SELECT d2.stars FROM d d2 WHERE d2.repository_id = l.repository_id ORDER BY d2.day ASC LIMIT 1) AS s_first
-          FROM latest l
-        )
+        WITH w AS (#{DAILY_WINDOWS})
         UPDATE repositories r SET
           stars_7d  = GREATEST(w.stars - COALESCE(w.s7,  w.s_first), 0),
           stars_30d = GREATEST(w.stars - COALESCE(w.s30, w.s_first), 0),

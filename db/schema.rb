@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -205,6 +205,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
     t.boolean "hidden", default: false, null: false
     t.string "ai_category"
     t.boolean "anomaly_override"
+    t.string "category_digest"
     t.index "lower((full_name)::text)", name: "index_repositories_on_lower_full_name", unique: true
     t.index ["category_locked"], name: "index_repositories_on_category_locked", where: "category_locked"
     t.index ["description"], name: "index_repositories_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
