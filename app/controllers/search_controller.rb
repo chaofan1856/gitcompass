@@ -4,5 +4,6 @@ class SearchController < ApplicationController
     cache_page(edge: 10.minutes, tags: ["boards"], etag: ["search", @q])
     return if performed?
     @results = @q.present? ? RepoSearch.new(@q, locale: I18n.locale).results : []
+    @product = Product.match(@q) if @q.present?
   end
 end

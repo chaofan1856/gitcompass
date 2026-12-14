@@ -1,0 +1,53 @@
+<% year = Date.current.year %>
+<% n = @list.size %>
+<% title = t("alternatives.product_title", name: @product.name, year: year) %>
+<% content_for :title, title %>
+<% content_for :description, t("alternatives.product_meta", name: @product.name, count: n, list: @list.first(3).map(&:name).join(", ")) %>
+<nav class="crumbs" aria-label="breadcrumb"><a href="<%= alternatives_path %>"><%= t("alternatives.nav") %></a><% if @group %> › <a href="<%= alternatives_path(anchor: @group.slug) %>"><%= @group.name %></a><% end %> › <%= @product.name %></nav>
+<h1 class="ch1"><%= product_logo(@product, size: "lg") %><span><%= title %></span></h1>
+<p class="mut lead"><%= t("alternatives.product_intro", name: @product.name, count: n) %>
+  <% if @product.aliases.any? %><span class="xs"><%= t("alternatives.also_for", names: @product.aliases.join(", ")) %></span><% end %></p>
+<div class="stats">
+  <div class="stat"><div class="v"><%= n %></div><div class="l"><%= t("alternatives.stat_count") %></div></div>
+  <div class="stat"><div class="v"><%= icon("star", cls: "st") %><%= compact_number(@list.sum(&:stars)) %></div><div class="l"><%= t("category.stat_stars") %></div></div>
+  <div class="stat"><div class="v up">+<%= compact_number(@list.sum { _1.stars_7d.to_i }) %></div><div class="l"><%= t("category.stat_week") %></div></div>
+  <div class="stat"><div class="v"><%= @list.first&.score || "—" %></div><div class="l"><%= t("alternatives.stat_best") %></div></div>
+</div>
+<% if @list.any? %>
+  <ol class="grid g3 alist">
+    <% @list.each_with_index do |r, i| %>
+      <li class="aitem">
+        <span class="anum<%= " top" if i < 3 %>"><%= i + 1 %></span>
+        <%= render "shared/repo_card", repo: r %>
+        <% if @curated_ids.include?(r.id) %><span class="pick" title="<%= t("alternatives.pick_hint") %>"><%= icon("check") %><%= t("alternatives.pick") %></span><% end %>
+      </li>
+    <% end %>
+  </ol>
+<% else %>
+  <div class="note"><%= t("alternatives.empty") %></div>
+<% end %>
+<% if @related.any? %>
+  <div class="sec"><h2><%= t("alternatives.related") %></h2><a class="r" href="<%= alternatives_path %>"><%= t("alternatives.all") %><%= icon("arrow") %></a></div>
+  <nav class="chips wrapchips">
+    <% @related.each do |pr| %><a class="chip cchip" href="<%= alternative_path(pr) %>"><%= product_logo(pr, size: "sm") %><%= t("alternatives.short", name: pr.name) %> <span class="n"><%= pr.repos_count %></span></a><% end %>
+  </nav>
+<% end %>
+<% if @list.any? %>
+  <% top = @list.first(3) %>
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq"><%= t("alternatives.faq_title", name: @product.name) %></h2>
+    <h3><%= t("alternatives.faq_best", name: @product.name) %></h3>
+    <ol><% top.each do |r| %><li><a href="<%= repo_link_path(r) %>"><%= r.full_name %></a> — <%= r.tagline %> (<%= t("repo.score") %> <%= r.score %>, ★ <%= compact_number(r.stars) %>)</li><% end %></ol>
+    <h3><%= t("alternatives.faq_free", name: @product.name) %></h3>
+    <p><%= t("alternatives.faq_free_a") %></p>
+    <h3><%= t("category.faq_how") %></h3>
+    <p><%= t("category.faq_how_answer") %> <a href="<%= ranking_method_path %>"><%= t("trending.how") %></a></p>
+  </section>
+  <%= json_ld({ "@context" => "https://schema.org", "@type" => "FAQPage", "mainEntity" => [
+        { "@type" => "Question", "name" => t("alternatives.faq_best", name: @product.name),
+          "acceptedAnswer" => { "@type" => "Answer", "text" => top.map { "#{_1.full_name}: #{_1.tagline}" }.join(" ") } },
+        { "@type" => "Question", "name" => t("alternatives.faq_free", name: @product.name),
+          "acceptedAnswer" => { "@type" => "Answer", "text" => t("alternatives.faq_free_a") } }] }) %>
+  <%= json_ld(item_list_ld(@list, title)) %>
+<% end %>
+<%= json_ld(breadcrumbs_ld([[t("alternatives.nav"), alternatives_url], [@product.name, alternative_url(@product)]])) %>

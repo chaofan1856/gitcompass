@@ -20,6 +20,8 @@ module IconsHelper
     "github" => '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
     "external" => '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     "alert" => '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    "shuffle" => '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>',
+    "check" => '<path d="M20 6 9 17l-5-5"/>',
     "folder" => '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
     # top-level categories
     "sparkles" => '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/>',
@@ -73,6 +75,15 @@ module IconsHelper
     cls = ["ct", size].compact.join(" ")
     return %(<span class="#{cls} emo" aria-hidden="true">#{ERB::Util.h(category.icon)}</span>).html_safe unless name
     %(<span class="#{cls}" style="--c:#{color}" aria-hidden="true">#{icon(name)}</span>).html_safe
+  end
+
+  PRODUCT_COLORS = %w[#a371f7 #58a6ff #3fb9a0 #f0883e #39c5cf #db61a2 #7ee787 #e3b341 #ff7b72 #79c0ff #d2a8ff #ffa657].freeze
+
+  # Lettered tile standing in for a commercial product's logo (no third-party requests).
+  def product_logo(product, size: nil)
+    color = PRODUCT_COLORS[product.slug.sum % PRODUCT_COLORS.size]
+    letter = product.name[/[[:alnum:]]/].to_s.upcase
+    %(<span class="ct plogo#{" #{size}" if size}" style="--c:#{color}" aria-hidden="true">#{ERB::Util.h(letter)}</span>).html_safe
   end
 
   private

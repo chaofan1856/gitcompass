@@ -31,6 +31,15 @@ bin/jobs                         # hourly sync, compute and AI summaries
   that the rules place badly.
 - Projects are re-classified on every hourly compute (`Pipeline::Categorizer`).
 
+## Open-source alternatives (`/alternatives`)
+
+- `config/data/alternatives.yml` lists popular commercial software (grouped, group names in 10
+  languages) with hand-picked open-source alternatives. Load it with `bin/rails gitcompass:alternatives`.
+- Every compute also adds repos that call themselves an alternative (topic `notion-alternative`, or
+  "alternative to Notion" in the description) if they score at least 50 and have 1,000+ stars;
+  wrong matches go under `excluded`.
+- Curated projects missing from the database are imported from GitHub during the hourly sync.
+
 ## Admin (`/admin`)
 
 Everything stored can be maintained by hand:
@@ -41,5 +50,7 @@ Everything stored can be maintained by hand:
   automatic re-classification), hide a project, override the star-spam decision, edit the
   description in every language (the AI never overwrites edited text), add a project by
   name.
+- **Open-source alternatives**: add or edit software, its curated alternatives (in order),
+  exclusions and group names.
 - Scores, rankings and statistics are computed from GitHub data and follow these edits on
   the next compute (or immediately via "立即重新计算").

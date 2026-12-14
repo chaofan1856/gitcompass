@@ -1,4 +1,4 @@
-# Rollup → categories → scores → rankings → category stats → cache bump.
+# Rollup → categories → scores → rankings → category stats → alternatives → cache bump.
 class ComputeJob < ApplicationJob
   queue_as :pipeline
   limits_concurrency to: 1, key: "compute", duration: 30.minutes
@@ -25,6 +25,7 @@ class ComputeJob < ApplicationJob
     Pipeline::Scorer.new.run
     Pipeline::RankingBuilder.new.run
     Pipeline::CategoryStats.new.run
+    Pipeline::AlternativesMatcher.new.run
     Pipeline::CacheVersion.bump!
   end
 end

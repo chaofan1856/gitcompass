@@ -34,6 +34,11 @@
   <% if (home = @repo.safe_homepage) %><a class="btn" href="<%= home %>" rel="noopener nofollow"><%= icon("external") %><%= t("repo.homepage") %></a><% end %>
 </div>
 
+<% if (alt_for = @repo.alternative_to.to_a).any? %>
+  <div class="altfor"><span class="mut sm"><%= icon("shuffle") %> <%= t("alternatives.replaces") %></span>
+    <% alt_for.each do |pr| %><a class="chip cchip" href="<%= alternative_path(pr) %>"><%= product_logo(pr, size: "sm") %><%= pr.name %></a><% end %>
+  </div>
+<% end %>
 <div class="cols">
   <div style="display:grid;gap:14px;min-width:0">
     <section class="box ai" aria-labelledby="h-what">

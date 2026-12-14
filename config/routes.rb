@@ -20,6 +20,8 @@ Rails.application.routes.draw do
     resources :categories, except: %i[show] do
       get :export, on: :collection
     end
+    resources :products, except: %i[show]
+    resources :product_groups, only: %i[edit update]
     resources :repositories, only: %i[index create edit update] do
       member do
         patch :categories
@@ -37,6 +39,8 @@ Rails.application.routes.draw do
         constraints: { period: /day|week|month/ }
     get "categories" => "categories#index", as: :categories
     get "c/:slug" => "categories#show", as: :category
+    get "alternatives" => "alternatives#index", as: :alternatives
+    get "alternatives/:slug" => "alternatives#show", as: :alternative
     get "r/:owner/:name" => "repositories#show", as: :repo,
         constraints: { owner: /[^\/]+/, name: /[^\/]+?/, format: /md/ }
     get "search" => "search#index", as: :search

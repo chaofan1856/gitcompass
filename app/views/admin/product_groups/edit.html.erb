@@ -1,0 +1,12 @@
+<% content_for :title, "分组：#{@group.name}" %>
+<p><a href="<%= admin_products_path %>">← 开源替代</a></p>
+<h1>分组：<%= @group.name %></h1>
+<%= form_with url: admin_product_group_path(@group), method: :patch do %>
+  <div class="card"><div class="row">
+    <% SiteLocales::ALL.each do |loc| %>
+      <div><label><%= SiteLocales::ENGLISH_NAME[loc] %>（<%= loc %>）<%= " *" if loc == "en" %></label><%= text_field_tag "names[#{loc}]", @group.names[loc], required: loc == "en" %></div>
+    <% end %>
+    <div><label>排序</label><%= number_field_tag :position, @group.position %></div>
+  </div></div>
+  <div class="bar"><button class="p" type="submit">保存</button><a href="<%= admin_products_path %>">取消</a></div>
+<% end %>

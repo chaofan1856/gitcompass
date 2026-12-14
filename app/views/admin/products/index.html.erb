@@ -1,0 +1,29 @@
+<% content_for :title, "开源替代" %>
+<div class="bar" style="justify-content:space-between"><h1>开源替代</h1><a class="btn p" href="<%= new_admin_product_path %>">＋ 新增软件</a></div>
+<p class="mut sm">每款商业软件下面的“精选”项目由你维护（按顺序展示）；另外会自动收录自称是它替代品的项目（GitHub 话题 <code>notion-alternative</code> 或简介写 “alternative to Notion”，且评分 ≥ 50、Star ≥ 1000），不合适的可以加进“排除”。在这里改过的软件，不会再被 config/data/alternatives.yml 覆盖。</p>
+<% if @missing.any? %><div class="flash a">有 <%= @missing.size %> 个精选项目还不在数据库里，每小时同步时会自动从 GitHub 导入：<%= @missing.first(30).join("、") %><%= " 等" if @missing.size > 30 %></div><% end %>
+<% @groups.each do |g| %>
+  <div class="card" id="<%= g.slug %>">
+    <div class="bar" style="justify-content:space-between"><h2><%= g.name %> <span class="mut sm"><%= g.slug %></span></h2>
+      <span class="bar"><a href="<%= edit_admin_product_group_path(g) %>">改分组名称</a><a href="<%= new_admin_product_path(group_id: g.id) %>">＋ 新增软件</a></span></div>
+    <table>
+      <thead><tr><th>软件</th><th>别名</th><th>替代项目</th><th>精选 / 排除</th><th></th></tr></thead>
+      <tbody>
+        <% Array(@products[g.id]).each do |pr| %>
+          <tr>
+            <td><b><%= pr.name %></b> <span class="mut sm"><%= pr.slug %></span><% if pr.hidden %> <span class="tag">已隐藏</span><% end %><% if pr.manually_edited %> <span class="tag">人工</span><% end %></td>
+            <td class="sm mut"><%= pr.aliases.join("、") %></td>
+            <td><%= pr.repos_count %></td>
+            <td class="sm"><%= pr.curated.size %> / <%= pr.excluded.size %></td>
+            <td class="bar"><a href="<%= edit_admin_product_path(pr) %>">编辑</a><a href="<%= alternative_path(slug: pr.slug) %>" target="_blank" rel="noopener">网站页面 ↗</a></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+<% if (orphans = Array(@products[nil])).any? %>
+  <div class="card"><h2>未分组</h2>
+    <% orphans.each do |pr| %><p><a href="<%= edit_admin_product_path(pr) %>"><%= pr.name %></a></p><% end %>
+  </div>
+<% end %>

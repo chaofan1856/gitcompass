@@ -47,6 +47,7 @@
       <a href="<%= admin_root_path %>" <%= "aria-current=page" if here == admin_root_path %>>概览</a>
       <a href="<%= admin_categories_path %>" <%= "aria-current=page" if here.start_with?(admin_categories_path) %>>分类</a>
       <a href="<%= admin_repositories_path %>" <%= "aria-current=page" if here.start_with?(admin_repositories_path) %>>项目</a>
+      <a href="<%= admin_products_path %>" <%= "aria-current=page" if here.start_with?(admin_products_path) || here.start_with?("/admin/product_groups") %>>开源替代</a>
       <a href="<%= root_path %>" target="_blank" rel="noopener">查看网站 ↗</a>
     </nav>
   </div></header>

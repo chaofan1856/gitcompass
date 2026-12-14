@@ -53,6 +53,9 @@ class SeoController < ApplicationController
       body << " — #{c.children.map { _1.name(:en) }.join(', ')}" if c.children.any?
       body << "\n"
     end
+    body << "\n## Open-source alternatives\n\n"
+    body << "- [Directory](#{alternatives_url(locale: nil)}): free, open-source replacements for popular commercial software\n"
+    Product.listed.order(:position).each { |pr| body << "- [Alternatives to #{pr.name}](#{alternative_url(pr, locale: nil)}): #{pr.repos_count} projects\n" }
     body << "\n## Optional\n\n- [Full list of top projects with summaries](#{llms_full_url})\n"
     body << "- Languages: " + SiteLocales::ALL.map { |l| "[#{SiteLocales::NATIVE[l]}](#{root_url(locale: l == 'en' ? nil : l)})" }.join(", ") + "\n"
     render plain: body, content_type: "text/markdown"
@@ -104,6 +107,8 @@ class SeoController < ApplicationController
             [stats_url(locale: prefix), "daily", "0.7"]]
     %w[day week month].each { |p| urls << [trending_url(period: p, locale: prefix), "hourly", "0.9"] }
     Category.where("repos_count > 0").find_each { |c| urls << [category_url(c, locale: prefix), "daily", "0.8"] }
+    urls << [alternatives_url(locale: prefix), "daily", "0.8"]
+    Product.listed.find_each { |pr| urls << [alternative_url(pr, locale: prefix), "weekly", "0.8"] }
     Repository.listed.order(score: :desc).limit(SITEMAP_REPOS).pluck(:owner, :name, :updated_at).each do |o, n, at|
       urls << [repo_url(owner: o, name: n, locale: prefix), "weekly", "0.6", at]
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -42,6 +42,45 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_000002) do
     t.integer "repos_count", null: false
     t.bigint "stars_total", null: false
     t.integer "stars_gained", null: false
+  end
+
+  create_table "product_alternatives", force: :cascade do |t|
+    t.bigint "product_id", null: false
+    t.bigint "repository_id", null: false
+    t.string "source", default: "curated", null: false
+    t.integer "position", default: 0, null: false
+    t.index ["product_id", "repository_id"], name: "index_product_alternatives_on_product_id_and_repository_id", unique: true
+    t.index ["product_id"], name: "index_product_alternatives_on_product_id"
+    t.index ["repository_id"], name: "index_product_alternatives_on_repository_id"
+  end
+
+  create_table "product_groups", force: :cascade do |t|
+    t.string "slug", null: false
+    t.jsonb "names", default: {}, null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "manually_edited", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_product_groups_on_slug", unique: true
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "name", null: false
+    t.string "aliases", default: [], null: false, array: true
+    t.string "domain"
+    t.bigint "product_group_id"
+    t.integer "position", default: 0, null: false
+    t.string "curated", default: [], null: false, array: true
+    t.string "excluded", default: [], null: false, array: true
+    t.boolean "manually_edited", default: false, null: false
+    t.boolean "hidden", default: false, null: false
+    t.integer "repos_count", default: 0, null: false
+    t.bigint "stars_total", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_group_id"], name: "index_products_on_product_group_id"
+    t.index ["slug"], name: "index_products_on_slug", unique: true
   end
 
   create_table "ranking_entries", force: :cascade do |t|
@@ -194,6 +233,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_000002) do
 
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "category_daily_stats", "categories", on_delete: :cascade
+  add_foreign_key "product_alternatives", "products", on_delete: :cascade
+  add_foreign_key "product_alternatives", "repositories", on_delete: :cascade
+  add_foreign_key "products", "product_groups", on_delete: :nullify
   add_foreign_key "ranking_entries", "repositories", on_delete: :cascade
   add_foreign_key "repo_categories", "categories", on_delete: :cascade
   add_foreign_key "repo_categories", "repositories", on_delete: :cascade

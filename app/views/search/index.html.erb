@@ -7,6 +7,7 @@
   <button type="submit"><%= t("search.button") %></button>
 </form>
 <% if @q.present? %>
+  <% if @product %><a class="altban" href="<%= alternative_path(@product) %>"><%= product_logo(@product) %><span><b><%= t("alternatives.search_hint", name: @product.name) %></b><span class="xs mut"><%= t("alternatives.count", count: @product.repos_count) %></span></span><%= icon("arrow") %></a><% end %>
   <p class="mut sm"><%= t("search.results", count: @results.size, q: @q) %></p>
   <% if @results.any? %>
     <div class="grid g3"><% @results.each do |r| %><%= render "shared/repo_card", repo: r %><% end %></div>

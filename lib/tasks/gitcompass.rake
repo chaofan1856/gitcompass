@@ -5,9 +5,16 @@ namespace :gitcompass do
     puts "categories: #{Category.count}"
   end
 
+  desc "Load the open-source alternatives directory from config/data/alternatives.yml"
+  task alternatives: :environment do
+    puts "products: #{Seeds::Alternatives.load!}"
+    puts "links: #{Pipeline::AlternativesMatcher.new.run}"
+  end
+
   desc "First run: categories, discovery, optional backfill and AI summaries, then compute"
   task bootstrap: :environment do
     Seeds::Categories.load!
+    Seeds::Alternatives.load!
     n = Github::Discovery.new(min_stars: ENV.fetch("MIN_STARS", 1000).to_i).run
     puts "discovered #{n}"
     Github::StarHistoryBackfill.new.run(limit: ENV.fetch("BACKFILL_LIMIT", 1500).to_i) if ENV["GITHUB_TOKEN"].present?

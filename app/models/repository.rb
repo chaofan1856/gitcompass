@@ -4,6 +4,8 @@ class Repository < ApplicationRecord
   has_many :categories, through: :repo_categories
   has_many :translations, class_name: "RepoTranslation", dependent: :delete_all
   has_many :daily_stats, -> { order(:day) }, class_name: "RepoDailyStat", dependent: :delete_all
+  has_many :product_alternatives, dependent: :delete_all
+  has_many :alternative_to, -> { visible.order(:position) }, through: :product_alternatives, source: :product
 
   scope :listed, -> { where(archived: false, hidden: false) }
   scope :clean, -> { listed.where(anomaly: false) }

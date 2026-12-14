@@ -1,0 +1,46 @@
+<% pr = @product %>
+<% if pr.errors.any? %><div class="flash a"><%= pr.errors.full_messages.join("；") %></div><% end %>
+<%= form_with model: pr, scope: :product, url: (pr.persisted? ? admin_product_path(pr) : admin_products_path), method: (pr.persisted? ? :patch : :post) do |f| %>
+  <div class="card">
+    <h2>基本信息</h2>
+    <div class="row">
+      <div><label>名称 *（例如 Notion）</label><%= f.text_field :name, required: true %></div>
+      <div><label>slug *（网址用，例如 notion）</label><%= f.text_field :slug, required: true, pattern: "[a-z0-9][a-z0-9-]*" %></div>
+      <div><label>分组</label><%= f.select :product_group_id, options_for_select(ProductGroup.order(:position).map { [_1.name, _1.id] }, pr.product_group_id), include_blank: "（未分组）" %></div>
+      <div><label>官网域名</label><%= f.text_field :domain, placeholder: "notion.so" %></div>
+      <div><label>排序（越小越靠前）</label><%= f.number_field :position %></div>
+    </div>
+    <label>别名（同类的其他商业软件，也用于搜索和自动匹配；逗号分隔）</label><%= text_field_tag "product[aliases]", pr.aliases.join(", ") %>
+    <p><label class="inl"><%= check_box_tag "product[hidden]", "1", pr.hidden %> 在网站上隐藏这款软件</label></p>
+  </div>
+  <div class="card">
+    <h2>精选替代项目</h2>
+    <p class="mut sm">每行一个，写 <code>owner/repo</code> 或 GitHub 链接，按你希望的顺序。不在数据库里的项目会在每小时同步时自动导入。</p>
+    <%= text_area_tag "product[curated]", pr.curated.join("\n"), rows: 8 %>
+    <h2 style="margin-top:14px">排除的自动匹配</h2>
+    <p class="mut sm">自动匹配到但不合适的项目，每行一个 <code>owner/repo</code>。</p>
+    <%= text_area_tag "product[excluded]", pr.excluded.join("\n"), rows: 3 %>
+  </div>
+  <div class="bar"><button class="p" type="submit">保存</button><a href="<%= admin_products_path %>">取消</a></div>
+<% end %>
+<% if pr.persisted? && @links.present? %>
+  <div class="card" style="margin-top:24px">
+    <h2>当前展示的替代项目</h2>
+    <table>
+      <thead><tr><th>项目</th><th>来源</th><th>评分</th><th>Star</th></tr></thead>
+      <tbody>
+        <% @links.each do |l| r = l.repository %>
+          <tr><td><a href="<%= edit_admin_repository_path(r) %>"><%= r.full_name %></a><% if r.hidden || r.archived %> <span class="tag">不展示</span><% end %></td>
+            <td><%= l.source == "curated" ? "精选" : "自动" %></td><td><%= r.score %></td><td><%= number_with_delimiter(r.stars) %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+    <p class="mut sm">想去掉一个“自动”项目：把它复制到上面的“排除”框里保存。</p>
+  </div>
+<% end %>
+<% if pr.persisted? %>
+  <div class="card" style="margin-top:24px">
+    <h2 class="red">删除软件</h2>
+    <%= button_to "删除「#{pr.name}」", admin_product_path(pr), method: :delete, class: "d", form: { onsubmit: "return confirm('确定删除？')" } %>
+  </div>
+<% end %>

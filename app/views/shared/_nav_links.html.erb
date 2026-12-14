@@ -1,8 +1,9 @@
 <%# locals: (tabbar: false) %>
 <% here = request.path; fresh = here.include?("/trending") && params[:new].present? %>
 <a href="<%= trending_path(period: "day") %>" <%= 'aria-current=page' if here.include?("/trending") && !fresh %>><%= icon("flame") %><span><%= t("nav.trending") %></span></a>
-<a href="<%= trending_path(period: "week", new: 1) %>" <%= 'aria-current=page' if fresh %>><%= icon("sprout") %><span><%= t("nav.new") %></span></a>
+<% unless tabbar %><a href="<%= trending_path(period: "week", new: 1) %>" <%= 'aria-current=page' if fresh %>><%= icon("sprout") %><span><%= t("nav.new") %></span></a><% end %>
 <a href="<%= categories_path %>" <%= 'aria-current=page' if here.include?("/categories") || here.include?("/c/") %>><%= icon("grid") %><span><%= t("nav.categories") %></span></a>
+<a href="<%= alternatives_path %>" <%= 'aria-current=page' if here.include?("/alternatives") %>><%= icon("shuffle") %><span><%= t("alternatives.nav") %></span></a>
 <a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>><%= icon("chart") %><span><%= t("nav.stats") %></span></a>
 <% unless tabbar %><a href="<%= compare_path %>" <%= 'aria-current=page' if here.include?("/compare") %>><%= icon("compare") %><span><%= t("nav.compare") %></span></a><% end %>
 <a class="nav-search" href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>><%= icon("search") %><span><%= t("nav.search") %></span></a>

@@ -1,0 +1,4 @@
+<% content_for :title, @product.name %>
+<p><a href="<%= admin_products_path %>">← 开源替代</a></p>
+<h1><%= @product.name %> <a class="sm" href="<%= alternative_path(slug: @product.slug) %>" target="_blank" rel="noopener">网站页面 ↗</a></h1>
+<%= render "form" %>

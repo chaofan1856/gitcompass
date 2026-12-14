@@ -1,0 +1,33 @@
+<% content_for :title, t("alternatives.title") %>
+<% content_for :description, t("alternatives.meta_description", count: @directory.sum { _2.size }) %>
+<% products = @directory.flat_map(&:last) %>
+<section class="ahero">
+  <span class="ct lg" style="--c:#a371f7" aria-hidden="true"><%= icon("shuffle") %></span>
+  <h1><%= t("alternatives.title") %></h1>
+  <p class="mut"><%= t("alternatives.intro") %></p>
+  <p class="sm mut"><%= t("alternatives.counts", products: products.size, repos: number_with_delimiter(products.sum(&:repos_count))) %></p>
+</section>
+<nav class="chips" aria-label="<%= t("categories.jump") %>">
+  <% @directory.each do |g, _| %><a class="chip" href="#<%= g.slug %>"><%= g.name %></a><% end %>
+</nav>
+<% @directory.each do |group, items| %>
+  <section aria-labelledby="g-<%= group.slug %>" id="<%= group.slug %>" class="agroup">
+    <div class="sec"><h2 id="g-<%= group.slug %>"><%= group.name %></h2><span class="mut sm"><%= items.size %></span></div>
+    <div class="grid g4">
+      <% items.each do |pr| %>
+        <a class="cat prod" href="<%= alternative_path(pr) %>">
+          <div class="t"><%= product_logo(pr) %><span><%= pr.name %></span></div>
+          <div class="s"><%= t("alternatives.count", count: pr.repos_count) %></div>
+          <% if (pv = @previews[pr.id]).present? %>
+            <div class="stack">
+              <% pv.each do |name, av| %><img src="<%= av %>&s=48" alt="" title="<%= name %>" width="24" height="24" loading="lazy" decoding="async"><% end %>
+              <span class="xs mut"><%= pv.map { |n, _| n.split("/").last }.join(" · ") %></span>
+            </div>
+          <% end %>
+        </a>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+<%= json_ld({ "@context" => "https://schema.org", "@type" => "ItemList", "name" => t("alternatives.title"),
+      "itemListElement" => products.each_with_index.map { |pr, i| { "@type" => "ListItem", "position" => i + 1, "name" => t("alternatives.product_title", name: pr.name, year: Date.current.year), "url" => alternative_url(pr) } } }) %>

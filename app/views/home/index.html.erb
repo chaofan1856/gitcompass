@@ -40,6 +40,15 @@
   </div>
 </section>
 
+<% if (alts = Product.listed.order(stars_total: :desc).limit(18).to_a).any? %>
+<section aria-labelledby="h-alts">
+  <div class="sec"><h2 id="h-alts"><%= icon("shuffle", cls: "hi violet") %><%= t("alternatives.home_title") %></h2><span class="mut sm"><%= t("alternatives.home_hint") %></span><a class="r" href="<%= alternatives_path %>"><%= t("alternatives.all") %><%= icon("arrow") %></a></div>
+  <nav class="chips wrapchips" aria-label="<%= t("alternatives.home_title") %>">
+    <% alts.each do |pr| %><a class="chip cchip" href="<%= alternative_path(pr) %>"><%= product_logo(pr, size: "sm") %><%= pr.name %> <span class="n"><%= pr.repos_count %></span></a><% end %>
+  </nav>
+</section>
+<% end %>
+
 <section aria-labelledby="h-cats">
   <div class="sec"><h2 id="h-cats"><%= icon("trending", cls: "hi blue") %><%= t("home.categories") %></h2><a class="r" href="<%= categories_path %>"><%= t("common.all_categories") %><%= icon("arrow") %></a></div>
   <div class="grid g4">
