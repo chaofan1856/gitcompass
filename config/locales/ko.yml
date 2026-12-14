@@ -244,3 +244,6 @@ ko:
     home_title: "인기 앱의 오픈소스 대안"
     home_hint: "유료 소프트웨어를 무료 프로젝트로 바꾸기"
     search_hint: "%{name}의 오픈소스 대안"
+  ads:
+    label: "광고"
+    close: "광고 닫기"

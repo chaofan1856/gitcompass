@@ -69,6 +69,7 @@
   <main id="main" class="wrap">
     <%= yield %>
   </main>
+  <%= render "shared/ad", placement: "site" %>
   <nav class="tabbar" aria-label="<%= t("nav.main") %>"><%= render "shared/nav_links", tabbar: true %></nav>
   <footer class="ftr">
     <div class="wrap cols3">

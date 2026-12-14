@@ -91,6 +91,7 @@
   </div>
 
   <aside style="display:grid;gap:14px;align-content:start;min-width:0">
+    <%= render "shared/ad", placement: "repo" %>
     <section class="box" aria-labelledby="h-score" style="text-align:center">
       <h2 id="h-score" style="text-align:left"><%= t("repo.score") %></h2>
       <div class="ring <%= score_class(@repo.score) %>" style="--p:<%= @repo.score %>"><b><%= @repo.score %></b></div>

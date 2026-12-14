@@ -244,3 +244,6 @@ es:
     home_title: "Alternativas de código abierto a apps populares"
     home_hint: "Cambia software de pago por proyectos gratuitos"
     search_hint: "Alternativas de código abierto a %{name}"
+  ads:
+    label: "Anuncio"
+    close: "Cerrar anuncio"

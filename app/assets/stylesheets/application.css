@@ -376,3 +376,36 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* ads */
+.adslot{position:relative}
+.adx{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}
+.adx:hover{text-decoration:none}
+.adx img{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--bg3)}
+.adx b{display:block;font-size:14.5px;line-height:1.3}
+.adx p{margin:3px 0 0;font-size:12.5px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.adx .cta{flex:none;font-size:12.5px;font-weight:700;color:#fff;background:var(--grad);padding:7px 12px;border-radius:99px;white-space:nowrap}
+.adlbl{position:absolute;top:7px;right:10px;font-size:10.5px;color:var(--mut);letter-spacing:.04em;border:1px solid var(--line2);border-radius:5px;padding:0 5px;line-height:16px}
+.adclose{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--mut);font-size:15px;line-height:20px;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+.adclose:hover{color:var(--ink)}
+.adslot.site{position:fixed;right:18px;bottom:18px;z-index:24;width:340px;max-width:calc(100vw - 36px);padding:14px 16px 14px;border-radius:18px;
+  background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid var(--line2);box-shadow:var(--glow);animation:adIn .5s var(--ease) both}
+.adslot.site .adx{flex-wrap:wrap;padding-top:6px}
+.adslot.site .adx>div{flex:1;min-width:0}
+.adslot.site .adx .cta{margin-left:auto}
+.adslot.repo{padding:16px}
+.adslot.repo .adx{flex-direction:column;align-items:stretch;text-align:left}
+.adslot.repo .adx img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+.adslot.repo .adx .cta{align-self:flex-start;margin-top:4px}
+@keyframes adIn{from{opacity:0;transform:translateY(16px)}}
+body.has-ad .ftr{padding-bottom:120px}
+@media(max-width:759px){
+  .adslot.site{left:10px;right:10px;width:auto;max-width:none;bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 12px;border-radius:16px}
+  .adslot.site .adx{flex-wrap:nowrap;padding-top:0;gap:10px}
+  .adslot.site .adx img{width:40px;height:40px;border-radius:10px}
+  .adslot.site .adx p{-webkit-line-clamp:1}
+  .adslot.site .adlbl{top:-8px;right:auto;left:12px;background:var(--bg2)}
+  .adslot.site .adclose{top:-10px;right:-6px}
+  body.has-ad .ftr{padding-bottom:200px}
+}
+@media (prefers-reduced-motion:reduce){.adslot.site{animation:none}}

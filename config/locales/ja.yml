@@ -244,3 +244,6 @@ ja:
     home_title: "人気アプリのオープンソース代替"
     home_hint: "有料ソフトを無料のプロジェクトに置き換え"
     search_hint: "%{name} のオープンソース代替"
+  ads:
+    label: "広告"
+    close: "広告を閉じる"

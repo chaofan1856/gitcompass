@@ -244,3 +244,6 @@ en:
     home_title: "Open-source alternatives to popular apps"
     home_hint: "Swap paid software for free projects"
     search_hint: "Open-source alternatives to %{name}"
+  ads:
+    label: "Ad"
+    close: "Close ad"

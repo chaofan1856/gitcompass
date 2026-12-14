@@ -1,0 +1,21 @@
+<% content_for :title, "广告" %>
+<div class="bar" style="justify-content:space-between"><h1>广告</h1><a class="btn p" href="<%= new_admin_ad_path %>">＋ 新增广告</a></div>
+<p class="mut sm">同一个广告位有多条广告时，每次打开页面随机展示一条（“权重”越大出现越多）。全站固定广告在电脑上显示在右下角、手机上在底部导航上方；访客点 × 后，本次浏览不再显示。点击数通过跳转统计，爬虫的访问不计入。</p>
+<div class="card tw">
+<table>
+  <tr><th>广告</th><th>广告位</th><th>语言</th><th>权重</th><th>投放时间</th><th>状态</th><th>点击</th><th></th></tr>
+  <% @ads.each do |ad| %>
+    <tr>
+      <td><b><%= ad.title %></b><div class="sm mut"><%= truncate(ad.link_url, length: 50) %></div></td>
+      <td class="sm"><%= ad.placements.map { Ad::PLACEMENTS[_1].to_s.split("（").first }.join("、") %></td>
+      <td class="sm"><%= ad.locales.empty? ? "全部" : ad.locales.join(", ") %></td>
+      <td><%= ad.weight %></td>
+      <td class="sm"><%= ad.starts_on || "—" %> ~ <%= ad.ends_on || "—" %></td>
+      <td><span class="tag <%= { "投放中" => "g", "已停用" => "r" }.fetch(ad.status, "w") %>"><%= ad.status %></span></td>
+      <td><%= number_with_delimiter(ad.clicks) %></td>
+      <td><a href="<%= edit_admin_ad_path(ad) %>">编辑</a></td>
+    </tr>
+  <% end %>
+  <% if @ads.empty? %><tr><td colspan="8" class="mut">还没有广告。</td></tr><% end %>
+</table>
+</div>

@@ -244,3 +244,6 @@ zh-TW:
     home_title: "熱門軟體的開源替代"
     home_hint: "用免費的開源專案取代付費軟體"
     search_hint: "%{name} 的開源替代品"
+  ads:
+    label: "廣告"
+    close: "關閉廣告"

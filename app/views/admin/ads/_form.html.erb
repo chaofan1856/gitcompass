@@ -1,0 +1,38 @@
+<% if @ad.errors.any? %><div class="flash a"><%= @ad.errors.full_messages.join("；") %></div><% end %>
+<%= form_with model: @ad, url: (@ad.persisted? ? admin_ad_path(@ad) : admin_ads_path) do |f| %>
+  <div class="card">
+    <h2>广告内容</h2>
+    <label>标题 *（最多 80 字）</label><%= f.text_field :title, required: true, maxlength: 80 %>
+    <label>描述（可选，最多 200 字）</label><%= f.text_area :body, rows: 2, maxlength: 200 %>
+    <div class="row">
+      <div><label>链接 *（https://…）</label><%= f.url_field :link_url, required: true, placeholder: "https://" %></div>
+      <div><label>按钮文字（可选，例如“免费试用”）</label><%= f.text_field :cta, maxlength: 20 %></div>
+    </div>
+    <label>图片网址（可选；全站广告显示为小方图，详情页显示为 16:9 大图）</label><%= f.url_field :image_url, placeholder: "https://…/logo.png" %>
+  </div>
+  <div class="card">
+    <h2>投放设置</h2>
+    <label>广告位 *</label>
+    <% Ad::PLACEMENTS.each do |key, label| %>
+      <p style="margin:4px 0"><label class="inl"><%= check_box_tag "ad[placements][]", key, @ad.placements.include?(key), id: "pl-#{key}" %> <%= label %></label></p>
+    <% end %>
+    <%= hidden_field_tag "ad[placements][]", "" %>
+    <label style="margin-top:10px">只在这些语言的页面展示（都不勾 = 所有语言）</label>
+    <p><% SiteLocales::ALL.each do |loc| %><label class="inl" style="margin-right:12px"><%= check_box_tag "ad[locales][]", loc, @ad.locales.include?(loc), id: "loc-#{loc}" %> <%= SiteLocales::NATIVE[loc] %></label><% end %></p>
+    <%= hidden_field_tag "ad[locales][]", "" %>
+    <div class="row">
+      <div><label>权重（1–100，越大出现越多）</label><%= f.number_field :weight, min: 1, max: 100 %></div>
+      <div><label>开始日期（可选）</label><%= f.date_field :starts_on %></div>
+      <div><label>结束日期（可选，含当天）</label><%= f.date_field :ends_on %></div>
+    </div>
+    <p><label class="inl"><%= f.check_box :active %> 启用</label></p>
+  </div>
+  <div class="bar"><button class="p" type="submit">保存</button><a href="<%= admin_ads_path %>">取消</a></div>
+<% end %>
+<% if @ad.persisted? %>
+  <div class="card" style="margin-top:24px">
+    <h2 class="red">删除广告</h2>
+    <p class="mut sm">已累计点击 <%= number_with_delimiter(@ad.clicks) %> 次。只想暂停的话，取消“启用”即可。</p>
+    <%= button_to "删除「#{@ad.title}」", admin_ad_path(@ad), method: :delete, class: "d", form: { onsubmit: "return confirm('确定删除？')" } %>
+  </div>
+<% end %>

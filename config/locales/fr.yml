@@ -244,3 +244,6 @@ fr:
     home_title: "Alternatives open source aux applications populaires"
     home_hint: "Remplacez les logiciels payants par des projets gratuits"
     search_hint: "Alternatives open source à %{name}"
+  ads:
+    label: "Publicité"
+    close: "Fermer la publicité"

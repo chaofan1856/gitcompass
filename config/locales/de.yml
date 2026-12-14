@@ -244,3 +244,6 @@ de:
     home_title: "Open-Source-Alternativen zu beliebten Apps"
     home_hint: "Kostenpflichtige Software durch freie Projekte ersetzen"
     search_hint: "Open-Source-Alternativen zu %{name}"
+  ads:
+    label: "Anzeige"
+    close: "Anzeige schließen"

@@ -13,6 +13,9 @@ Rails.application.routes.draw do
   get "chart/:owner/:name.svg" => "charts#show", as: :chart, format: false,
       constraints: { owner: /[^\/]+/, name: /[^\/]+?/ }
 
+  # Sponsored links: counts the click, then redirects (never cached, not indexed).
+  get "go/ad/:id" => "ads#click", as: :ad_click, constraints: { id: /\d+/ }
+
   # Manual maintenance of every piece of stored data (HTTP basic auth, never cached).
   namespace :admin do
     root "dashboard#index"
@@ -20,6 +23,7 @@ Rails.application.routes.draw do
     resources :categories, except: %i[show] do
       get :export, on: :collection
     end
+    resources :ads, except: %i[show]
     resources :products, except: %i[show]
     resources :product_groups, only: %i[edit update]
     resources :repositories, only: %i[index create edit update] do

@@ -244,3 +244,6 @@ zh:
     home_title: "热门软件的开源替代"
     home_hint: "用免费的开源项目替换付费软件"
     search_hint: "%{name} 的开源替代品"
+  ads:
+    label: "广告"
+    close: "关闭广告"

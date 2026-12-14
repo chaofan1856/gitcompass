@@ -33,7 +33,33 @@ function suggestLanguage() {
   bar.querySelector("button").addEventListener("click", () => { bar.hidden = true; try { localStorage.setItem("lang-dismissed", "1") } catch (e) {} })
 }
 
+// Ads: every eligible ad is in the (cached) page; show one at random, weighted.
+function showAds() {
+  const shown = new Set()
+  // The slot with fewer candidates picks first, so the other one can still show a different ad.
+  ;[...document.querySelectorAll("[data-ads]")].sort((a, b) => a.querySelectorAll(".adx").length - b.querySelectorAll(".adx").length).forEach(slot => {
+    const site = slot.dataset.ads === "site"
+    try { if (site && sessionStorage.getItem("ad-closed")) return slot.remove() } catch (e) {}
+    const all = [...slot.querySelectorAll(".adx")]
+    const fresh = all.filter(a => !shown.has(a.dataset.id)) // avoid the same ad twice on one page
+    const ads = fresh.length ? fresh : all
+    let r = Math.random() * ads.reduce((n, a) => n + (+a.dataset.w || 1), 0)
+    const pick = ads.find(a => (r -= (+a.dataset.w || 1)) < 0) || ads[0]
+    shown.add(pick.dataset.id)
+    all.forEach(a => a !== pick && a.remove())
+    pick.hidden = false
+    slot.hidden = false
+    if (site) document.body.classList.add("has-ad")
+    slot.querySelector("[data-ad-close]")?.addEventListener("click", () => {
+      try { sessionStorage.setItem("ad-closed", "1") } catch (e) {}
+      document.body.classList.remove("has-ad")
+      slot.remove()
+    })
+  })
+}
+
 function wire() {
+  showAds()
   suggestLanguage()
   document.querySelectorAll(".lang a").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang-chosen", "1") } catch (e) {} }))
   const toggle = document.querySelector("[data-theme-toggle]")
