@@ -7,4 +7,5 @@
 <a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>><%= icon("chart") %><span><%= t("nav.stats") %></span></a>
 <% unless tabbar %><a href="<%= compare_path %>" <%= 'aria-current=page' if here.include?("/compare") %>><%= icon("compare") %><span><%= t("nav.compare") %></span></a><% end %>
 <a class="nav-search" href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>><%= icon("search") %><span><%= t("nav.search") %></span></a>
+<% unless tabbar %><a href="<%= advertise_path %>" <%= 'aria-current=page' if here.include?("/advertise") %>><%= icon("megaphone") %><span><%= t("advertise.nav") %></span></a><% end %>
 <% unless tabbar %><a href="<%= ranking_method_path %>" <%= 'aria-current=page' if here.include?("/about/ranking") %>><%= icon("award") %><span><%= t("nav.method") %></span></a><% end %>

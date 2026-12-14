@@ -409,3 +409,12 @@ body.has-ad .ftr{padding-bottom:120px}
   body.has-ad .ftr{padding-bottom:200px}
 }
 @media (prefers-reduced-motion:reduce){.adslot.site{animation:none}}
+.adx.house .hicon{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff}
+.adx.house .hicon .i{width:26px;height:26px}
+.adslot.repo .adx.house .hicon{width:44px;height:44px}
+@media(max-width:759px){.adslot.site .adx.house .hicon{width:40px;height:40px;border-radius:10px}}
+.adv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.adv-contact{display:grid;gap:10px;margin-top:12px}
+.adv-contact div{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.adv-contact b{min-width:70px;color:var(--mut);font-weight:600}
+.adv-contact code{font-size:15px;user-select:all}

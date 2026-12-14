@@ -4,6 +4,15 @@ module Admin
 
     def index
       @ads = Ad.order(active: :desc, id: :desc).to_a
+      @contact = Ad.contact
+    end
+
+    def contact
+      email = params[:email].to_s.strip
+      return redirect_to(admin_ads_path, alert: "邮箱格式不对") if email.present? && !email.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/)
+      SyncState["ad_contact"] = { "email" => email, "wechat" => params[:wechat].to_s.strip }
+      refresh_public_pages!
+      redirect_to admin_ads_path, notice: "已保存广告合作联系方式。", status: :see_other
     end
 
     def new

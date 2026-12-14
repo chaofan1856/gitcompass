@@ -1,0 +1,29 @@
+<% content_for :title, t("advertise.title") %>
+<% content_for :description, t("advertise.meta") %>
+<article class="prose">
+  <h1><%= t("advertise.title") %></h1>
+  <p class="lead"><%= t("advertise.intro") %></p>
+</article>
+<div class="adv-stats">
+  <div class="stat card"><div class="v"><%= number_with_delimiter(@stats[:repos]) %></div><div class="l"><%= t("advertise.stat_repos") %></div></div>
+  <div class="stat card"><div class="v"><%= @stats[:categories] %></div><div class="l"><%= t("advertise.stat_cats") %></div></div>
+  <div class="stat card"><div class="v"><%= @stats[:alternatives] %></div><div class="l"><%= t("advertise.stat_alts") %></div></div>
+  <div class="stat card"><div class="v"><%= SiteLocales::ALL.size %></div><div class="l"><%= t("advertise.stat_langs") %></div></div>
+</div>
+<article class="prose">
+  <h2><%= t("advertise.slots_title") %></h2>
+  <ul><li><%= t("advertise.slot_site") %></li><li><%= t("advertise.slot_repo") %></li></ul>
+  <h2><%= t("advertise.how_title") %></h2>
+  <ul><li><%= t("advertise.how1") %></li><li><%= t("advertise.how2") %></li></ul>
+  <h2 id="contact"><%= t("advertise.contact_title") %></h2>
+  <p><%= t("advertise.contact_hint") %></p>
+</article>
+<div class="adv-contact">
+  <% if @contact["email"].present? %>
+    <div><b><%= t("advertise.email") %></b><a href="mailto:<%= @contact["email"] %>?subject=GitCompass%20Ads"><%= @contact["email"] %></a></div>
+  <% end %>
+  <% if @contact["wechat"].present? %>
+    <div><b><%= t("advertise.wechat") %></b><code><%= @contact["wechat"] %></code></div>
+  <% end %>
+  <% if @contact.values.all?(&:blank?) %><div><span class="mut"><%= t("advertise.pending") %></span></div><% end %>
+</div>

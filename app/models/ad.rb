@@ -21,6 +21,11 @@ class Ad < ApplicationRecord
     end
   end
 
+  # Shown on /advertise and by the house ad that fills a slot with no paid ads.
+  def self.contact
+    SyncState["ad_contact"].slice("email", "wechat").transform_values { _1.to_s.strip }
+  end
+
   def status
     return "已停用" unless active
     return "未开始" if starts_on && starts_on > Date.current

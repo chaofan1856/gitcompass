@@ -23,7 +23,9 @@ Rails.application.routes.draw do
     resources :categories, except: %i[show] do
       get :export, on: :collection
     end
-    resources :ads, except: %i[show]
+    resources :ads, except: %i[show] do
+      patch :contact, on: :collection
+    end
     resources :products, except: %i[show]
     resources :product_groups, only: %i[edit update]
     resources :repositories, only: %i[index create edit update] do
@@ -52,5 +54,6 @@ Rails.application.routes.draw do
     get "compare" => "compare#index", as: :compare
     get "about/ranking" => "pages#ranking", as: :ranking_method
     get "about" => "pages#about", as: :about
+    get "advertise" => "pages#advertise", as: :advertise
   end
 end

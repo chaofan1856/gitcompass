@@ -1,15 +1,22 @@
 <% ads = Ad.for(placement, I18n.locale) %>
-<% if ads.any? %>
-  <%# All eligible ads are in the page (it is cached for everyone); application.js shows one at random. %>
-  <%= tag.div class: "adslot #{placement} #{'box' if placement == 'repo'}", data: { ads: placement }, hidden: true, role: "complementary", aria: { label: t("ads.label") } do %>
-    <span class="adlbl"><%= t("ads.label") %></span>
-    <% if placement == "site" %><button class="adclose" type="button" data-ad-close aria-label="<%= t("ads.close") %>">×</button><% end %>
-    <% ads.each do |ad| %>
-      <a class="adx" href="<%= ad_click_path(ad) %>" target="_blank" rel="sponsored nofollow noopener" data-w="<%= ad.weight %>" data-id="<%= ad.id %>" hidden>
-        <% if ad.image_url.present? %><img src="<%= ad.image_url %>" alt="" loading="lazy" referrerpolicy="no-referrer"><% end %>
-        <div><b><%= ad.title %></b><% if ad.body.present? %><p><%= ad.body %></p><% end %></div>
-        <% if ad.cta.present? %><span class="cta"><%= ad.cta %></span><% end %>
-      </a>
-    <% end %>
+<% return if ads.empty? && request.path.end_with?("/advertise") # the house ad would point to this very page %>
+<%# All eligible ads are in the page (it is cached for everyone); application.js shows one at random.
+    With no paid ad for this slot, a house ad invites advertisers. %>
+<%= tag.div class: "adslot #{placement} #{'box' if placement == 'repo'}", data: { ads: placement }, hidden: true, role: "complementary", aria: { label: t("ads.label") } do %>
+  <span class="adlbl"><%= t("ads.label") %></span>
+  <% if placement == "site" %><button class="adclose" type="button" data-ad-close aria-label="<%= t("ads.close") %>">×</button><% end %>
+  <% ads.each do |ad| %>
+    <a class="adx" href="<%= ad_click_path(ad) %>" target="_blank" rel="sponsored nofollow noopener" data-w="<%= ad.weight %>" data-id="<%= ad.id %>" hidden>
+      <% if ad.image_url.present? %><img src="<%= ad.image_url %>" alt="" loading="lazy" referrerpolicy="no-referrer"><% end %>
+      <div><b><%= ad.title %></b><% if ad.body.present? %><p><%= ad.body %></p><% end %></div>
+      <% if ad.cta.present? %><span class="cta"><%= ad.cta %></span><% end %>
+    </a>
+  <% end %>
+  <% if ads.empty? %>
+    <a class="adx house" href="<%= advertise_path %>" data-w="1" data-id="house" hidden>
+      <span class="hicon"><%= icon("megaphone") %></span>
+      <div><b><%= t("ads.house_title") %></b><p><%= t("ads.house_body") %></p></div>
+      <span class="cta"><%= t("ads.house_cta") %></span>
+    </a>
   <% end %>
 <% end %>

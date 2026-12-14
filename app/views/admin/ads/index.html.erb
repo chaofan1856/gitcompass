@@ -19,3 +19,16 @@
   <% if @ads.empty? %><tr><td colspan="8" class="mut">还没有广告。</td></tr><% end %>
 </table>
 </div>
+
+<div class="card" style="margin-top:24px">
+  <h2>广告合作联系方式</h2>
+  <p class="mut sm">公开显示在 <a href="<%= advertise_path %>" target="_blank" rel="noopener">广告合作页面 ↗</a>。广告位里没有启用中的广告时，会显示一条默认的“广告招商”广告，点击进入这个页面。</p>
+  <% if @contact.values.all?(&:blank?) %><div class="flash a">还没填联系方式，广告合作页面上暂时显示“联系方式即将公布”。</div><% end %>
+  <%= form_with url: contact_admin_ads_path, method: :patch do %>
+    <div class="row">
+      <div><label>邮箱</label><%= email_field_tag :email, @contact["email"], placeholder: "ads@example.com" %></div>
+      <div><label>微信号</label><%= text_field_tag :wechat, @contact["wechat"] %></div>
+    </div>
+    <div class="bar"><button class="p" type="submit">保存联系方式</button></div>
+  <% end %>
+</div>

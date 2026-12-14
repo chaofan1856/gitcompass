@@ -103,7 +103,7 @@ class SeoController < ApplicationController
 
   def build_sitemap(prefix)
     urls = [[root_url(locale: prefix), "hourly", "1.0"], [categories_url(locale: prefix), "daily", "0.8"],
-            [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"],
+            [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"], [advertise_url(locale: prefix), "monthly", "0.3"],
             [stats_url(locale: prefix), "daily", "0.7"]]
     %w[day week month].each { |p| urls << [trending_url(period: p, locale: prefix), "hourly", "0.9"] }
     Category.where("repos_count > 0").find_each { |c| urls << [category_url(c, locale: prefix), "daily", "0.8"] }
