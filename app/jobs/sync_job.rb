@@ -16,7 +16,12 @@ class SyncJob < ApplicationJob
   def import_missing_alternatives
     discovery = Github::Discovery.new
     Pipeline::AlternativesMatcher.missing_curated(limit: ENV["GITHUB_TOKEN"].present? ? 50 : 8).each do |name|
-      discovery.import(name)
+      repo = discovery.import(name)
+      # GitHub redirects renamed repositories: follow the new name in the curated lists.
+      if repo && repo.full_name.casecmp?(name) == false
+        Product.where("? = ANY(curated)", name).update_all(["curated = array_replace(curated, ?, ?)", name, repo.full_name])
+        logger.info("[sync] alternative #{name} is now #{repo.full_name}")
+      end
     rescue StandardError => e
       logger.warn("[sync] alternative #{name}: #{e.class} #{e.message}")
     end

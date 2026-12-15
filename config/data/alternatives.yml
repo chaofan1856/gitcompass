@@ -42,15 +42,15 @@ products:
   - {slug: gitbook, name: GitBook, domain: gitbook.com, group: notes-docs, alternatives: [meta/docusaurus, vuejs/vitepress, squidfunk/mkdocs-material, rust-lang/mdBook, docsifyjs/docsify]}
   - {slug: pocket, name: Pocket, aliases: [Instapaper, Raindrop.io], domain: getpocket.com, group: notes-docs, alternatives: [karakeep-app/karakeep, linkwarden/linkwarden, wallabag/wallabag, sissbruecker/linkding]}
   # project management & teamwork
-  - {slug: jira, name: Jira, domain: atlassian.com, group: project-work, alternatives: [makeplane/plane, opf/openproject, hcengineering/platform, taigaio/taiga-back, OneDev/onedev]}
+  - {slug: jira, name: Jira, domain: atlassian.com, group: project-work, alternatives: [makeplane/plane, opf/openproject, hcengineering/platform, taigaio/taiga-back, theonedev/onedev]}
   - {slug: linear, name: Linear, domain: linear.app, group: project-work, alternatives: [makeplane/plane, hcengineering/platform, usekaneo/kaneo]}
   - {slug: trello, name: Trello, domain: trello.com, group: project-work, alternatives: [wekan/wekan, plankanban/planka, kanboard/kanboard, makeplane/plane, go-vikunja/vikunja]}
   - {slug: asana, name: Asana, aliases: [Monday.com, ClickUp], domain: asana.com, group: project-work, alternatives: [makeplane/plane, opf/openproject, go-vikunja/vikunja, hcengineering/platform, Leantime/leantime]}
   - {slug: airtable, name: Airtable, domain: airtable.com, group: project-work, alternatives: [nocodb/nocodb, teableio/teable, baserow/baserow, apitable/apitable, Budibase/budibase]}
   - {slug: miro, name: Miro, domain: miro.com, group: project-work, alternatives: [excalidraw/excalidraw, tldraw/tldraw, toeverything/AFFiNE, jgraph/drawio]}
   - {slug: todoist, name: Todoist, aliases: [TickTick, Things], domain: todoist.com, group: project-work, alternatives: [go-vikunja/vikunja, super-productivity/super-productivity, tasks/tasks]}
-  - {slug: calendly, name: Calendly, domain: calendly.com, group: project-work, alternatives: [calcom/cal.diy, easyappointments/easyappointments, rallly/rallly]}
-  - {slug: typeform, name: Typeform, aliases: [Google Forms, SurveyMonkey, Jotform], domain: typeform.com, group: project-work, alternatives: [formbricks/formbricks, heyform/heyform, OpnForm/OpnForm, LimeSurvey/LimeSurvey, tripetto/tripetto]}
+  - {slug: calendly, name: Calendly, domain: calendly.com, group: project-work, alternatives: [calcom/cal.diy, alextselegidis/easyappointments, lukevella/rallly]}
+  - {slug: typeform, name: Typeform, aliases: [Google Forms, SurveyMonkey, Jotform], domain: typeform.com, group: project-work, alternatives: [formbricks/formbricks, heyform/heyform, OpnForm/OpnForm, LimeSurvey/LimeSurvey]}
   - {slug: docusign, name: DocuSign, domain: docusign.com, group: project-work, alternatives: [documenso/documenso, docusealco/docuseal, OpenSignLabs/OpenSign]}
   - {slug: toggl, name: Toggl, aliases: [Clockify, Harvest], domain: toggl.com, group: project-work, alternatives: [kimai/kimai, solidtime-io/solidtime, ActivityWatch/activitywatch]}
   # chat & social
@@ -65,13 +65,13 @@ products:
   # design & creative
   - {slug: figma, name: Figma, aliases: [Sketch], domain: figma.com, group: design-creative, alternatives: [penpot/penpot, excalidraw/excalidraw, jgraph/drawio]}
   - {slug: photoshop, name: Adobe Photoshop, aliases: [Photoshop], domain: adobe.com, group: design-creative, alternatives: [GNOME/gimp, KDE/krita, Orama-Interactive/Pixelorama, viliusle/miniPaint, LibreSprite/LibreSprite]}
-  - {slug: illustrator, name: Adobe Illustrator, aliases: [Illustrator, CorelDRAW], domain: adobe.com, group: design-creative, alternatives: [inkscape/inkscape, penpot/penpot, GraphiteEditor/Graphite, svgedit/svgedit]}
-  - {slug: lightroom, name: Adobe Lightroom, aliases: [Lightroom], domain: adobe.com, group: design-creative, alternatives: [darktable-org/darktable, RawTherapee/RawTherapee, ART-Raw/ART]}
+  - {slug: illustrator, name: Adobe Illustrator, aliases: [Illustrator, CorelDRAW], domain: adobe.com, group: design-creative, alternatives: [inkscape/inkscape, penpot/penpot, GraphiteEditor/Graphite, SVG-Edit/svgedit]}
+  - {slug: lightroom, name: Adobe Lightroom, aliases: [Lightroom], domain: adobe.com, group: design-creative, alternatives: [darktable-org/darktable, RawTherapee/RawTherapee]}
   - {slug: premiere-pro, name: Adobe Premiere Pro, aliases: [Premiere Pro, Final Cut Pro, CapCut], domain: adobe.com, group: design-creative, alternatives: [mltframework/shotcut, KDE/kdenlive, olive-editor/olive, OpenShot/openshot-qt]}
-  - {slug: after-effects, name: Adobe After Effects, aliases: [After Effects], domain: adobe.com, group: design-creative, alternatives: [blender/blender, natron/Natron, remotion-dev/remotion, motion-canvas/motion-canvas]}
+  - {slug: after-effects, name: Adobe After Effects, aliases: [After Effects], domain: adobe.com, group: design-creative, alternatives: [blender/blender, NatronGitHub/Natron, remotion-dev/remotion, motion-canvas/motion-canvas]}
   - {slug: maya, name: Autodesk Maya, aliases: [3ds Max, Cinema 4D], domain: autodesk.com, group: design-creative, alternatives: [blender/blender]}
   - {slug: autocad, name: AutoCAD, aliases: [SolidWorks], domain: autodesk.com, group: design-creative, alternatives: [FreeCAD/FreeCAD, LibreCAD/LibreCAD, openscad/openscad]}
-  - {slug: canva, name: Canva, domain: canva.com, group: design-creative, alternatives: [penpot/penpot, polotno-project/polotno-studio, excalidraw/excalidraw]}
+  - {slug: canva, name: Canva, domain: canva.com, group: design-creative, alternatives: [penpot/penpot, excalidraw/excalidraw]}
   - {slug: loom, name: Loom, domain: loom.com, group: design-creative, alternatives: [CapSoftware/Cap, obsproject/obs-studio]}
   - {slug: cleanshot-x, name: CleanShot X, aliases: [Snagit, CleanShot], domain: cleanshot.com, group: design-creative, alternatives: [ShareX/ShareX, flameshot-org/flameshot, CapSoftware/Cap]}
   - {slug: audition, name: Adobe Audition, aliases: [Audition, FL Studio, Ableton Live], domain: adobe.com, group: design-creative, alternatives: [audacity/audacity, LMMS/lmms, zrythm/zrythm, tenacityteam/tenacity]}
@@ -92,7 +92,7 @@ products:
   # storage, passwords & remote access
   - {slug: dropbox, name: Dropbox, aliases: [Google Drive, OneDrive, iCloud Drive], domain: dropbox.com, group: storage-security, alternatives: [nextcloud/server, syncthing/syncthing, owncloud/ocis, haiwen/seafile, filebrowser/filebrowser, AlistGo/alist]}
   - {slug: 1password, name: 1Password, aliases: [LastPass, Dashlane], domain: 1password.com, group: storage-security, alternatives: [bitwarden/clients, dani-garcia/vaultwarden, keepassxreboot/keepassxc, padloc/padloc]}
-  - {slug: authy, name: Authy, aliases: [Google Authenticator], domain: authy.com, group: storage-security, alternatives: [beemdevelopment/Aegis, ente/ente, 2fauth/2FAuth]}
+  - {slug: authy, name: Authy, aliases: [Google Authenticator], domain: authy.com, group: storage-security, alternatives: [beemdevelopment/Aegis, ente/ente, Bubka/2FAuth]}
   - {slug: teamviewer, name: TeamViewer, aliases: [AnyDesk], domain: teamviewer.com, group: storage-security, alternatives: [rustdesk/rustdesk, apache/guacamole-server, SunshineStream/Sunshine, moonlight-stream/moonlight-qt]}
   - {slug: idm, name: Internet Download Manager, aliases: [IDM], domain: internetdownloadmanager.com, group: storage-security, alternatives: [agalwood/Motrix, aria2/aria2, yt-dlp/yt-dlp]}
   - {slug: backblaze, name: Backblaze, aliases: [Acronis], domain: backblaze.com, group: storage-security, alternatives: [restic/restic, kopia/kopia, borgbackup/borg, duplicati/duplicati, rclone/rclone]}
@@ -100,15 +100,15 @@ products:
   - {slug: ccleaner, name: CCleaner, aliases: [CleanMyMac], domain: ccleaner.com, group: storage-security, alternatives: [bleachbit/bleachbit, alienator88/Pearcleaner, tw93/Mole]}
   # developer tools
   - {slug: postman, name: Postman, domain: postman.com, group: developer, alternatives: [usebruno/bruno, hoppscotch/hoppscotch, Kong/insomnia, requestly/requestly]}
-  - {slug: github, name: GitHub, aliases: [GitLab, Bitbucket], domain: github.com, group: developer, alternatives: [go-gitea/gitea, forgejo/forgejo, OneDev/onedev, gogs/gogs]}
+  - {slug: github, name: GitHub, aliases: [GitLab, Bitbucket], domain: github.com, group: developer, alternatives: [go-gitea/gitea, theonedev/onedev, gogs/gogs]}
   - {slug: docker-desktop, name: Docker Desktop, aliases: [OrbStack], domain: docker.com, group: developer, alternatives: [abiosoft/colima, podman-desktop/podman-desktop, rancher-sandbox/rancher-desktop, lima-vm/lima]}
   - {slug: github-copilot, name: GitHub Copilot, domain: github.com, group: developer, alternatives: [continuedev/continue, TabbyML/tabby, cline/cline, RooCodeInc/Roo-Code]}
   - {slug: cursor, name: Cursor, aliases: [Windsurf], domain: cursor.com, group: developer, alternatives: [voideditor/void, cline/cline, continuedev/continue, zed-industries/zed, RooCodeInc/Roo-Code], excluded: [FlorianBruniaux/claude-code-ultimate-guide]}
-  - {slug: claude-code, name: Claude Code, aliases: [Codex CLI, Devin], domain: anthropic.com, group: developer, alternatives: [anomalyco/opencode, All-Hands-AI/OpenHands, Aider-AI/aider, google-gemini/gemini-cli, openai/codex], excluded: [nicedreamzapp/claude-code-local]}
-  - {slug: retool, name: Retool, domain: retool.com, group: developer, alternatives: [appsmith/appsmith, ToolJet/ToolJet, Budibase/budibase, illacloud/illa-builder]}
+  - {slug: claude-code, name: Claude Code, aliases: [Codex CLI, Devin], domain: anthropic.com, group: developer, alternatives: [anomalyco/opencode, OpenHands/OpenHands, Aider-AI/aider, google-gemini/gemini-cli, openai/codex], excluded: [nicedreamzapp/claude-code-local]}
+  - {slug: retool, name: Retool, domain: retool.com, group: developer, alternatives: [appsmithorg/appsmith, ToolJet/ToolJet, Budibase/budibase, illacloud/illa-builder]}
   - {slug: lovable, name: Lovable, aliases: [Bolt.new, v0], domain: lovable.dev, group: developer, alternatives: [stackblitz-labs/bolt.diy, dyad-sh/dyad], excluded: [windmill-labs/windmill]}
   - {slug: termius, name: Termius, aliases: [SecureCRT, Xshell], domain: termius.com, group: developer, alternatives: [electerm/electerm, Eugeny/tabby, wavetermdev/waveterm]}
-  - {slug: tableplus, name: TablePlus, aliases: [Navicat, DataGrip], domain: tableplus.com, group: developer, alternatives: [dbeaver/dbeaver, beekeeper-studio/beekeeper-studio, sqlitebrowser/sqlitebrowser, Chat2DB/Chat2DB]}
+  - {slug: tableplus, name: TablePlus, aliases: [Navicat, DataGrip], domain: tableplus.com, group: developer, alternatives: [dbeaver/dbeaver, beekeeper-studio/beekeeper-studio, sqlitebrowser/sqlitebrowser, OtterMind/Chat2DB]}
   - {slug: sublime-text, name: Sublime Text, domain: sublimetext.com, group: developer, alternatives: [zed-industries/zed, lapce/lapce, VSCodium/vscodium, neovim/neovim, helix-editor/helix]}
   # cloud & backend
   - {slug: firebase, name: Firebase, domain: firebase.google.com, group: cloud-backend, alternatives: [supabase/supabase, appwrite/appwrite, pocketbase/pocketbase, nhost/nhost, parse-community/parse-server]}
@@ -132,25 +132,25 @@ products:
   - {slug: salesforce, name: Salesforce, aliases: [HubSpot CRM, Pipedrive], domain: salesforce.com, group: business, alternatives: [twentyhq/twenty, espocrm/espocrm, SuiteCRM/SuiteCRM, krayin/laravel-crm]}
   - {slug: zendesk, name: Zendesk, aliases: [Intercom, Freshdesk], domain: zendesk.com, group: business, alternatives: [chatwoot/chatwoot, zammad/zammad, freescout-help-desk/freescout, osTicket/osTicket]}
   - {slug: quickbooks, name: QuickBooks, aliases: [Xero, FreshBooks], domain: quickbooks.intuit.com, group: business, alternatives: [akaunting/akaunting, frappe/erpnext, frappe/books, invoiceninja/invoiceninja, odoo/odoo]}
-  - {slug: shopify, name: Shopify, aliases: [BigCommerce], domain: shopify.com, group: business, alternatives: [medusajs/medusa, saleor/saleor, bagisto/bagisto, vendure-ecommerce/vendure, woocommerce/woocommerce]}
+  - {slug: shopify, name: Shopify, aliases: [BigCommerce], domain: shopify.com, group: business, alternatives: [medusajs/medusa, saleor/saleor, bagisto/bagisto, vendurehq/vendure, woocommerce/woocommerce]}
   - {slug: squarespace, name: Squarespace, aliases: [Wix, Webflow], domain: squarespace.com, group: business, alternatives: [WordPress/WordPress, GrapesJS/grapesjs, payloadcms/payload, strapi/strapi]}
   - {slug: substack, name: Substack, aliases: [Medium, Beehiiv], domain: substack.com, group: business, alternatives: [TryGhost/Ghost, writefreely/writefreely, knadh/listmonk], excluded: [marclou/mailcheap]}
-  - {slug: bitly, name: Bitly, domain: bitly.com, group: business, alternatives: [dubinc/dub, shlinkio/shlink, YOURLS/YOURLS]}
+  - {slug: bitly, name: Bitly, domain: bitly.com, group: business, alternatives: [dubinc/dub.link, getshlink/shlink, YOURLS/YOURLS]}
   - {slug: linktree, name: Linktree, domain: linktr.ee, group: business, alternatives: [LinkStackOrg/LinkStack, sethcottle/littlelink]}
   - {slug: buffer, name: Buffer, aliases: [Hootsuite], domain: buffer.com, group: business, alternatives: [gitroomhq/postiz-app, inovector/mixpost]}
   - {slug: sap, name: SAP, aliases: [NetSuite, Oracle ERP], domain: sap.com, group: business, alternatives: [odoo/odoo, frappe/erpnext, Dolibarr/dolibarr, apache/ofbiz-framework]}
-  - {slug: workday, name: Workday, aliases: [BambooHR], domain: workday.com, group: business, alternatives: [frappe/hrms, orangehrm/orangehrm, horilla-opensource/horilla]}
+  - {slug: workday, name: Workday, aliases: [BambooHR], domain: workday.com, group: business, alternatives: [frappe/hrms, orangehrm/orangehrm, horilla/horilla-hr]}
   # AI apps
-  - {slug: chatgpt, name: ChatGPT, aliases: [Claude.ai, Gemini], domain: chatgpt.com, group: ai, alternatives: [open-webui/open-webui, lobehub/lobe-chat, danny-avila/LibreChat, ChatGPTNextWeb/NextChat, Mintplex-Labs/anything-llm]}
+  - {slug: chatgpt, name: ChatGPT, aliases: [Claude.ai, Gemini], domain: chatgpt.com, group: ai, alternatives: [open-webui/open-webui, lobehub/lobehub, LibreChat-AI/LibreChat, ChatGPTNextWeb/NextChat, Mintplex-Labs/anything-llm]}
   - {slug: perplexity, name: Perplexity, domain: perplexity.ai, group: ai, alternatives: [ItzCrazyKns/Vane, assafelovic/gpt-researcher, khoj-ai/khoj, searxng/searxng]}
-  - {slug: midjourney, name: Midjourney, aliases: [DALL-E], domain: midjourney.com, group: ai, alternatives: [comfyanonymous/ComfyUI, AUTOMATIC1111/stable-diffusion-webui, lllyasviel/Fooocus, invoke-ai/InvokeAI]}
+  - {slug: midjourney, name: Midjourney, aliases: [DALL-E], domain: midjourney.com, group: ai, alternatives: [Comfy-Org/ComfyUI, AUTOMATIC1111/stable-diffusion-webui, lllyasviel/Fooocus, invoke-ai/InvokeAI]}
   - {slug: elevenlabs, name: ElevenLabs, domain: elevenlabs.io, group: ai, alternatives: [fishaudio/fish-speech, coqui-ai/TTS, myshell-ai/OpenVoice, index-tts/index-tts, RVC-Boss/GPT-SoVITS]}
   - {slug: notebooklm, name: NotebookLM, domain: notebooklm.google.com, group: ai, alternatives: [lfnovo/open-notebook, souzatharsis/podcastfy, khoj-ai/khoj]}
-  - {slug: otter-ai, name: Otter.ai, aliases: [Granola, Fireflies], domain: otter.ai, group: ai, alternatives: [openai/whisper, ggml-org/whisper.cpp, SYSTRAN/faster-whisper, Zackriya-Solutions/meeting-minutes]}
+  - {slug: otter-ai, name: Otter.ai, aliases: [Granola, Fireflies], domain: otter.ai, group: ai, alternatives: [openai/whisper, ggml-org/whisper.cpp, SYSTRAN/faster-whisper, Zackriya-Solutions/meetily]}
   - {slug: openai-api, name: OpenAI API, aliases: [OpenRouter], domain: openai.com, group: ai, alternatives: [ollama/ollama, ggml-org/llama.cpp, vllm-project/vllm, BerriAI/litellm, mudler/LocalAI], excluded: [Anil-matcha/Open-Generative-AI]}
-  - {slug: microsoft-copilot, name: Microsoft Copilot, domain: copilot.microsoft.com, group: ai, alternatives: [open-webui/open-webui, Mintplex-Labs/anything-llm, janhq/jan, lobehub/lobe-chat]}
-  - {slug: openai-operator, name: OpenAI Operator, aliases: [Manus], domain: openai.com, group: ai, alternatives: [browser-use/browser-use, All-Hands-AI/OpenHands, FoundationAgents/OpenManus]}
-  - {slug: jasper, name: Jasper, aliases: [Copy.ai], domain: jasper.ai, group: ai, alternatives: [lobehub/lobe-chat, open-webui/open-webui, langgenius/dify]}
+  - {slug: microsoft-copilot, name: Microsoft Copilot, domain: copilot.microsoft.com, group: ai, alternatives: [open-webui/open-webui, Mintplex-Labs/anything-llm, janhq/jan, lobehub/lobehub]}
+  - {slug: openai-operator, name: OpenAI Operator, aliases: [Manus], domain: openai.com, group: ai, alternatives: [browser-use/browser-use, OpenHands/OpenHands, FoundationAgents/OpenManus]}
+  - {slug: jasper, name: Jasper, aliases: [Copy.ai], domain: jasper.ai, group: ai, alternatives: [lobehub/lobehub, open-webui/open-webui, langgenius/dify]}
   - {slug: character-ai, name: Character.AI, domain: character.ai, group: ai, alternatives: [SillyTavern/SillyTavern, janhq/jan]}
-  - {slug: runway, name: Runway, aliases: [Sora, Pika], domain: runwayml.com, group: ai, alternatives: [Wan-Video/Wan2.1, hpcaitech/Open-Sora, Lightricks/LTX-Video, comfyanonymous/ComfyUI]}
-  - {slug: suno, name: Suno, aliases: [Udio], domain: suno.com, group: ai, alternatives: [facebookresearch/audiocraft, ace-step/ACE-Step]}
+  - {slug: runway, name: Runway, aliases: [Sora, Pika], domain: runwayml.com, group: ai, alternatives: [Wan-Video/Wan2.1, hpcaitech/Open-Sora, Lightricks/LTX-Video, Comfy-Org/ComfyUI]}
+  - {slug: suno, name: Suno, aliases: [Udio], domain: suno.com, group: ai, alternatives: [facebookresearch/audiocraft, ACE-Music/ACE-Step]}
