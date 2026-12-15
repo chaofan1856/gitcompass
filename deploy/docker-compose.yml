@@ -1,0 +1,101 @@
+name: gitcompass
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-env: &app-env
+  RAILS_ENV: production
+  APP_HOST: ${APP_HOST:-gitcompass.org}
+  SECRET_KEY_BASE: ${SECRET_KEY_BASE:?SECRET_KEY_BASE is required}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}
+  CACHE_DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}_cache
+  QUEUE_DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}_queue
+  ADMIN_USER: ${ADMIN_USER:-admin}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  RAILS_LOG_LEVEL: ${RAILS_LOG_LEVEL:-info}
+  RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
+  WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
+  JOB_CONCURRENCY: ${JOB_CONCURRENCY:-1}
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+  CLOUDFLARE_ZONE_ID: ${CLOUDFLARE_ZONE_ID:-}
+  CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+  APP_REVISION: ${APP_REVISION:-}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gitcompass_production}
+      POSTGRES_USER: ${POSTGRES_USER:-gitcompass}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init-databases.sh:/docker-entrypoint-initdb.d/01-init-databases.sh:ro
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-gitcompass} -d $${POSTGRES_DB:-gitcompass_production}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    logging: *default-logging
+
+  web:
+    image: gitcompass-app:latest
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        APP_REVISION: ${APP_REVISION:-}
+    restart: unless-stopped
+    mem_limit: 1g
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *app-env
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-18088}:3000"
+    networks:
+      - internal
+      - egress
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/up >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+
+  jobs:
+    image: gitcompass-app:latest
+    restart: unless-stopped
+    mem_limit: 1g
+    command: ["bundle", "exec", "./bin/jobs"]
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+    environment: *app-env
+    networks:
+      - internal
+      - egress
+    logging: *default-logging
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
+    driver: bridge
+    internal: true
+  egress:
+    driver: bridge

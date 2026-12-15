@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+log/*
+tmp/*
+storage/*
+config/master.key
+config/credentials/*.key
+deploy/
+script/
+*.md

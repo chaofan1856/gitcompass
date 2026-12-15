@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate deploy scripts
+        run: |
+          bash -n deploy/deploy.sh
+          sh -n deploy/postgres/init-databases.sh
+
+      - name: Validate Docker Compose config with .env.example
+        run: docker compose --env-file .env.example -f deploy/docker-compose.yml config --quiet
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Lint (RuboCop)
+        run: bin/rubocop
+
+      - name: Security scan (Brakeman)
+        run: bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
