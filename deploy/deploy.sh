@@ -73,7 +73,15 @@ done
 compose build web
 
 echo "[deploy] Preparing databases & syncing taxonomy/alternatives..."
-compose run --rm --no-deps web ./bin/rails db:migrate:primary db:prepare gitcompass:categories gitcompass:alternatives
+if ! compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "${POSTGRES_DB}_cache" -tAc "SELECT 1 FROM pg_tables WHERE tablename = '\''solid_cache_entries'\''"' | grep -q 1; then
+  echo "[deploy] Initializing Solid Cache schema..."
+  compose run --rm --no-deps -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 web ./bin/rails db:schema:load:cache
+fi
+if ! compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "${POSTGRES_DB}_queue" -tAc "SELECT 1 FROM pg_tables WHERE tablename = '\''solid_queue_jobs'\''"' | grep -q 1; then
+  echo "[deploy] Initializing Solid Queue schema..."
+  compose run --rm --no-deps -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 web ./bin/rails db:schema:load:queue
+fi
+compose run --rm --no-deps web ./bin/rails db:migrate:primary gitcompass:categories gitcompass:alternatives
 
 echo "[deploy] Starting web and jobs..."
 compose up -d --remove-orphans web jobs
