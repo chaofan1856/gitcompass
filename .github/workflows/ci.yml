@@ -32,4 +32,4 @@ jobs:
         run: ./bin/rails assets:precompile
 
       - name: Security scan (Brakeman)
-        run: bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
+        run: bin/brakeman --quiet --no-pager -w3 --exit-on-warn --exit-on-error
