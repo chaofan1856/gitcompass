@@ -129,33 +129,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000003) do
     t.index ["day"], name: "index_repo_daily_stats_on_day", using: :brin
   end
 
-  create_table "repo_daily_stats_2026_11", primary_key: ["repository_id", "day"], options: "INHERITS (repo_daily_stats)", force: :cascade do |t|
-    t.bigint "repository_id", null: false
-    t.date "day", null: false
-    t.integer "stars", null: false
-    t.integer "forks"
-    t.integer "open_issues"
-    t.index ["day"], name: "repo_daily_stats_2026_11_day_idx", using: :brin
-  end
-
-  create_table "repo_daily_stats_2026_12", primary_key: ["repository_id", "day"], options: "INHERITS (repo_daily_stats)", force: :cascade do |t|
-    t.bigint "repository_id", null: false
-    t.date "day", null: false
-    t.integer "stars", null: false
-    t.integer "forks"
-    t.integer "open_issues"
-    t.index ["day"], name: "repo_daily_stats_2026_12_day_idx", using: :brin
-  end
-
-  create_table "repo_daily_stats_2027_01", primary_key: ["repository_id", "day"], options: "INHERITS (repo_daily_stats)", force: :cascade do |t|
-    t.bigint "repository_id", null: false
-    t.date "day", null: false
-    t.integer "stars", null: false
-    t.integer "forks"
-    t.integer "open_issues"
-    t.index ["day"], name: "repo_daily_stats_2027_01_day_idx", using: :brin
-  end
-
   create_table "repo_hourly_snapshots", primary_key: ["repository_id", "taken_at"], force: :cascade do |t|
     t.bigint "repository_id", null: false
     t.datetime "taken_at", null: false
@@ -258,9 +231,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000003) do
   add_foreign_key "repo_categories", "categories", on_delete: :cascade
   add_foreign_key "repo_categories", "repositories", on_delete: :cascade
   add_foreign_key "repo_daily_stats", "repositories", name: "repo_daily_stats_repository_id_fkey", on_delete: :cascade
-  add_foreign_key "repo_daily_stats_2026_11", "repositories", name: "repo_daily_stats_repository_id_fkey", on_delete: :cascade
-  add_foreign_key "repo_daily_stats_2026_12", "repositories", name: "repo_daily_stats_repository_id_fkey", on_delete: :cascade
-  add_foreign_key "repo_daily_stats_2027_01", "repositories", name: "repo_daily_stats_repository_id_fkey", on_delete: :cascade
   add_foreign_key "repo_hourly_snapshots", "repositories", on_delete: :cascade
   add_foreign_key "repo_translations", "repositories", on_delete: :cascade
   add_foreign_key "repositories", "categories", column: "primary_category_id"

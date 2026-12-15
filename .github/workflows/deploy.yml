@@ -43,9 +43,17 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           PORT="${DEPLOY_PORT:-22}"
-          ssh -i ~/.ssh/deploy_key -p "$PORT" \
-            -o StrictHostKeyChecking=accept-new \
-            -o ConnectTimeout=20 \
-            -o BatchMode=yes \
-            "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "bash /opt/gitcompass/deploy/deploy.sh"
+          for attempt in 1 2 3; do
+            ssh -i ~/.ssh/deploy_key -p "$PORT" \
+              -o StrictHostKeyChecking=accept-new \
+              -o ConnectTimeout=25 \
+              -o BatchMode=yes \
+              "${DEPLOY_USER}@${DEPLOY_HOST}" \
+              "bash /opt/gitcompass/deploy/deploy.sh" && exit 0
+            code=$?
+            if [ "$code" -ne 255 ] || [ "$attempt" -eq 3 ]; then
+              exit "$code"
+            fi
+            echo "SSH connection failed (exit 255), retrying ($attempt/3)..."
+            sleep 5
+          done
