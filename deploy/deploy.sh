@@ -73,7 +73,7 @@ done
 compose build web
 
 echo "[deploy] Preparing databases & syncing taxonomy/alternatives..."
-compose run --rm --no-deps web ./bin/rails db:prepare gitcompass:categories gitcompass:alternatives
+compose run --rm --no-deps web ./bin/rails db:migrate:primary db:prepare gitcompass:categories gitcompass:alternatives
 
 echo "[deploy] Starting web and jobs..."
 compose up -d --remove-orphans web jobs
