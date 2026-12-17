@@ -1,7 +1,8 @@
 module Admin
   # The admin is for the site owner, so it is in Chinese and is never cached or indexed.
   #
-  # Sign-in: a single admin token (ADMIN_TOKEN in .env, or credentials admin.token) typed on
+  # Sign-in: a single admin token (ADMIN_TOKEN in .env, or credentials admin.token; ADMIN_PASSWORD
+  # from older setups also works) typed on
   # /admin/login. The browser keeps an encrypted cookie for 30 days; changing the token signs
   # every browser out. With no token configured the admin answers 404.
   class BaseController < ActionController::Base
@@ -27,7 +28,8 @@ module Admin
     helper_method :signed_in?
 
     def self.admin_token
-      ENV["ADMIN_TOKEN"].presence || Rails.application.credentials.dig(:admin, :token).presence
+      ENV["ADMIN_TOKEN"].presence || Rails.application.credentials.dig(:admin, :token).presence ||
+        ENV["ADMIN_PASSWORD"].presence # older setups: the former basic-auth password works as the token
     end
 
     # Stored in the cookie instead of the token itself.

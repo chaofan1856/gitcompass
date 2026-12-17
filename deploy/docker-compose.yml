@@ -13,7 +13,7 @@ x-app-env: &app-env
   DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}
   CACHE_DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}_cache
   QUEUE_DATABASE_URL: postgresql://${POSTGRES_USER:-gitcompass}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-gitcompass_production}_queue
-  ADMIN_USER: ${ADMIN_USER:-admin}
+  ADMIN_TOKEN: ${ADMIN_TOKEN:-}
   ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
   RAILS_LOG_LEVEL: ${RAILS_LOG_LEVEL:-info}
   RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
