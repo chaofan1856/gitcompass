@@ -31,7 +31,7 @@ Rails.application.routes.draw do
     end
     resources :products, except: %i[show]
     resources :product_groups, only: %i[edit update]
-    resources :repositories, only: %i[index create edit update] do
+    resources :repositories, only: %i[index create edit update], constraints: { id: %r{[^/]+(?:/[^/]+)?} } do
       member do
         patch :categories
         post :unlock

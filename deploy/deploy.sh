@@ -81,7 +81,7 @@ if ! compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "${POSTGRES_DB}_queue
   echo "[deploy] Initializing Solid Queue schema..."
   compose run --rm --no-deps -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 web ./bin/rails db:schema:load:queue
 fi
-compose run --rm --no-deps web ./bin/rails db:migrate:primary gitcompass:categories gitcompass:alternatives
+compose run --rm --no-deps web ./bin/rails db:migrate gitcompass:categories gitcompass:alternatives
 
 echo "[deploy] Starting web and jobs..."
 compose up -d --remove-orphans web jobs
@@ -99,7 +99,7 @@ done
 if [[ "$HEALTH_OK" != "1" ]]; then
   echo "ERROR: /up healthcheck timed out." >&2
   compose logs --tail=80 web >&2 || true
-  exit 1
+  false # fires the ERR trap, which rolls back (a plain `exit` would not)
 fi
 
 echo "[deploy] Smoke checking https://${APP_HOST}/ via loopback..."

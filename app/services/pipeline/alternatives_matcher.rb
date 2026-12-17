@@ -42,6 +42,8 @@ module Pipeline
       names = Product.visible.pluck(:curated).flatten.uniq
       have = Repository.where("lower(full_name) IN (?)", names.map(&:downcase)).pluck(:full_name).map(&:downcase)
       missing = names.reject { have.include?(_1.downcase) }
+      # Rotate by hour, so names that keep failing (gone from GitHub) cannot hold every slot.
+      missing = missing.rotate((Time.current.to_i / 3600) * limit) if limit && missing.size > limit
       limit ? missing.first(limit) : missing
     end
 

@@ -9,7 +9,7 @@ class SeoController < ApplicationController
       User-agent: *
       Allow: /
       Disallow: /search
-      Disallow: /*/search
+      #{SiteLocales::PREFIXED.map { "Disallow: /#{_1}/search" }.join("\n")}
       Disallow: /admin
 
       # AI crawlers (answer engines): explicitly allowed.

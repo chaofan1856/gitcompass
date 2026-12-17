@@ -1,7 +1,9 @@
 # Hourly: refresh repositories from GitHub, then recompute everything pages read.
 class SyncJob < ApplicationJob
   queue_as :pipeline
-  limits_concurrency to: 1, key: "sync", duration: 2.hours
+  # A run slowed by rate-limit sleeps can take over an hour; the lock must outlast it,
+  # or a second discovery would start on the same search quota.
+  limits_concurrency to: 1, key: "sync", duration: 6.hours
 
   def perform(discover: true)
     Github::Discovery.new.run if discover

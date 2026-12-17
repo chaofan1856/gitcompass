@@ -6,7 +6,7 @@
   <span class="adlbl"><%= t("ads.label") %></span>
   <% if placement == "site" %><button class="adclose" type="button" data-ad-close aria-label="<%= t("ads.close") %>">×</button><% end %>
   <% ads.each do |ad| %>
-    <a class="adx" href="<%= ad_click_path(ad) %>" target="_blank" rel="sponsored nofollow noopener" data-w="<%= ad.weight %>" data-id="<%= ad.id %>" hidden>
+    <a class="adx" href="<%= ad_click_path(ad, locale: nil) %>" target="_blank" rel="sponsored nofollow noopener" data-w="<%= ad.weight %>" data-id="<%= ad.id %>" hidden>
       <% if ad.image_url.present? %><img src="<%= ad.image_url %>" alt="" loading="lazy" referrerpolicy="no-referrer"><% end %>
       <div><b><%= ad.title %></b><% if ad.body.present? %><p><%= ad.body %></p><% end %></div>
       <% if ad.cta.present? %><span class="cta"><span><%= ad.cta %></span><%= icon("arrow") %></span><% end %>

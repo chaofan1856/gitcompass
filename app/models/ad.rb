@@ -1,7 +1,7 @@
 # A sponsored message. Pages are cached for everyone, so every eligible ad is rendered and
 # the browser shows one at random (weighted); see application.js.
 class Ad < ApplicationRecord
-  PLACEMENTS = { "site" => "全站固定（每个页面右下角 / 手机底部）", "repo" => "项目详情页（介绍右侧）" }.freeze
+  PLACEMENTS = { "site" => "全站固定（每个页面菜单下方）", "repo" => "项目详情页（介绍右侧）" }.freeze
 
   validates :title, presence: true, length: { maximum: 80 }
   validates :body, length: { maximum: 200 }
@@ -16,7 +16,7 @@ class Ad < ApplicationRecord
   }
 
   def self.for(placement, locale)
-    Rails.cache.fetch(["ads", placement, locale, maximum(:updated_at), Date.current], expires_in: 1.hour) do
+    Rails.cache.fetch(["ads", placement, locale, maximum(:updated_at), count, Date.current], expires_in: 1.hour) do
       live.where("? = ANY(placements)", placement).where("locales = '{}' OR ? = ANY(locales)", locale.to_s).order(:id).to_a
     end
   end

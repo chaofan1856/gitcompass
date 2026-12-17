@@ -92,7 +92,8 @@ module Ai
       repo.update_columns(summary_attempted_at: Time.current)
       readme = @github.readme(repo.full_name).to_s
       digest = Digest::SHA256.hexdigest(readme)[0, 16]
-      return false if repo.readme_digest == digest && repo.translations.exists?
+      # Unchanged README and every site language present: nothing to do.
+      return false if repo.readme_digest == digest && repo.translations.distinct.count(:locale) >= SiteLocales::ALL.size
 
       message = @client.beta.messages.create(
         model: MODEL,

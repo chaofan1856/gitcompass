@@ -71,6 +71,7 @@ module Github
     end
 
     def upsert(items)
+      items = items.uniq { _1["id"] } # a repeated row would make upsert_all fail the whole page
       return if items.empty?
       now = Time.current
       rows = items.map { |it| self.class.attributes_from(it, now) }

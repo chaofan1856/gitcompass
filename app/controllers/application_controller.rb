@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern, block: -> { } # never block, just a hint for Rails
 
   around_action :switch_locale
+  before_action :reject_null_bytes
   after_action :drop_session_cookie
 
   helper_method :data_version, :alternate_urls
@@ -15,6 +16,18 @@ class ApplicationController < ActionController::Base
     locale = request.path_parameters[:locale].to_s
     locale = "en" unless SiteLocales::ALL.include?(locale)
     I18n.with_locale(locale, &action)
+  end
+
+  # Postgres refuses strings with NUL in them; such a URL can only be junk, so 404 it
+  # instead of letting the query raise.
+  def reject_null_bytes
+    not_found if request.fullpath.match?(/%00|\0/i)
+  end
+
+  # Pages that also exist as Markdown are chosen by the .md suffix alone, never by the
+  # Accept header: the CDN keeps one copy per URL.
+  def format_from_suffix!
+    request.format = params[:format] == "md" ? :md : :html
   end
 
   def default_url_options
@@ -49,6 +62,6 @@ class ApplicationController < ActionController::Base
   end
 
   def not_found
-    render "pages/not_found", status: :not_found
+    render "pages/not_found", status: :not_found, formats: :html, content_type: "text/html"
   end
 end

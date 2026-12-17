@@ -6,6 +6,7 @@ module Github
   # with GITHUB_TOKEN it gets 30 searches/minute and the GraphQL API.
   class Client
     class Error < StandardError; end
+    class NotFound < Error; end
     class RateLimited < Error
       attr_reader :reset_at
       def initialize(reset_at) = (@reset_at = reset_at; super("rate limited until #{reset_at}"))
@@ -13,9 +14,15 @@ module Github
 
     API = URI("https://api.github.com")
     MAX_WAIT = 90 # seconds we are willing to sleep for a search rate-limit window
+    # Transient failures worth a retry; after that they become Error, which callers rescue.
+    NETWORK_ERRORS = [Net::OpenTimeout, Net::ReadTimeout, Net::WriteTimeout, SocketError, EOFError, IOError,
+                      OpenSSL::SSL::SSLError, Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EHOSTUNREACH,
+                      Errno::ENETUNREACH, Errno::ETIMEDOUT, Errno::EPIPE].freeze
 
-    def initialize(token: ENV["GITHUB_TOKEN"].presence, logger: Rails.logger)
+    # timeouts: [open, read] seconds; keep them short where a visitor is waiting.
+    def initialize(token: ENV["GITHUB_TOKEN"].presence, logger: Rails.logger, timeouts: [10, 30])
       @token = token
+      @open_timeout, @read_timeout = timeouts
       @logger = logger
       @last_search_at = nil
     end
@@ -31,7 +38,11 @@ module Github
     def graphql(query, variables = {})
       raise Error, "GraphQL needs GITHUB_TOKEN" unless token?
       body = request(Net::HTTP::Post, "/graphql", body: { query: query, variables: variables }.to_json)
-      raise Error, body["errors"].map { |e| e["message"] }.join("; ") if body["errors"].present? && body["data"].nil?
+      if body["errors"].present? && body["data"].nil?
+        # GitHub answers an exhausted GraphQL quota with 200 and RATE_LIMITED, not 403.
+        raise RateLimited.new(Time.current + 1.hour) if body["errors"].any? { _1["type"] == "RATE_LIMITED" }
+        raise Error, body["errors"].map { |e| e["message"] }.join("; ")
+      end
       body["data"]
     end
 
@@ -39,10 +50,16 @@ module Github
     # Repository metadata; GitHub follows renames and transfers, so an old name
     # returns the repository under its current name. nil when it does not exist.
     def repository(full_name)
-      # attempt: 4 = no sleeping or retries: this runs inside web requests.
-      request(Net::HTTP::Get, "/repos/#{full_name}", attempt: 4)
+      repository!(full_name)
     rescue Error
       nil
+    end
+
+    # Like #repository, but raises NotFound when GitHub has no such repository and
+    # Error for anything temporary (rate limit, network), so callers can tell them apart.
+    def repository!(full_name)
+      # attempt: 4 = no sleeping or retries: this runs inside web requests.
+      request(Net::HTTP::Get, "/repos/#{full_name}", attempt: 4)
     end
 
     def readme(full_name)
@@ -53,7 +70,7 @@ module Github
         raise Error, "readme #{full_name}: HTTP #{res.code}" unless res.is_a?(Net::HTTPNotFound)
       end
       nil # the project really has no README
-    rescue Net::OpenTimeout, Net::ReadTimeout, SocketError, OpenSSL::SSL::SSLError, Errno::ECONNRESET => e
+    rescue *NETWORK_ERRORS => e
       raise Error, "readme #{full_name}: #{e.class}"
     end
 
@@ -81,7 +98,7 @@ module Github
       req["Content-Type"] = "application/json" if body
       req.body = body if body
 
-      res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) { |h| h.request(req) }
+      res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: @open_timeout, read_timeout: @read_timeout) { |h| h.request(req) }
       case res.code.to_i
       when 200..299 then JSON.parse(res.body)
       when 301, 302, 307, 308 # renamed or transferred repository
@@ -101,11 +118,12 @@ module Github
         raise Error, "GitHub #{res.code}" if attempt > 3
         sleep(2**attempt)
         request(klass, path, body: body, attempt: attempt + 1)
+      when 404, 451 then raise NotFound, "GitHub #{res.code}: #{path}"
       else
         raise Error, "GitHub #{res.code}: #{res.body.to_s[0, 200]}"
       end
-    rescue Net::OpenTimeout, Net::ReadTimeout, Errno::ECONNRESET => e
-      raise Error, e.message if attempt > 3
+    rescue *NETWORK_ERRORS, JSON::ParserError => e
+      raise Error, "#{e.class}: #{e.message}" if attempt > 3
       sleep(2**attempt)
       request(klass, path, body: body, attempt: attempt + 1)
     end

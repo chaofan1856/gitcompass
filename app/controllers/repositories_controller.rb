@@ -1,5 +1,6 @@
 class RepositoriesController < ApplicationController
   def show
+    format_from_suffix!
     @repo = Repository.includes(:translations, :primary_category, :categories)
                       .find_by("lower(full_name) = ?", "#{params[:owner]}/#{params[:name]}".downcase)
     @repo ||= Repository.find_by_name_or_moved("#{params[:owner]}/#{params[:name]}")

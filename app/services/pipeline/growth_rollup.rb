@@ -61,6 +61,16 @@ module Pipeline
           history_days = (w.last_day - w.first_day)
         FROM w WHERE r.id = w.repository_id
       SQL
+      # Repositories that discovery no longer refreshes (archived, deleted, under the star
+      # threshold) would otherwise keep their last growth figures forever.
+      conn.execute(<<~SQL)
+        UPDATE repositories SET stars_1d = 0
+        WHERE stars_1d <> 0 AND (synced_at IS NULL OR synced_at < now() - interval '2 days')
+      SQL
+      conn.execute(<<~SQL)
+        UPDATE repositories SET stars_7d = 0, stars_30d = 0, forks_7d = 0
+        WHERE (stars_7d <> 0 OR stars_30d <> 0 OR forks_7d <> 0) AND (synced_at IS NULL OR synced_at < now() - interval '7 days')
+      SQL
       # The "today" board can never exceed the weekly figure.
       conn.execute("UPDATE repositories SET stars_7d = stars_1d WHERE stars_1d > stars_7d")
       conn.execute("UPDATE repositories SET stars_30d = stars_7d WHERE stars_7d > stars_30d")

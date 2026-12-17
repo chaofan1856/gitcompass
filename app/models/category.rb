@@ -2,6 +2,7 @@ class Category < ApplicationRecord
   belongs_to :parent, class_name: "Category", optional: true
   has_many :children, -> { order(:position) }, class_name: "Category", foreign_key: :parent_id, dependent: :nullify
   has_many :repo_categories, dependent: :delete_all
+  has_many :primary_repositories, class_name: "Repository", foreign_key: :primary_category_id, dependent: :nullify
   has_many :repositories, through: :repo_categories
   has_many :daily_stats, class_name: "CategoryDailyStat", dependent: :delete_all
 
