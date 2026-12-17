@@ -3,6 +3,7 @@ zh:
     tagline: "发现 GitHub 上的优质开源项目"
     description: "GitHub 热门仓库、开源项目质量评分与分类导航，每小时更新，支持 10 种语言。"
   nav:
+    more: "更多"
     skip: "跳到正文"
     main: "主导航"
     language: "语言"

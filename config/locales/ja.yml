@@ -3,6 +3,7 @@ ja:
     tagline: "GitHub の優れたオープンソースを見つける"
     description: "GitHub のトレンドリポジトリ、オープンソースプロジェクトの品質スコアとカテゴリ。毎時更新、10 言語対応。"
   nav:
+    more: "その他"
     skip: "本文へスキップ"
     main: "メインメニュー"
     language: "言語"

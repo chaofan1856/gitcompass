@@ -1,0 +1,11 @@
+<% content_for :title, "登录" %>
+<div class="card login">
+  <h1 style="margin-top:0">后台登录</h1>
+  <p class="mut sm">输入管理员令牌（保存在项目目录的 .env 文件里，ADMIN_TOKEN 那一行）。登录后这台浏览器 30 天内不用再输入。</p>
+  <%= form_with url: admin_login_path, method: :post do %>
+    <%= hidden_field_tag :return_to, params[:return_to] %>
+    <label for="token">令牌</label>
+    <%= password_field_tag :token, nil, id: "token", required: true, autofocus: true, autocomplete: "current-password" %>
+    <div class="bar" style="margin-top:12px"><button class="p" type="submit">登录</button></div>
+  <% end %>
+</div>

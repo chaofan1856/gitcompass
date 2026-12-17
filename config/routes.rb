@@ -19,6 +19,9 @@ Rails.application.routes.draw do
   # Manual maintenance of every piece of stored data (HTTP basic auth, never cached).
   namespace :admin do
     root "dashboard#index"
+    get "login" => "sessions#new", as: :login
+    post "login" => "sessions#create"
+    delete "logout" => "sessions#destroy", as: :logout
     post "recompute" => "dashboard#recompute", as: :recompute
     resources :categories, except: %i[show] do
       get :export, on: :collection

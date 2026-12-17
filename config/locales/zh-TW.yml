@@ -3,6 +3,7 @@ zh-TW:
     tagline: "發現 GitHub 上的優質開源專案"
     description: "GitHub 熱門儲存庫、開源專案品質評分與分類導覽，每小時更新，支援 10 種語言。"
   nav:
+    more: "更多"
     skip: "跳到主要內容"
     main: "主選單"
     language: "語言"

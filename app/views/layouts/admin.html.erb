@@ -37,12 +37,14 @@
     .err{color:var(--red);font-size:13px}
     .pager{display:flex;gap:10px;margin-top:12px;align-items:center}
     details summary{cursor:pointer;font-weight:600}
+    .linkbtn{background:none;border:0;padding:0;color:var(--mut);font:inherit;cursor:pointer}.linkbtn:hover{color:var(--red)}
+    .login{max-width:380px;margin:12vh auto 0}.login input{width:100%;font-size:16px;padding:8px 10px;letter-spacing:.02em}
   </style>
 </head>
 <body>
   <header><div class="in">
     <b>🧭 GitCompass 后台</b>
-    <nav>
+    <% if signed_in? %><nav>
       <% here = request.path %>
       <a href="<%= admin_root_path %>" <%= "aria-current=page" if here == admin_root_path %>>概览</a>
       <a href="<%= admin_categories_path %>" <%= "aria-current=page" if here.start_with?(admin_categories_path) %>>分类</a>
@@ -50,7 +52,8 @@
       <a href="<%= admin_products_path %>" <%= "aria-current=page" if here.start_with?(admin_products_path) || here.start_with?("/admin/product_groups") %>>开源替代</a>
       <a href="<%= admin_ads_path %>" <%= "aria-current=page" if here.start_with?(admin_ads_path) %>>广告</a>
       <a href="<%= root_path %>" target="_blank" rel="noopener">查看网站 ↗</a>
-    </nav>
+      <%= button_to "退出", admin_logout_path, method: :delete, class: "linkbtn", form: { style: "display:inline" } %>
+    </nav><% end %>
   </div></header>
   <main>
     <% if notice %><div class="flash n"><%= notice %></div><% end %>

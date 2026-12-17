@@ -106,7 +106,8 @@ document.addEventListener("pointermove", e => {
   el.style.setProperty("--my", `${e.clientY - r.top}px`)
 }, { passive: true })
 
-// Close the language menu when tapping elsewhere (mobile). Registered once.
-document.addEventListener("click", e => { const d = document.querySelector("details.lang[open]"); if (d && !d.contains(e.target)) d.open = false })
+// Close the language and "more" menus when clicking elsewhere or pressing Escape. Registered once.
+document.addEventListener("click", e => document.querySelectorAll("details.lang[open], details.navmore[open]").forEach(d => { if (!d.contains(e.target)) d.open = false }))
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll("details.lang[open], details.navmore[open]").forEach(d => { d.open = false }) })
 
 document.addEventListener("turbo:load", wire)

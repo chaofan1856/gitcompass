@@ -3,6 +3,7 @@ fr:
     tagline: "Trouvez de bons projets open source sur GitHub"
     description: "Dépôts GitHub en tendance, notes de qualité et catégories de projets open source. Mis à jour toutes les heures, en 10 langues."
   nav:
+    more: "Plus"
     skip: "Aller au contenu"
     main: "Menu principal"
     language: "Langue"

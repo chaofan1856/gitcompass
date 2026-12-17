@@ -18,7 +18,7 @@ bin/jobs                         # hourly sync, compute and AI summaries
 |---|---|
 | `GITHUB_TOKEN` | Higher GitHub API limits and the 30-day star-history backfill |
 | `ANTHROPIC_API_KEY` | AI descriptions in 10 languages, plus an AI category pick |
-| `ADMIN_PASSWORD` (and optional `ADMIN_USER`, default `admin`) | Sign-in for `/admin`. Without it the admin only opens for local requests in development and returns 404 elsewhere |
+| `ADMIN_TOKEN` | Token typed on `/admin/login` (the browser then stays signed in for 30 days; changing it signs everyone out). Without it `/admin` returns 404. Generate one with `ruby -rsecurerandom -e 'puts SecureRandom.alphanumeric(32)'` |
 | `APP_HOST` | Production host name (default `gitcompass.dev`) |
 | `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN` | Purge the CDN after data changes |
 

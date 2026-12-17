@@ -85,16 +85,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .lang li a[aria-current=true]{font-weight:700;color:var(--link)}
 .hsearch{display:none}
 .nav-row{border-top:1px solid var(--line)}
-.nav-row .nav{padding-top:6px;padding-bottom:6px}
-@media(min-width:1280px){
+.nav-row .nav{padding-top:6px;padding-bottom:6px;overflow:visible}
+@media(min-width:1024px){
   .nav-row{display:none}
-  .hdr .nav.desk{display:flex;flex:0 1 auto;min-width:0}
-  .hdr .nav.desk a:last-child{display:none} /* ranking method: in the footer */
+  .hdr .nav.desk{display:flex;flex:0 1 auto;min-width:0;overflow:visible}
+}
+@media(max-width:1023px){.hdr .nav.desk{display:none}}
+@media(min-width:1280px){
   .hsearch{display:block;flex:1 1 240px;min-width:100px;max-width:280px}
   [data-mobile-only]{display:none}
 }
-@media(max-width:1279px){.hdr .nav.desk{display:none}}
-.hdr .nav.desk .nav-search{display:none}
+/* "more" menu */
+.navmore{position:relative}
+.navmore summary{list-style:none;display:inline-flex;align-items:center;gap:5px;color:var(--mut);padding:7px 11px;border-radius:10px;white-space:nowrap;font-size:14px;font-weight:550;cursor:pointer;transition:color .2s,background .2s;user-select:none}
+.navmore summary::-webkit-details-marker{display:none}
+.navmore summary:hover,.navmore[open] summary{background:var(--bg3);color:var(--ink)}
+.navmore summary[aria-current=page]{color:var(--ink)}
+.navmore .caret{width:12px;height:12px;transition:transform .2s var(--ease)}
+.navmore[open] .caret{transform:rotate(180deg)}
+.navmenu{position:absolute;left:0;top:calc(100% + 6px);min-width:190px;padding:6px;display:grid;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);z-index:30;animation:fadeUp .18s var(--ease)}
+.nav .navmenu a{display:flex;padding:9px 11px}
 @media(max-width:1439px){.lang .lbl{display:none}}
 .hsearch input,.search input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);padding:0 12px;font-size:16px;transition:border-color .2s,box-shadow .2s}
 .hsearch input:focus{outline:none;border-color:color-mix(in srgb,var(--acc) 70%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}

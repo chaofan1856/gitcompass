@@ -3,6 +3,7 @@ ko:
     tagline: "GitHub의 좋은 오픈소스 프로젝트 찾기"
     description: "GitHub 트렌딩 저장소, 오픈소스 프로젝트 품질 점수와 카테고리. 매시간 업데이트, 10개 언어 지원."
   nav:
+    more: "더보기"
     skip: "본문으로 건너뛰기"
     main: "주 메뉴"
     language: "언어"

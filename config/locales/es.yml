@@ -3,6 +3,7 @@ es:
     tagline: "Encuentra buenos proyectos de código abierto en GitHub"
     description: "Repositorios en tendencia de GitHub, puntuaciones de calidad y categorías de proyectos de código abierto. Actualizado cada hora, en 10 idiomas."
   nav:
+    more: "Más"
     skip: "Ir al contenido"
     main: "Principal"
     language: "Idioma"

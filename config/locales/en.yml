@@ -3,6 +3,7 @@ en:
     tagline: "Find great open-source projects on GitHub"
     description: "Trending GitHub repositories, quality scores and categories for open-source projects — updated hourly, in 10 languages."
   nav:
+    more: "More"
     skip: "Skip to content"
     main: "Main"
     language: "Language"
