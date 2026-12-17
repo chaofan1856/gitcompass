@@ -49,10 +49,8 @@ function showAds() {
     all.forEach(a => a !== pick && a.remove())
     pick.hidden = false
     slot.hidden = false
-    if (site) document.body.classList.add("has-ad")
     slot.querySelector("[data-ad-close]")?.addEventListener("click", () => {
       try { sessionStorage.setItem("ad-closed", "1") } catch (e) {}
-      document.body.classList.remove("has-ad")
       slot.remove()
     })
   })

@@ -9,14 +9,14 @@
     <a class="adx" href="<%= ad_click_path(ad) %>" target="_blank" rel="sponsored nofollow noopener" data-w="<%= ad.weight %>" data-id="<%= ad.id %>" hidden>
       <% if ad.image_url.present? %><img src="<%= ad.image_url %>" alt="" loading="lazy" referrerpolicy="no-referrer"><% end %>
       <div><b><%= ad.title %></b><% if ad.body.present? %><p><%= ad.body %></p><% end %></div>
-      <% if ad.cta.present? %><span class="cta"><%= ad.cta %></span><% end %>
+      <% if ad.cta.present? %><span class="cta"><span><%= ad.cta %></span><%= icon("arrow") %></span><% end %>
     </a>
   <% end %>
   <% if ads.empty? %>
     <a class="adx house" href="<%= advertise_path %>" data-w="1" data-id="house" hidden>
       <span class="hicon"><%= icon("megaphone") %></span>
       <div><b><%= t("ads.house_title") %></b><p><%= t("ads.house_body") %></p></div>
-      <span class="cta"><%= t("ads.house_cta") %></span>
+      <span class="cta"><span><%= t("ads.house_cta") %></span><%= icon("arrow") %></span>
     </a>
   <% end %>
 <% end %>
