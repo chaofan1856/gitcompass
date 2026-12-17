@@ -3,12 +3,13 @@
 <a href="<%= trending_path(period: "day") %>" <%= 'aria-current=page' if here.include?("/trending") && !fresh %>><%= icon("flame") %><span><%= t("nav.trending") %></span></a>
 <a href="<%= categories_path %>" <%= 'aria-current=page' if here.include?("/categories") || here.include?("/c/") %>><%= icon("grid") %><span><%= t("nav.categories") %></span></a>
 <a href="<%= alternatives_path %>" <%= 'aria-current=page' if here.include?("/alternatives") %>><%= icon("shuffle") %><span><%= t("alternatives.nav") %></span></a>
-<% unless tabbar %><a href="<%= compare_path %>" <%= 'aria-current=page' if here.include?("/compare") %>><%= icon("compare") %><span><%= t("nav.compare") %></span></a><% end %>
-<a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>><%= icon("chart") %><span><%= t("nav.stats") %></span></a>
 <% if tabbar %>
+  <a href="<%= stats_path %>" <%= 'aria-current=page' if here.include?("/stats") %>><%= icon("chart") %><span><%= t("nav.stats") %></span></a>
   <a href="<%= search_path %>" <%= 'aria-current=page' if here.include?("/search") %>><%= icon("search") %><span><%= t("nav.search") %></span></a>
 <% else %>
   <% more = [
+       [compare_path, "compare", t("nav.compare"), here.include?("/compare")],
+       [stats_path, "chart", t("nav.stats"), here.include?("/stats")],
        [trending_path(period: "week", new: 1), "sprout", t("nav.new"), fresh],
        [ranking_method_path, "award", t("nav.method"), here.include?("/about/ranking")],
        [advertise_path, "megaphone", t("advertise.nav"), here.include?("/advertise")],
