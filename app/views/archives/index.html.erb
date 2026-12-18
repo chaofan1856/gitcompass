@@ -1,0 +1,24 @@
+<% content_for :title, t("archive.index_title") %>
+<% content_for :description, t("archive.index_meta") %>
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="<%= trending_path(period: "day") %>"><%= t("nav.trending") %></a> / <span><%= t("archive.nav") %></span>
+</nav>
+<h1><%= t("archive.index_title") %></h1>
+<p class="mut sm"><%= t("archive.index_intro") %></p>
+<% if @months.empty? %>
+  <div class="note"><%= t("archive.none") %></div>
+<% else %>
+  <div class="archive-grid">
+    <% @months.each do |m| %>
+      <a class="box archive-card" href="<%= trending_month_path(month: m.to_param) %>">
+        <span class="archive-when"><%= month_label(m.start) %><% unless m.finished? %> <span class="badge b-new"><%= t("archive.live") %></span><% end %></span>
+        <ol>
+          <% m.entries.first(3).each do |e| %>
+            <li><span class="nm"><%= e.repository.full_name %></span><b class="up">+<%= compact_number(e.gained) %></b></li>
+          <% end %>
+        </ol>
+        <span class="xs mut"><%= t("archive.card_total", stars: compact_number(m.total_gained)) %></span>
+      </a>
+    <% end %>
+  </div>
+<% end %>

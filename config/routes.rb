@@ -44,6 +44,8 @@ Rails.application.routes.draw do
   scope "(:locale)", locale: /#{SiteLocales::PREFIXED.map { Regexp.escape(_1) }.join('|')}/ do
     root "home#index"
     get "trending(/:period)" => "trending#index", as: :trending, constraints: { period: /day|week|month/ }
+    get "trending/archive" => "archives#index", as: :trending_archive
+    get "trending/:month" => "archives#show", as: :trending_month, constraints: { month: /\d{4}-\d{2}/ }
     get "trending/:period/feed.xml" => "trending#feed", as: :trending_feed, format: false,
         constraints: { period: /day|week|month/ }
     get "categories" => "categories#index", as: :categories

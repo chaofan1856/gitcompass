@@ -28,7 +28,7 @@
     <% @languages.each do |l| %><option value="<%= l.downcase %>" <%= "selected" if @language == l.downcase %>><%= l %></option><% end %>
   </select>
   <noscript><button class="btn" type="submit"><%= t("trending.apply") %></button></noscript>
-  <span class="xs mut" style="margin-left:auto"><% if @snapshot_on %><%= t("trending.snapshot", date: l(@snapshot_on, format: :long)) %> · <% end %><a href="<%= trending_feed_path(period: @period) %>">RSS</a></span>
+  <span class="xs mut" style="margin-left:auto"><% if @snapshot_on %><%= t("trending.snapshot", date: l(@snapshot_on, format: :long)) %> · <% end %><a href="<%= trending_archive_path %>"><%= t("archive.nav") %></a> · <a href="<%= trending_feed_path(period: @period) %>">RSS</a></span>
 </form>
 
 <% if @entries.any? %>

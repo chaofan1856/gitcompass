@@ -1,0 +1,30 @@
+<% m = @month; label = month_label(m.start); top = m.entries.first %>
+<% title = t("archive.title", month: label) %>
+<% content_for :title, title %>
+<% content_for :description, t("archive.meta", month: label, top: m.entries.first(3).map { _1.repository.full_name }.join(", ")) %>
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="<%= trending_path(period: "day") %>"><%= t("nav.trending") %></a> / <a href="<%= trending_archive_path %>"><%= t("archive.nav") %></a> / <span><%= label %></span>
+</nav>
+<h1><%= title %></h1>
+<div class="archive-intro">
+  <p><%= t("archive.intro", month: label, count: m.entries.size, stars: number_with_delimiter(m.total_gained), top: top.repository.full_name, gain: number_with_delimiter(top.gained)) %>
+  <% langs = m.entries.filter_map { _1.repository.language }.tally.max_by(3) { _2 } %>
+  <% if langs.any? %><%= t("archive.langs", list: langs.map { |l, n| "#{l} (#{n})" }.join(t("archive.sep"))) %><% end %>
+  <% fresh = m.entries.count { (c = _1.repository.gh_created_at) && c.to_date >= m.start && c.to_date <= m.start.end_of_month } %>
+  <% if fresh.positive? %><%= t("archive.fresh", count: fresh) %><% end %></p>
+  <% unless m.finished? %><p class="note"><%= t("archive.running", date: l(m.as_of, format: :long)) %></p><% end %>
+  <% if m.covered_from > m.start %><p class="xs mut"><%= t("archive.coverage", date: l(m.covered_from, format: :long)) %></p><% end %>
+</div>
+<nav class="tabs archive-nav" aria-label="<%= t("archive.nav") %>">
+  <% if @older %><a href="<%= trending_month_path(month: @older.strftime("%Y-%m")) %>" rel="prev">← <%= month_label(@older) %></a><% end %>
+  <a href="<%= trending_archive_path %>"><%= t("archive.all") %></a>
+  <% if @newer %><a href="<%= trending_month_path(month: @newer.strftime("%Y-%m")) %>" rel="next"><%= month_label(@newer) %> →</a><% end %>
+</nav>
+<div class="row rowhead"><span>#</span><span><%= t("trending.project") %></span><span style="text-align:right"><%= t("archive.gained") %></span><span><%= label %></span></div>
+<ol class="rows">
+  <% m.entries.each do |e| %>
+    <%= render "shared/repo_row", repo: e.repository, rank: e.rank, gain: e.gained, prev_rank: e.prev_rank, spark: @sparks[e.repository.id] %>
+  <% end %>
+</ol>
+<p class="xs mut"><%= t("archive.rank_note") %> <a href="<%= ranking_method_path %>"><%= t("trending.how") %></a></p>
+<%= json_ld(item_list_ld(m.entries.map(&:repository), title)) %>

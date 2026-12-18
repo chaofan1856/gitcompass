@@ -3,6 +3,7 @@
 <% content_for :title, t("repo.title", name: @repo.full_name, tagline: tagline.to_s.truncate(60)) %>
 <% content_for :description, [tagline, t("repo.meta_tail", stars: number_with_delimiter(@repo.stars), score: @repo.score, language: @repo.language || "—")].compact.join(" ") .truncate(300) %>
 <% content_for :og_type, "article" %>
+<% if @untranslated %><% content_for(:noindex, true) %><% content_for(:noalternates, true) %><% end %>
 <% content_for :og_image, "https://opengraph.githubassets.com/1/#{@repo.full_name}" %>
 <% content_for :head do %><link rel="alternate" type="text/markdown" href="<%= repo_url(owner: @repo.owner, name: @repo.name, format: :md) %>"><% end %>
 <% cat = @repo.primary_category %>

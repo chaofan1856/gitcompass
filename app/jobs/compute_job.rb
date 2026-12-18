@@ -27,5 +27,14 @@ class ComputeJob < ApplicationJob
     Pipeline::CategoryStats.new.run
     Pipeline::AlternativesMatcher.new.run
     Pipeline::CacheVersion.bump!
+    warm_monthly_charts
+  end
+
+  # The monthly chart aggregates a whole month of snapshots: build it here, not on a page view.
+  def warm_monthly_charts
+    month = Date.current.beginning_of_month
+    [month, month.prev_month].each { MonthlyArchive.ranked(_1) }
+  rescue ActiveRecord::ActiveRecordError => e
+    logger.warn("[compute] monthly chart: #{e.class} #{e.message.first(200)}")
   end
 end

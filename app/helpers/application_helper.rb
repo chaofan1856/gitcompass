@@ -92,6 +92,13 @@ module ApplicationHelper
       "itemListElement" => items.each_with_index.map { |(name, url), i| { "@type" => "ListItem", "position" => i + 1, "name" => name, "item" => url } } }
   end
 
+  # "December 2026" / "2026 年 12 月", for the monthly leaderboards.
+  def month_label(date)
+    # Standalone (nominative) names where the language has them, e.g. Russian "декабрь".
+    names = I18n.t("date.standalone_month_names", default: nil) || I18n.t("date.month_names")
+    t("archive.month", year: date.year, m: date.month, name: names[date.month].to_s)
+  end
+
   def item_list_ld(repos, name)
     { "@context" => "https://schema.org", "@type" => "ItemList", "name" => name, "numberOfItems" => repos.size,
       "itemListElement" => repos.each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "url" => repo_url(owner: r.owner, name: r.name), "name" => r.full_name } } }

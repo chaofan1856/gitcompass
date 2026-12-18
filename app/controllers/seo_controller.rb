@@ -106,10 +106,18 @@ class SeoController < ApplicationController
             [ranking_method_url(locale: prefix), "monthly", "0.4"], [about_url(locale: prefix), "monthly", "0.3"], [advertise_url(locale: prefix), "monthly", "0.3"],
             [stats_url(locale: prefix), "daily", "0.7"]]
     %w[day week month].each { |p| urls << [trending_url(period: p, locale: prefix), "hourly", "0.9"] }
+    urls << [trending_archive_url(locale: prefix), "monthly", "0.7"]
+    MonthlyArchive.months.each do |m|
+      urls << [trending_month_url(month: m.strftime("%Y-%m"), locale: prefix), m.end_of_month < Date.current ? "yearly" : "daily", "0.7"]
+    end
     Category.where("repos_count > 0").find_each { |c| urls << [category_url(c, locale: prefix), "daily", "0.8"] }
     urls << [alternatives_url(locale: prefix), "daily", "0.8"]
     Product.listed.find_each { |pr| urls << [alternative_url(pr, locale: prefix), "weekly", "0.8"] }
-    Repository.listed.order(score: :desc).limit(SITEMAP_REPOS).pluck(:owner, :name, :updated_at).each do |o, n, at|
+    repos = Repository.listed
+    # A project page in another language is listed only once it has a description in
+    # that language; without one it is the English text again, and stays noindex.
+    repos = repos.where(id: RepoTranslation.where(locale: prefix).where.not(tagline: [nil, ""]).select(:repository_id)) if prefix
+    repos.order(score: :desc).limit(SITEMAP_REPOS).pluck(:owner, :name, :updated_at).each do |o, n, at|
       urls << [repo_url(owner: o, name: n, locale: prefix), "weekly", "0.6", at]
     end
     out = +%(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n)

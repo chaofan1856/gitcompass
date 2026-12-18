@@ -8,7 +8,7 @@
   <% canonical = content_for?(:canonical) ? content_for(:canonical) : alternate_urls[I18n.locale.to_s] %>
   <link rel="canonical" href="<%= canonical %>">
   <% unless content_for?(:noalternates) %>
-    <% alternate_urls.each do |loc, url| %>
+    <% alternate_urls.slice(*(@hreflang_locales || SiteLocales::ALL)).each do |loc, url| %>
       <link rel="alternate" hreflang="<%= SiteLocales::HREFLANG[loc] %>" href="<%= url %>">
     <% end %>
     <link rel="alternate" hreflang="x-default" href="<%= alternate_urls["en"] %>">
@@ -81,6 +81,7 @@
       <div>
         <ul>
           <li><a href="<%= trending_path(period: "day") %>"><%= t("nav.trending") %></a></li>
+          <li><a href="<%= trending_archive_path %>"><%= t("archive.nav") %></a></li>
           <li><a href="<%= categories_path %>"><%= t("nav.categories") %></a></li>
           <li><a href="<%= ranking_method_path %>"><%= t("nav.method") %></a></li>
           <li><a href="<%= about_path %>"><%= t("nav.about") %></a></li>
