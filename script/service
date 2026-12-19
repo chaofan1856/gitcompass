@@ -10,6 +10,13 @@ for i in {1..60}; do
   nc -z 127.0.0.1 5441 2>/dev/null && break
   sleep 5
 done
+# No database after five minutes: stop here instead of starting a process that would fail
+# in a loop and fill the log (launchd retries later).
+nc -z 127.0.0.1 5441 2>/dev/null || { echo "$(date) database on 127.0.0.1:5441 not reachable"; exit 1; }
+
+# launchd appends to log/service-*.log forever: start afresh once it passes 50 MB.
+log="log/service-$1.log"
+[ -f "$log" ] && [ "$(stat -f %z "$log")" -gt 52428800 ] && : > "$log"
 
 case "$1" in
   web)  rm -f tmp/pids/server.pid; exec bin/rails server -p 3100 -b 127.0.0.1 ;;
