@@ -2,8 +2,9 @@ require "ipaddr"
 
 # The visitor's real address. Requests reach us through Cloudflare, so the TCP peer
 # (and often the last X-Forwarded-For hop) is a Cloudflare edge; Cloudflare puts the
-# visitor in CF-Connecting-IP. That header is believed only when the request really
-# came from a Cloudflare range, so nobody can pick their own address by sending it.
+# visitor in CF-Connecting-IP. That header is believed only when the request came
+# from a Cloudflare range or through our own proxy, so a visitor cannot pick their
+# own address by sending it.
 module ClientIp
   # https://www.cloudflare.com/ips/
   CLOUDFLARE_RANGES = %w[
@@ -21,11 +22,20 @@ module ClientIp
     false
   end
 
+  # Our own reverse proxy on the server shows up as a private address; if it does not
+  # pass the visitor on in X-Forwarded-For, every visitor would share that address.
+  def self.private?(ip)
+    addr = IPAddr.new(ip.to_s)
+    addr.private? || addr.loopback? || addr.link_local?
+  rescue IPAddr::Error
+    false
+  end
+
   def self.of(env)
     env["gitcompass.client_ip"] ||= begin
       ip = ActionDispatch::Request.new(env).remote_ip.to_s
       cf = env["HTTP_CF_CONNECTING_IP"].to_s.strip
-      cf.present? && cloudflare?(ip) ? cf : ip
+      cf.present? && (cloudflare?(ip) || private?(ip)) ? cf : ip
     end
   end
 end
