@@ -23,7 +23,7 @@ class Product < ApplicationRecord
   end
 
   def self.cached_directory
-    Rails.cache.fetch(["alternatives/dir", maximum(:updated_at), ProductGroup.maximum(:updated_at)], expires_in: 1.hour) do
+    AppCache.fetch(["alternatives/dir", Pipeline::CacheVersion.current], expires_in: 1.hour) do
       ProductGroup.order(:position).includes(:products).to_a.map { |g| [g, g.products.select { _1.repos_count.positive? }] }.reject { _2.empty? }
     end
   end

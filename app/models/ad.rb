@@ -16,7 +16,7 @@ class Ad < ApplicationRecord
   }
 
   def self.for(placement, locale)
-    Rails.cache.fetch(["ads", placement, locale, maximum(:updated_at), count, Date.current], expires_in: 1.hour) do
+    AppCache.fetch(["ads", placement, locale, Pipeline::CacheVersion.current, Date.current], expires_in: 1.hour) do
       live.where("? = ANY(placements)", placement).where("locales = '{}' OR ? = ANY(locales)", locale.to_s).order(:id).to_a
     end
   end

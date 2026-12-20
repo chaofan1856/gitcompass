@@ -19,8 +19,13 @@ class Category < ApplicationRecord
     @subtree_ids ||= [id] + children.ids
   end
 
+  # slug => id for every category, so pages can resolve a slug without a query.
+  def self.slug_ids
+    AppCache.fetch(["categories/slug-ids", Pipeline::CacheVersion.current], expires_in: 1.hour) { pluck(:slug, :id).to_h }
+  end
+
   def self.cached_roots
-    Rails.cache.fetch(["categories/roots", maximum(:updated_at)], expires_in: 1.hour) do
+    AppCache.fetch(["categories/roots", Pipeline::CacheVersion.current], expires_in: 1.hour) do
       roots.includes(:children).to_a
     end
   end

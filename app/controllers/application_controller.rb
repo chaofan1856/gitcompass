@@ -7,6 +7,7 @@ class ApplicationController < ActionController::Base
   around_action :switch_locale
   before_action :reject_null_bytes
   after_action :drop_session_cookie
+  after_action :store_cached_page
 
   helper_method :data_version, :alternate_urls
 
@@ -39,7 +40,7 @@ class ApplicationController < ActionController::Base
     request.session_options[:skip] = true
   end
 
-  def data_version = Pipeline::CacheVersion.current
+  def data_version = @data_version ||= Pipeline::CacheVersion.current
 
   # Edge-cacheable for every visitor. While the CDN copy is being refreshed in the
   # background, visitors keep getting the previous copy (stale-while-revalidate).
@@ -49,7 +50,28 @@ class ApplicationController < ActionController::Base
     expires_in browser, public: true, "s-maxage": edge.to_i,
                stale_while_revalidate: 1.hour, stale_if_error: 1.day
     return if Rails.env.development? # templates/assets change without a new revision
-    fresh_when(etag: [APP_REVISION, data_version, I18n.locale, etag].compact, public: true)
+    version = [APP_REVISION, data_version, I18n.locale, etag].compact
+    fresh_when(etag: version, public: true)
+    serve_cached_page(version, edge) unless performed?
+  end
+
+  # The rendered page itself is kept too (in memory and in Solid Cache), so a request
+  # the CDN could not answer still costs no queries. The ETag inputs above already
+  # decide when a page changes, so they make the key.
+  def serve_cached_page(version, edge)
+    @page_cache = { key: ["page", request.path, request.format.to_s, ActiveSupport::Digest.hexdigest(version.to_param)],
+                    expires_in: edge.clamp(10.minutes, 1.day) }
+    if (hit = AppCache.read(@page_cache[:key]))
+      response.headers["X-Page-Cache"] = "hit"
+      @page_cache = nil
+      render body: hit[:body], content_type: hit[:type], status: :ok
+    end
+  end
+
+  def store_cached_page
+    return unless @page_cache && response.status == 200 && response.media_type.present?
+    response.headers["X-Page-Cache"] = "miss"
+    AppCache.write(@page_cache[:key], { body: response.body, type: response.content_type }, expires_in: @page_cache[:expires_in])
   end
 
   # The same page in every language, for hreflang and the language switcher.

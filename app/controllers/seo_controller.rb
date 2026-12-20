@@ -26,6 +26,25 @@ class SeoController < ApplicationController
       Disallow: /search
       Disallow: /admin
 
+      # SEO tools: welcome, at a gentle pace.
+      User-agent: AhrefsBot
+      User-agent: SemrushBot
+      User-agent: MJ12bot
+      User-agent: DotBot
+      User-agent: BLEXBot
+      User-agent: DataForSeoBot
+      User-agent: serpstatbot
+      Crawl-delay: 10
+      Disallow: /search
+      Disallow: /compare
+      Disallow: /admin
+
+      # Crawlers that send no visitors.
+      User-agent: Bytespider
+      User-agent: ImagesiftBot
+      User-agent: Barkrowler
+      Disallow: /
+
       Sitemap: #{sitemap_index_url}
     TXT
   end

@@ -5,6 +5,7 @@ class PagesController < ApplicationController
 
   def advertise
     cache_page(edge: 1.hour, browser: 10.minutes)
+    return if performed?
     @contact = Ad.contact
     @stats = { repos: Repository.listed.count, categories: Category.where(parent_id: nil).count, alternatives: Product.listed.count }
   end

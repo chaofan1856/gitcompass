@@ -3,13 +3,18 @@ class AlternativesController < ApplicationController
     cache_page(edge: 1.hour, tags: ["boards", "alternatives"])
     return if performed?
     @directory = Product.cached_directory
-    @previews = Rails.cache.fetch(["alternatives/previews", data_version], expires_in: 1.hour) { previews }
+    @previews = AppCache.fetch(["alternatives/previews", data_version], expires_in: 1.hour) { previews }
   end
 
   def show
-    @product = Product.visible.find_by(slug: params[:slug]) or return not_found
-    cache_page(edge: 1.hour, tags: ["boards", "alternatives", "alt-#{@product.slug}"], etag: @product.id)
+    return not_found unless params[:slug].to_s.match?(/\A[a-z0-9][a-z0-9-]{0,79}\z/)
+    product_id = AppCache.fetch(["alt-id", params[:slug].to_s, data_version], expires_in: 1.hour) do
+      Product.visible.where(slug: params[:slug].to_s).pick(:id) || 0
+    end
+    return not_found unless product_id.positive?
+    cache_page(edge: 1.hour, tags: ["boards", "alternatives", "alt-#{params[:slug]}"], etag: product_id)
     return if performed?
+    @product = Product.find(product_id)
     @group = @product.product_group
     @list = @product.alternatives.includes(:translations).limit(40).to_a
     @curated_ids = @product.product_alternatives.where(source: "curated").pluck(:repository_id).to_set

@@ -14,7 +14,7 @@ class HomeController < ApplicationController
       Repository.clean.created_within(Repository::NEW_DAYS).order(stars: :desc).includes(:translations).offset(6).limit(8)
     @categories = Category.roots.where("repos_count > 0").order(stars_7d: :desc, stars_total: :desc).limit(8)
     @top_rated = Repository.listed.order(score: :desc).includes(:translations).limit(6)
-    @stats = Rails.cache.fetch(["home/stats", data_version], expires_in: 1.hour) do
+    @stats = AppCache.fetch(["home/stats", data_version], expires_in: 1.hour) do
       { repos: Repository.listed.count, updated_at: Repository.maximum(:synced_at),
         new_count: Repository.listed.created_within(Repository::NEW_DAYS).count }
     end

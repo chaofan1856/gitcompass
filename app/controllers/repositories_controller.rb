@@ -1,15 +1,25 @@
 class RepositoriesController < ApplicationController
   def show
     format_from_suffix!
-    @repo = Repository.includes(:translations, :primary_category, :categories)
-                      .find_by("lower(full_name) = ?", "#{params[:owner]}/#{params[:name]}".downcase)
-    @repo ||= Repository.find_by_name_or_moved("#{params[:owner]}/#{params[:name]}")
-    return not_found if @repo.nil? || @repo.hidden?
-    if @repo.full_name != "#{params[:owner]}/#{params[:name]}"
-      return redirect_to repo_path(owner: @repo.owner, name: @repo.name, format: params[:format]), status: :moved_permanently
+    asked = "#{params[:owner]}/#{params[:name]}"
+    # What the cache check needs (id, exact name, hidden, updated_at) is itself cached,
+    # so a page served from the page cache runs no query at all.
+    id, full_name, hidden, updated_at = AppCache.fetch(["repo-meta", asked.downcase, data_version], expires_in: 1.hour, skip_nil: true) do
+      Repository.where("lower(full_name) = ?", asked.downcase).pick(:id, :full_name, :hidden, :updated_at)
     end
-    cache_page(edge: 1.hour, tags: ["repos", "repo-#{@repo.id}"], etag: [@repo.id, @repo.updated_at, params[:format]])
+    if id.nil?
+      moved = Repository.find_by_name_or_moved(asked)
+      id, full_name, hidden, updated_at = moved&.then { [_1.id, _1.full_name, _1.hidden, _1.updated_at] }
+    end
+    return not_found if id.nil? || hidden
+    if full_name != asked
+      owner, name = full_name.split("/", 2)
+      return redirect_to repo_path(owner: owner, name: name, format: params[:format]), status: :moved_permanently
+    end
+    cache_page(edge: 1.hour, tags: ["repos", "repo-#{id}"], etag: [id, updated_at, params[:format]])
     return if performed?
+
+    @repo = Repository.includes(:translations, :primary_category, :categories).find(id)
 
     # Language versions with a description in that language; the others repeat the
     # English text, so they are kept out of the index (noindex, no hreflang).

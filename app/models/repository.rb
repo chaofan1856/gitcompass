@@ -60,11 +60,15 @@ class Repository < ApplicationRecord
   # Case-insensitive lookup that also follows GitHub renames/transfers
   # (e.g. facebook/react -> react/react). A definite answer from GitHub is cached for a
   # day; a temporary failure (rate limit, timeout) is not, so it cannot hide a page for a day.
+  GH_LOOKUPS_PER_MINUTE = 30
+
   def self.find_by_name_or_moved(full_name)
     full = full_name.to_s.downcase
     return nil unless full.match?(%r{\A[\w.-]{1,100}/[\w.-]{1,100}\z})
     find_by("lower(full_name) = ?", full) || begin
       gh_id = Rails.cache.fetch(["gh-moved", full], expires_in: 1.day, skip_nil: true) do
+        # Made-up names cost a GitHub call each; past the budget they just 404 for now.
+        next nil if AppCache.bump_counter("gh-moved-budget:#{Time.current.to_i / 60}", expires_in: 2.minutes) > GH_LOOKUPS_PER_MINUTE
         Github::Client.new(timeouts: [3, 6]).repository!(full)["id"].to_i
       rescue Github::Client::NotFound
         0

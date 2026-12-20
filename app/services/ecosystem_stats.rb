@@ -4,7 +4,7 @@ class EcosystemStats
   TREND_DAYS = 30
 
   def self.current
-    Rails.cache.fetch(["eco-stats", Pipeline::CacheVersion.current], expires_in: 2.hours) { new.compute }
+    AppCache.fetch(["eco-stats", Pipeline::CacheVersion.current], expires_in: 2.hours) { new.compute }
   end
 
   def compute

@@ -92,7 +92,7 @@ module IconsHelper
 
   def root_slug_for(category)
     return category.slug if category.parent_id.nil?
-    @category_slugs ||= Rails.cache.fetch(["categories/slugs", Category.maximum(:updated_at)], expires_in: 1.hour) { Category.pluck(:id, :slug).to_h }
+    @category_slugs ||= Category.slug_ids.invert
     @category_slugs[category.parent_id]
   end
 end
